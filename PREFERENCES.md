@@ -259,7 +259,17 @@ _(anti-patterns to never repeat — populated by /feedback over time)_
   laptop to get past the upload limit) + the finished sample. He wants "parts where I'm putting in relevant parts and
   syncing up with the sample". Bars 1-12 (0:00-0:17.8), screen only (his choice). Shots: Dark Bass (Pigments) GUI on
   the two bass hits, the flute-chop slicer pattern, the Pigments stabs incl. the copy-paste into bar 3, note zoom +
-  exit rush at the end. Pipeline: tools/cookup-edit/. Awaiting feedback.
+  exit rush at the end. Pipeline: tools/cookup-edit/.
+  - v1 feedback (rejected): (1) 0:00 a tight crop of the Dark Bass plugin "no one can intelligibly tell what this is"
+    -> frame plugins wide enough to read (logo + preset name + controls); (2) the prism-leak transition at 0:02-0:03
+    "unnecessary, don't like it" (motion zooms are fine); (3) **the RAINBOW-BAND transition is awful: never use it
+    again**; (4) Pigments-stab footage was out of time and irrelevant. Root cause: picked by eye + clock alone.
+    **Rule: before using any cookup footage, correlate that run's own recorded audio with the master at the same
+    pattern position (tools/cookup-edit/runmatch.py); only use runs that match (bass r>=0.9 here). Early drafts /
+    patterns he later changed are NOT the sample.**
+  - v2: bass from the 21:39 take (r=0.97): bar-1 notes, the bar-5 notes pasted in at bar 3 and played on the second
+    hit with the note zoom; Dark Bass GUI framed wide; chops (1-bar putting-in passes + final 4-bar pattern, the ones
+    he didn't flag); ending note zoom on the chop rows + exit rush. No prism / rainbow.
 - Future edit idea he sent (2026-11-30): @hanzbeats-style — dark warm-lit close-ups of hands on keys (landscape on
   black) cut on the beat with a white audio-reactive particle ring on pure black between shots. Needs him filmed
   playing in low warm light.

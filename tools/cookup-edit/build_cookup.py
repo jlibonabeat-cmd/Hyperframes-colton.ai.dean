@@ -21,7 +21,7 @@ def run(t0):
 
 # views: how to place the camera.  ph = (bar1_x, px_per_bar) for a roll (playhead x from position), crop height h,
 # crop top y, horizontal mode: follow (playhead at frac of width) or fixed cx.
-CHOP = dict(ph=(545, 270), h=500, top=380, follow=0.42, xmin=545, xmax=1900)    # below the channel-rack overlay (y<375)
+CHOP = dict(ph=(545, 270), h=570, top=310, follow=0.42, xmin=545, xmax=1900)    # below the channel-rack overlay (y<375)
 PIG = dict(ph=(516, 171), h=600, top=140, follow=0.42, xmin=520, xmax=1900)
 GUI = dict(h=860, top=230, cx=1090)
 # Pigments stab roll, fixed framing on the stab clusters (the stabs are a 2-bar copy: bar 1 beat 4 pasted to bar 3 beat 4)
@@ -29,18 +29,22 @@ PIG_PASTE = dict(h=740, top=130, cx=860)                  # 6:04-6:07: selects b
 PIG_B = dict(h=700, top=150, cx=1000)                     # 6:16: the bar-3 cluster in the standard view
 PIG_Z = dict(h=740, top=130, cx=700, zx=628, zy=345)      # 6:12 zoomed view: the bar-1 cluster, zoom target                                             # Dark Bass visualiser (fire) + title edge
 # shots: (bar0, bar1, view, run t0, pattern position at shot start (steps), camera extras)
+# v2 (Jack, Nov 30): Pigments-stab footage was out of time (its audio r~0.06 vs the sample) -> gone. Bass = the
+# Pigments #2 'Dark Bass' pattern at 21:39 (audio r=0.97 vs the sample): bar 1 notes, then the bar-5 notes pasted in
+# at bar 3 and played on the second bass hit (note zoom). Dark Bass GUI framed wide (readable). No prism / rainbow.
+BASS1 = dict(h=440, top=420, cx=640)                                  # bar-1 C#3 notes next to the keyboard
+BASS5 = dict(h=600, top=280, cx=968, zx=1075, zy=694)                # bar-5 notes: pasted at bar 3, hit at bar 5
+GUIW = dict(h=960, top=160, cx=860)                                   # PIGMENTS + 'Dark Bass*' + fire + engine knobs
 SHOTS = [
-    (0, 1, GUI, 1335.5, 0, dict(push=(1.0, 1.10))),            # Dark Bass hit (bar 1)
-    (1, 2, CHOP, 272.6, 16, dict(push=(1.0, 1.05))),           # chop pattern, 2-bar loop (4:33)
-    (2, 4, PIG_PASTE, 361.1, 32, dict(push=(1.0, 1.06))),      # stabs pasted into bar 3, then played (6:04)
-    (4, 5, CHOP, 261.0, 0, dict(push=(1.04, 1.0))),            # 1-bar chop loop, slices going in (4:21) — bass hit 2
-    (5, 6, GUI, 1335.5, 80, dict(push=(1.06, 1.14))),          # Dark Bass again (bar 6)
-    (6, 7, CHOP, 275.5, 32, dict(push=(1.0, 1.05))),           # chop pattern 4-bar (4:38)
-    (7, 8, PIG_B, 372.0, 48, dict(push=(1.0, 1.06))),          # bar-3 stab cluster (6:16)
-    (8, 10, CHOP, 275.5, 0, dict(push=(1.0, 1.06))),           # chop pattern 4-bar, clean playthrough (4:35)
-    (10, 12, PIG_Z, 372.0, 0, dict(zoom=dict(punch=0.15, plen=9, z1=2.0, z2=2.35, exit_bars=0.24))),   # Pigments + note zoom + exit rush
+    (0, 1, BASS1, 1299.8, 0, dict(push=(1.0, 1.08))),                   # bass notes on the first hit (21:39)
+    (1, 2, CHOP, 272.6, 16, dict(push=(1.0, 1.05))),                    # chop pattern 2-bar loop (4:33)
+    (2, 5, BASS5, 1299.8, 32, dict(zoom=dict(punch=2.0, plen=9, z1=1.7, z2=1.85, exit_bars=0.0))),   # paste -> play
+    (5, 6, GUIW, 1335.5, 80, dict(push=(1.0, 1.06))),                   # Dark Bass GUI, wide
+    (6, 7, CHOP, 261.0, 0, dict(push=(1.04, 1.0))),                     # putting the chops in (4:21)
+    (7, 8, CHOP, 262.5, 0, dict(push=(1.0, 1.04))),                     # next pass (4:22)
+    (8, 12, CHOP, 275.5, 0, dict(zoom=dict(punch=2.0, plen=9, z1=1.5, z2=1.65, exit_bars=0.24))),     # final pattern, zoom + exit
 ]
-TRANS = {1: "whipH", 2: "cut", 4: "zoom", 5: "whipV", 6: "cut", 7: "whipH", 8: "cut", 10: "zoom"}   # at shot index -> into it
+TRANS = {1: "whipH", 2: "zoom", 3: "whipV", 4: "whipH", 5: "cut", 6: "zoom"}   # at shot index -> into it
 
 
 def ease_out(u): u = min(max(u, 0), 1); return 1 - (1 - u) ** 3
@@ -62,11 +66,11 @@ def camera(shot, tau):
     exit_u = 0.0
     if zoomcfg:
         tp = T0 + zoomcfg["punch"] * BAR; te = T1 - zoomcfg["exit_bars"] * BAR; pl = zoomcfg["plen"] / FPS
-        if tau < tp: z = 1.0
-        elif tau < tp + pl: z = 1 + (zoomcfg["z1"] - 1) * ease_out((tau - tp) / pl)
-        elif tau < te: z = zoomcfg["z1"] + (zoomcfg["z2"] - zoomcfg["z1"]) * (tau - tp - pl) / (te - tp - pl)
+        if tau < tp: z = 1.0 + 0.15 * (tau - T0) / max(1e-6, tp - T0)
+        elif tau < tp + pl: z = 1.15 + (zoomcfg["z1"] - 1.15) * ease_out((tau - tp) / pl)
+        elif tau < te or T1 <= te: z = zoomcfg["z1"] + (zoomcfg["z2"] - zoomcfg["z1"]) * (tau - tp - pl) / (te - tp - pl)
         else:
-            exit_u = (tau - te) / (T1 - te)
+            exit_u = (tau - te) / (T1 - te) if T1 > te else 0.0
             z = zoomcfg["z2"] + (5.0 - zoomcfg["z2"]) * ease_in(exit_u)
     hh = h / z; ww = hh * 9 / 16
     cy = v["top"] + h / 2
@@ -75,14 +79,14 @@ def camera(shot, tau):
         fit = PHFIT.get(id(shot))
         phx = (fit[0] * (pos % 64) + fit[1]) if fit else x0 + (pos % 64) / 16 * bp
         cx = phx + (0.5 - v["follow"]) * ww
-        if zoomcfg: cy = v["top"] + h * 0.30 + (cy - (v["top"] + h * 0.30)) / max(z, 1)   # zoom toward the stab rows
+        if zoomcfg: cy = 425 + (cy - 425) / max(z, 1)   # zoom toward the chop note rows (y ~470-750)
         cx = min(max(cx, v["xmin"] + ww / 2), v["xmax"] - ww / 2)
     else:
         cx = v["cx"]
         if zoomcfg and "zx" in v:
             a = min(1.0, (z - 1) / (zoomcfg["z1"] - 1))
             cx = cx + (v["zx"] - cx) * a; cy = cy + (v["zy"] - cy) * a
-    cy = min(max(cy, hh / 2 + (150 if z > 1.3 else 100)), SH - 40 - hh / 2)
+    cy = min(max(cy, hh / 2 + (150 if z > 1.3 else 100)), (875 if "ph" not in v and "zx" in v else SH - 40) - hh / 2)
     return cx, cy, hh, exit_u
 
 
@@ -144,8 +148,10 @@ for si, shot in enumerate(SHOTS):
         img = fr[k]
         # camera motion blur: average sub-frame camera positions when the camera moves fast
         c0 = camera(shot, n / FPS - 0.5 / FPS); c1 = camera(shot, n / FPS)
-        mv = abs(c1[2] - c0[2]) * 3 + abs(c1[0] - c0[0]) * (W / (c1[2] * 9 / 16)) + abs(c1[1] - c0[1]) * (W / (c1[2] * 9 / 16))
-        ks = int(min(32, max(1, mv / 6)))
+        # blur only real camera moves (zoom punches / rushes); steady playhead-follow stays sharp (no ghosting)
+        mv = abs(c1[2] - c0[2]) * (W / (c1[2] * 9 / 16)) * 1.5
+        ks = int(min(32, mv / 4))
+        ks = ks if ks >= 6 else 1
         if ks > 1:
             acc = np.zeros((H, W, 3), np.float32)
             for u in np.linspace(0, 1, ks):
