@@ -255,3 +255,12 @@ _(anti-patterns to never repeat — populated by /feedback over time)_
     note-for-note the end of section 1 (r=0.999 in 25-600 Hz) -> BASSEND page shifted back 8 bars; the bar line after it
     doesn't match, so that shot starts ON the bass entry and leaves on the exit rush. The note zoom is now his standard
     move for bass/MIDI-going-in shots (fin_zooms.py: punch on a downbeat, ride the playhead, optional exit rush).
+- IN THE DARK cookup (2026-11-30): first "cookup" edit — one 35-min OBS take of the whole session (2.35 GB, split on his
+  laptop to get past the upload limit) + the finished sample. He wants "parts where I'm putting in relevant parts and
+  syncing up with the sample". Bars 1-12 (0:00-0:17.8), screen only (his choice). Shots: Dark Bass (Pigments) GUI on
+  the two bass hits, the flute-chop slicer pattern, the Pigments stabs incl. the copy-paste into bar 3, note zoom +
+  exit rush at the end. Pipeline: tools/cookup-edit/. Awaiting feedback.
+- Future edit idea he sent (2026-11-30): @hanzbeats-style — dark warm-lit close-ups of hands on keys (landscape on
+  black) cut on the beat with a white audio-reactive particle ring on pure black between shots. Needs him filmed
+  playing in low warm light.
+
