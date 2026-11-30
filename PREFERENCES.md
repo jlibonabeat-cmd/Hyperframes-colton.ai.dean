@@ -278,6 +278,9 @@ _(anti-patterns to never repeat — populated by /feedback over time)_
     same Pigments visualiser is too long) -> v4: bar 3 visualiser, bar 4 = master Smooth Operator (live spectrum +
     curve + logo, mixer strips below) from the 30:12 song-mode playback, audio-verified (bass r 0.91). One plugin
     look per bar max; prefer mixer/master plugin cutaways with moving analysers over static synth GUIs.
+  - v4 verdict: "good to 0:11, then it gets boring, but I can use this" (usable, delivered). 0:11.9-0:17.8 was ONE
+    4-bar hold of the same chop roll (only motion: zoom + exit). **Never hold one roll for 4 bars in a 12-bar reel;
+    keep cutting ~every bar right to the end (roll -> plugin/mixer -> roll), save the long hold for a drop.**
 - Future edit idea he sent (2026-11-30): @hanzbeats-style — dark warm-lit close-ups of hands on keys (landscape on
   black) cut on the beat with a white audio-reactive particle ring on pure black between shots. Needs him filmed
   playing in low warm light.
