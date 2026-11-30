@@ -37,17 +37,19 @@ BASS5 = dict(h=600, top=280, cx=968, zx=1075, zy=694)                # bar-5 not
 GUIW = dict(h=960, top=160, cx=860)                                   # PIGMENTS + 'Dark Bass*' + fire + engine knobs
 GUIF = dict(h=860, top=215, cx=1110, zx=1110, zy=640)                 # Dark Bass: wide on the name, slow push into the fire
 GUIW = dict(h=860, top=200, cx=1110)                                  # Dark Bass close: fire + engine/filter knobs
+SMOOTH = dict(h=1000, top=150, cx=960)                                # spectrum + curve + logo + mixer strips below
 SHOTS = [
     (0, 1, BASS1, 1299.8, 0, dict(push=(1.0, 1.08))),                   # bass notes on the first hit (21:39)
     (1, 2, CHOP, 272.6, 16, dict(push=(1.0, 1.05))),                    # chop pattern 2-bar loop (4:33)
-    (2, 4, GUIF, 1323.7, 32, dict(zoom=dict(punch=0.0, plen=80, z1=1.45, z2=1.55, exit_bars=0.0))),  # visualiser
+    (2, 3, GUIF, 1323.7, 32, dict(zoom=dict(punch=0.0, plen=40, z1=1.4, z2=1.45, exit_bars=0.0))),  # visualiser
+    (3, 4, SMOOTH, 1812.5, 48, dict(push=(1.0, 1.1))),                  # master Smooth Operator + mixer, song mode (30:17)
     (4, 5, BASS5, 1299.8, 64, dict(zoom=dict(punch=0.0, plen=9, z1=1.7, z2=1.85, exit_bars=0.0))),   # bar-5 notes hit
     (5, 6, CHOP, 261.0, 0, dict(push=(1.04, 1.0))),                     # putting the chops in (4:21)
     (6, 7, CHOP, 262.5, 0, dict(push=(1.0, 1.04))),                     # next pass (4:22)
     (7, 8, GUIW, 1323.7, 112, dict(push=(1.0, 1.08))),                  # Dark Bass close-up
     (8, 12, CHOP, 275.5, 0, dict(zoom=dict(punch=2.0, plen=9, z1=1.5, z2=1.65, exit_bars=0.24))),    # final pattern, zoom + exit
 ]
-TRANS = {1: "whipH", 2: "zoom", 3: "zoom", 4: "whipH", 5: "cut", 6: "whipV", 7: "zoom"}   # at shot index -> into it
+TRANS = {1: "whipH", 2: "zoom", 3: "whipV", 4: "zoom", 5: "whipH", 6: "cut", 7: "whipV", 8: "zoom"}   # at shot index -> into it
 
 
 def ease_out(u): u = min(max(u, 0), 1); return 1 - (1 - u) ** 3

@@ -274,6 +274,10 @@ _(anti-patterns to never repeat — populated by /feedback over time)_
     **never fill bars with a roll where nothing is hit; show the notes only from the bar they play.** v3: those bars
     are a slow push into the Dark Bass visualiser (moving fire, same take as the bass roll, in time), then the bass
     roll cuts in on the bar-5 hit with the note zoom. Plugin crops must never cut a preset name in half.
+  - v3 feedback: 0:04-0:06 "go to a mixer track or different shot ... not very visually engaging" (2 bars of the
+    same Pigments visualiser is too long) -> v4: bar 3 visualiser, bar 4 = master Smooth Operator (live spectrum +
+    curve + logo, mixer strips below) from the 30:12 song-mode playback, audio-verified (bass r 0.91). One plugin
+    look per bar max; prefer mixer/master plugin cutaways with moving analysers over static synth GUIs.
 - Future edit idea he sent (2026-11-30): @hanzbeats-style — dark warm-lit close-ups of hands on keys (landscape on
   black) cut on the beat with a white audio-reactive particle ring on pure black between shots. Needs him filmed
   playing in low warm light.
