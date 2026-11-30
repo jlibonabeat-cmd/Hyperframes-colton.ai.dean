@@ -270,6 +270,10 @@ _(anti-patterns to never repeat — populated by /feedback over time)_
   - v2: bass from the 21:39 take (r=0.97): bar-1 notes, the bar-5 notes pasted in at bar 3 and played on the second
     hit with the note zoom; Dark Bass GUI framed wide; chops (1-bar putting-in passes + final 4-bar pattern, the ones
     he didn't flag); ending note zoom on the chop rows + exit rush. No prism / rainbow.
+  - v2 feedback: 0:03-0:05 (playhead travelling toward notes that only hit at 0:06) "completely irrelevant" ->
+    **never fill bars with a roll where nothing is hit; show the notes only from the bar they play.** v3: those bars
+    are a slow push into the Dark Bass visualiser (moving fire, same take as the bass roll, in time), then the bass
+    roll cuts in on the bar-5 hit with the note zoom. Plugin crops must never cut a preset name in half.
 - Future edit idea he sent (2026-11-30): @hanzbeats-style — dark warm-lit close-ups of hands on keys (landscape on
   black) cut on the beat with a white audio-reactive particle ring on pure black between shots. Needs him filmed
   playing in low warm light.
