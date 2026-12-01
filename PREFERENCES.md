@@ -299,4 +299,10 @@ _(anti-patterns to never repeat — populated by /feedback over time)_
     start a few seconds earlier -> start bar 19 (0:25.0); recordings began at bar 21 and bars 13-20 are a different
     section, so he's recording bars 19-36: hats/drum MIDI rolls, Serum 2 GUI, a face cam for a drop split.
     **Ask for footage that covers the requested window BEFORE building if the takes start late.**
+  - He then said "just get the edit done" (don't wait for new footage) -> v3: start bar 19; bars 19-20 = face split
+    over the mixer, then macro (both borrowed from bars 21-22: filler, no notes, flagged to him); drop = full-screen
+    drop roll with the keyboard strip (crop ends above the velocity lollipops, y<=940), face split over the drop
+    meters on bars 30.5-31 and 34.5-35; waveform shots (fill clip, mixed drums) cut; ends on ShaperBox + exit rush.
+    Split DAW panels can't hold a full-height dense roll inside the safe zone -> put the face over mixer/plugin, not
+    over a tall roll.
 

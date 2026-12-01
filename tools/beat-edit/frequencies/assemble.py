@@ -3,7 +3,7 @@ import json, glob, subprocess, numpy as np, cv2, math
 W, H, FPS = 1080, 1920, 30
 plan = json.load(open("plan.json")); NF = plan["nf"]
 BAR = 4 * 60 / 173
-TR = {1: "whipH", 2: "cut", 3: "whipV", 4: "zoom", 5: "whipH", 6: "cut", 7: "zoom", 8: "whipH", 9: "cut", 10: "whipV", 11: "zoom", 12: "whipH", 13: "zoom", 14: "whipH"}
+TR = {1: "whipH", 2: "zoom", 3: "cut", 4: "whipV", 5: "whipH", 6: "cut", 7: "zoom", 8: "zoom", 9: "whipV", 10: "whipH", 11: "cut", 12: "zoom", 13: "whipV", 14: "zoom", 15: "whipH"}
 files = {}
 for p in glob.glob("frames/*.png"):
     tag, si, n = p.split("/")[-1][:-4].split("_"); files[(tag, int(si), int(n))] = p
@@ -29,7 +29,7 @@ for si, t in TR.items():
         a = 14 * math.exp(-(k - 1) / 1.8) * (1 if k % 2 else -1); ang += rs.uniform(-0.9, 0.9)
         shx[n0 + k] = a * math.cos(ang); shy[n0 + k] = a * math.sin(ang) * 0.8
 enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-                        "-ss", f"{20 * BAR:.4f}", "-t", f"{NF / FPS:.4f}", "-i", "beat.mp3", "-af", f"afade=t=out:st={NF / FPS - 0.12:.3f}:d=0.12",
+                        "-ss", f"{18 * BAR:.4f}", "-t", f"{NF / FPS:.4f}", "-i", "beat.mp3", "-af", f"afade=t=out:st={NF / FPS - 0.12:.3f}:d=0.12",
                         "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "slow", "-crf", "14", "-pix_fmt", "yuv420p",
                         "-c:a", "aac", "-b:a", "320k", "-movflags", "+faststart", "-shortest", "out/base.mp4"], stdin=subprocess.PIPE)
 for n in range(NF):

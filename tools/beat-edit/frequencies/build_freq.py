@@ -6,7 +6,7 @@ import json, os, subprocess, math, numpy as np, cv2
 
 W, H, FPS = 1080, 1920, 30
 BPM = 173.0; BAR = 4 * 60 / BPM; BEAT = BAR / 4; STEP = BAR / 16
-BAR0 = 21; NBARS = 16
+BAR0 = 19; NBARS = 18
 T0 = (BAR0 - 1) * BAR
 NF = int(round(NBARS * BAR * FPS))
 SW, SH = 1920, 1200
@@ -23,36 +23,41 @@ def run_for(clip, step):
 # views: clip, crop (cx, top, h) in source px; 'ph' = follow measured playhead with this lead (fraction of crop width)
 V = dict(
     MACRO=dict(clip="01_macro", cx=1300, top=170, h=1000),
+    MACRO0=dict(clip="01_macro", cx=1300, top=170, h=1000, shift_bars=2),   # bars 19-20 filler (macro from 21-22)
     CHORD=dict(clip="02_serum_chord", cx=1100, top=137, h=900),          # playhead fixed x 974 (~32% of crop)
     LEAD=dict(clip="03_serum2", cx=1050, top=290, h=700),
     SAX=dict(clip="04_sax", cx=1290, top=200, h=640),
     MIXA=dict(clip="10_mixer", cx=735, top=140, h=1000),                  # master + strips 1-9 (moving meters)
     FILL=dict(clip="05_fill", cx=1180, top=180, h=900),
-    DROP=dict(clip="08_unl", cx=522 + 282, top=60, h=1000, xmin=522),      # Serum 2 drop chords, playhead at x 524
+    DROP=dict(clip="08_unl", cx=685, top=175, h=765, xmin=470),          # keys light up at the play line (x 521); no toolbar/velocity      # Serum 2 drop chords, playhead at x 524
     SHAPER=dict(clip="09_shaper", cx=925, top=200, h=900),                # logo + volume + the curve's dip
     SHAPER2=dict(clip="09_shaper", cx=1330, top=170, h=880),              # the curve dip + ramp
     LEAD06=dict(clip="06_leadin", ph="06_leadin", lead=0.40, top=148, h=860),
     DRUMS=dict(clip="07_drums", cx=1265, top=230, h=640),
     MIXB=dict(clip="10_mixer", cx=1040, top=160, h=900),
-    DROP_S=dict(clip="08_unl", cx=522 + 282, top=60, h=1000, xmin=522, shift_bars=-4),   # bar 35 shown from bar 31 (same notes, full page)                  # strips with the drop meters
+    # split views (face on top 1080x800, DAW below 1080x1120): 'h' = source crop height for the 1080x1120 panel
+    MIXF=dict(clip="10_mixer", cx=735, top=150, h=700, split=True, shift_bars=2),      # bars 19-20 filler: mixer from 21-22
+    MIXBF=dict(clip="10_mixer", cx=1040, top=170, h=800, split=True),                 # drop meters under the face
+    DROP_S=dict(clip="08_unl", cx=685, top=175, h=765, xmin=470, shift_bars=-4),   # bar 35 shown from bar 31 (same notes, full page)                  # strips with the drop meters
 )
 # (beat0, beat1, view, motion)
-SHOTS = [
-    (0, 2, "MACRO", dict(push=(1.0, 1.15), tilt=(7, 4))),        # bar 21: quick wide entry
-    (2, 10, "CHORD", dict(push=(1.0, 1.06), punch=8)),            # one-chord Serum MIDI, punch on the bar-23 downbeat
-    (10, 14, "LEAD", dict(push=(1.0, 1.06))),                     # Serum 2 lead hits (bar 23 b3 - bar 24 b2)
-    (14, 20, "MIXA", dict(push=(1.0, 1.10), punch=16)),           # straight to the mixer (no sax), punch on bar 25
-    (20, 26, "CHORD", dict(push=(1.0, 1.07), punch=24)),          # bars 26-27.5, punch on bar 27
-    (26, 29, "LEAD", dict(push=(1.0, 1.05))),                     # lead hits bar 27 b3 - bar 28 b1
-    (29, 32, "MACRO", dict(push=(1.1, 1.45), tilt=(-4, 0))),      # push into the drop (808 pickup)
-    (32, 40, "DROP", dict(push=(1.0, 1.06), punch=36)),           # drop: Serum 2 chords (bars 29-30)
-    (40, 42, "SHAPER", dict(push=(1.0, 1.05))),                   # ShaperBox volume on the PRO-800
-    (42, 46, "FILL", dict(push=(1.0, 1.06))),                     # Glitch-in-the-Matrix one-shot under the playhead
-    (46, 48, "DRUMS", dict(push=(1.0, 1.06))),                    # mixed drums
-    (48, 52, "LEAD06", dict(push=(1.0, 1.05))),                   # lead going in, notes hitting (bar 33)
-    (52, 56, "SHAPER", dict(push=(1.08, 1.0))),                   # ShaperBox again, pull out
-    (56, 60, "DROP_S", dict(zoom=dict(punch=0.0, plen=9, z1=1.22, z2=1.28, exit_beats=0.0, zx=700, zy=560))),  # note zoom
-    (60, 64, "MIXB", dict(zoom=dict(punch=0.0, plen=24, z1=1.12, z2=1.2, exit_beats=1.0, zx=1040, zy=610))), # meters + exit
+SHOTS = [   # beats from bar 19
+    (0, 4, "MIXF", dict(push=(1.0, 1.08), face=15.0)),            # hook: face + mixer (bars 19)
+    (4, 8, "MACRO0", dict(push=(1.0, 1.15), tilt=(7, 3))),        # bar 20: macro filler
+    (8, 18, "CHORD", dict(push=(1.0, 1.06), punch=16)),           # bar 21 ambient: one-chord Serum MIDI, punch bar 23
+    (18, 22, "LEAD", dict(push=(1.0, 1.06))),                     # Serum 2 lead hits
+    (22, 28, "MIXA", dict(push=(1.0, 1.10), punch=24)),           # mixer, punch bar 25
+    (28, 34, "CHORD", dict(push=(1.0, 1.07), punch=32)),          # chords, punch bar 27
+    (34, 37, "LEAD", dict(push=(1.0, 1.05))),                     # lead hits
+    (37, 40, "MACRO", dict(push=(1.1, 1.45), tilt=(-4, 0))),      # push into the drop
+    (40, 46, "DROP", dict(push=(1.0, 1.05), punch=40)),           # DROP: Serum 2 chords, keys lighting
+    (46, 50, "MIXBF", dict(push=(1.0, 1.08), punch=48, face=18.2)),  # face reaction + drop meters
+    (50, 54, "LEAD06", dict(push=(1.0, 1.05))),                   # lead notes hitting (31 b3 - 32 b2)
+    (54, 56, "SHAPER", dict(push=(1.0, 1.05))),                   # ShaperBox
+    (56, 62, "DROP", dict(push=(1.0, 1.04))),           # chords bars 33-34.5
+    (62, 64, "MIXBF", dict(push=(1.0, 1.06), face=22.6)),         # face + meters
+    (64, 68, "DROP_S", dict(zoom=dict(punch=0.0, plen=9, z1=1.22, z2=1.28, exit_beats=0.0, zx=640, zy=615))),  # note zoom (bar 35)
+    (68, 72, "SHAPER", dict(zoom=dict(punch=0.0, plen=24, z1=1.12, z2=1.2, exit_beats=1.0, zx=925, zy=650))),   # ShaperBox + exit
 ]
 
 
@@ -88,17 +93,20 @@ def camera(shot, tau, src_t):
             ex = (tau - te) / (T1s - te) if T1s > te else 0.0; z = zc["z2"] + (5.0 - zc["z2"]) * ease_in(ex)
         a = min(1.0, (z - 1) / (zc["z1"] - 1))
         cx = cx + (zc["zx"] - cx) * a; cy = cy + (zc["zy"] - cy) * a
-    hh = h / z; ww = hh * 9 / 16
+    hh = h / z; ww = hh * (W / PH_ if v.get('split') else 9 / 16)
     cx = min(max(cx, v.get("xmin", 0) + ww / 2), SW - ww / 2)
     cy = min(max(cy, hh / 2 + (60 if z > 1.2 else 0)), SH - 40 - hh / 2)
     return cx, cy, hh, ang, ex
 
 
-def crop(img, cx, cy, hh, ang):
-    s = H / hh
+PH_ = 1120; FH = 800   # split: DAW panel height, face panel height
+
+
+def crop(img, cx, cy, hh, ang, oh=H):
+    s = oh / hh
     M = cv2.getRotationMatrix2D((cx, cy), ang, s)
-    M[0, 2] += W / 2 - cx; M[1, 2] += H / 2 - cy
-    return cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+    M[0, 2] += W / 2 - cx; M[1, 2] += oh / 2 - cy
+    return cv2.warpAffine(img, M, (W, oh), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
 
 
 def src_time(clip, tau, shift_bars=0):
@@ -118,6 +126,13 @@ for si, shot in enumerate(SHOTS):
     want = {}
     for n, ts in need.items():
         want.setdefault(int(round((ts - tmin) * 60)), []).append(n)
+    split = V[vn].get("split"); OH = PH_ if split else H
+    faces = None
+    if split:
+        f0 = mo["face"]; nfr = nb - na
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{f0 - (n0 - na) / FPS:.3f}", "-i", "/home/claude/mystery/face_graded.mp4",
+                              "-frames:v", str(nfr), "-vf", f"crop=1080:{FH}:0:330", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], capture_output=True).stdout
+        faces = np.frombuffer(raw, np.uint8).reshape(-1, FH, W, 3)
     pr = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{tmin:.3f}", "-to", f"{tmax:.3f}", "-i", f"rec/{clip}.mp4",
                            "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], stdout=subprocess.PIPE)
     k = 0; last = None; maxk = max(want)
@@ -131,18 +146,21 @@ for si, shot in enumerate(SHOTS):
             mv = abs(c1[2] - c0[2]) * (H / c1[2]) * 1.5
             ks = int(min(32, mv / 4)); ks = ks if ks >= 4 else 1
             if ks > 1:
-                acc = np.zeros((H, W, 3), np.float32)
+                acc = np.zeros((OH, W, 3), np.float32)
                 for u in np.linspace(0, 1, ks):
                     c = camera(shot, tau - (1 - u) * 0.5 / FPS, ts - (1 - u) * 0.5 / FPS)
-                    acc += crop(img, c[0], c[1], c[2], c[3])
+                    acc += crop(img, c[0], c[1], c[2], c[3], OH)
                 out = acc / ks
             else:
-                out = crop(img, c1[0], c1[1], c1[2], c1[3]).astype(np.float32)
+                out = crop(img, c1[0], c1[1], c1[2], c1[3], OH).astype(np.float32)
             ex = c1[4]
             if ex > 0:
                 f = out / 255; px = int(round(14 * ex))
                 if px: f[..., 2] = np.roll(f[..., 2], px, 1); f[..., 0] = np.roll(f[..., 0], -px, 1)
                 a = ex ** 2 * 0.9; f = f * (1 - a) + np.array([0.82, 0.93, 1.0], np.float32) * a; out = f * 255
+            if split:
+                fi = faces[min(n - na, len(faces) - 1)].astype(np.float32)
+                out = np.vstack([fi, out]); out[FH - 2:FH + 2] = 12
             tag = "main" if n0 <= n < n1 else ("pre" if n < n0 else "post")
             cv2.imwrite(f"frames/{tag}_{si:02d}_{n:04d}.png", np.clip(out, 0, 255).astype(np.uint8), [cv2.IMWRITE_PNG_COMPRESSION, 1])
         k += 1
