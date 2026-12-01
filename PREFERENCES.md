@@ -287,5 +287,10 @@ _(anti-patterns to never repeat — populated by /feedback over time)_
 - FREQUENCIES (2026-12-01, 173 BPM Cm, J Sewell edit, bars 21-36 = 0:27.75-0:50.05, screen only): 10 song-mode takes
   with his per-file notes (macro = start + filler only; one-chord Serum MIDI; Serum 2 lead; sax; "various sounds,
   perfect fill clip"; putting in the Serum 2 lead "use for specific notes"; mixed drums; Serum 2 drop chords;
-  ShaperBox; mixer). Macro used twice (open + push into the drop). Pipeline: tools/beat-edit/frequencies/. Awaiting feedback.
+  ShaperBox; mixer). Macro used twice (open + push into the drop). Pipeline: tools/beat-edit/frequencies/.
+  - v1 feedback: cut the sax audio-clip shot, go straight from the lead to the mixer; 0:19 the MIDI "isn't correctly
+    aligned" — the drop roll sat at its page end (playhead on the last notes, empty page to the right). **Check every
+    roll shot for page ends: if the notes run out before the crop edge, re-source the same notes from an earlier bar
+    (here bar 35 <- bar 31, note overlap 0.85-0.96 at the hit line).** v2 also: 0.7 s macro opener (was 1.4 s), short
+    zoom punches on the bar-23/25/27/29 downbeats, sax gone (mixer holds 2 bars), whips rebalanced.
 

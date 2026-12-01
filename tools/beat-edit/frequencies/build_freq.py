@@ -33,25 +33,25 @@ V = dict(
     SHAPER2=dict(clip="09_shaper", cx=1330, top=170, h=880),              # the curve dip + ramp
     LEAD06=dict(clip="06_leadin", ph="06_leadin", lead=0.40, top=148, h=860),
     DRUMS=dict(clip="07_drums", cx=1265, top=230, h=640),
-    MIXB=dict(clip="10_mixer", cx=1040, top=160, h=900),                  # strips with the drop meters
+    MIXB=dict(clip="10_mixer", cx=1040, top=160, h=900),
+    DROP_S=dict(clip="08_unl", cx=522 + 282, top=60, h=1000, xmin=522, shift_bars=-4),   # bar 35 shown from bar 31 (same notes, full page)                  # strips with the drop meters
 )
 # (beat0, beat1, view, motion)
 SHOTS = [
-    (0, 4, "MACRO", dict(push=(1.0, 1.12), tilt=(7, 3))),        # bar 21: wide entry
-    (4, 10, "CHORD", dict(push=(1.0, 1.06))),                     # one-chord Serum MIDI
+    (0, 2, "MACRO", dict(push=(1.0, 1.15), tilt=(7, 4))),        # bar 21: quick wide entry
+    (2, 10, "CHORD", dict(push=(1.0, 1.06), punch=8)),            # one-chord Serum MIDI, punch on the bar-23 downbeat
     (10, 14, "LEAD", dict(push=(1.0, 1.06))),                     # Serum 2 lead hits (bar 23 b3 - bar 24 b2)
-    (14, 16, "SAX", dict(push=(1.0, 1.08))),                      # sax sample
-    (16, 20, "MIXA", dict(push=(1.0, 1.10))),                     # bar 25: master + strips moving
-    (20, 26, "CHORD", dict(push=(1.0, 1.07))),                    # bars 26-27.5
-    (26, 29, "LEAD", dict(push=(1.0, 1.05))),                     # lead hits bar 27 b3 - bar 28 b2
-    (29, 32, "MACRO", dict(push=(1.1, 1.45), tilt=(-4, 0))),     # push into the drop (808 pickup)
-    (32, 40, "DROP", dict(push=(1.0, 1.06))),                     # drop: Serum 2 chords (bars 29-30)
+    (14, 20, "MIXA", dict(push=(1.0, 1.10), punch=16)),           # straight to the mixer (no sax), punch on bar 25
+    (20, 26, "CHORD", dict(push=(1.0, 1.07), punch=24)),          # bars 26-27.5, punch on bar 27
+    (26, 29, "LEAD", dict(push=(1.0, 1.05))),                     # lead hits bar 27 b3 - bar 28 b1
+    (29, 32, "MACRO", dict(push=(1.1, 1.45), tilt=(-4, 0))),      # push into the drop (808 pickup)
+    (32, 40, "DROP", dict(push=(1.0, 1.06), punch=36)),           # drop: Serum 2 chords (bars 29-30)
     (40, 42, "SHAPER", dict(push=(1.0, 1.05))),                   # ShaperBox volume on the PRO-800
     (42, 46, "FILL", dict(push=(1.0, 1.06))),                     # Glitch-in-the-Matrix one-shot under the playhead
     (46, 48, "DRUMS", dict(push=(1.0, 1.06))),                    # mixed drums
     (48, 52, "LEAD06", dict(push=(1.0, 1.05))),                   # lead going in, notes hitting (bar 33)
     (52, 56, "SHAPER", dict(push=(1.08, 1.0))),                   # ShaperBox again, pull out
-    (56, 60, "DROP", dict(zoom=dict(punch=0.0, plen=9, z1=1.22, z2=1.28, exit_beats=0.0, zx=700, zy=560))),  # note zoom
+    (56, 60, "DROP_S", dict(zoom=dict(punch=0.0, plen=9, z1=1.22, z2=1.28, exit_beats=0.0, zx=700, zy=560))),  # note zoom
     (60, 64, "MIXB", dict(zoom=dict(punch=0.0, plen=24, z1=1.12, z2=1.2, exit_beats=1.0, zx=1040, zy=610))), # meters + exit
 ]
 
@@ -66,6 +66,9 @@ def camera(shot, tau, src_t):
     T0s, T1s = b0 * BEAT, b1 * BEAT; u = (tau - T0s) / (T1s - T0s)
     z = 1.0; ang = 0.0; ex = 0.0
     if "push" in mo: z = mo["push"][0] + (mo["push"][1] - mo["push"][0]) * u
+    if "punch" in mo and tau >= mo["punch"] * BEAT:
+        dt = tau - mo["punch"] * BEAT
+        z *= 1 + 0.10 * np.exp(-dt / 0.10) * min(1.0, dt * FPS / 2 + 0.5)
     if "tilt" in mo: ang = mo["tilt"][0] + (mo["tilt"][1] - mo["tilt"][0]) * u
     h = v["h"]; cy = v["top"] + h / 2
     if "ph" in v:
@@ -98,8 +101,8 @@ def crop(img, cx, cy, hh, ang):
     return cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
 
 
-def src_time(clip, tau):
-    step = (T0 + tau) / STEP
+def src_time(clip, tau, shift_bars=0):
+    step = (T0 + tau) / STEP + shift_bars * 16
     r = run_for(clip, step)
     return (step - r["b"]) / r["rate"]
 
@@ -110,7 +113,7 @@ for si, shot in enumerate(SHOTS):
     b0, b1, vn, mo = shot; clip = V[vn]["clip"]
     n0 = int(math.ceil(b0 * BEAT * FPS - 1e-6)); n1 = min(NF, int(math.ceil(b1 * BEAT * FPS - 1e-6)))
     na, nb = max(0, n0 - 5), min(NF, n1 + 5)
-    need = {n: src_time(clip, n / FPS) for n in range(na, nb)}
+    need = {n: src_time(clip, n / FPS, V[vn].get("shift_bars", 0)) for n in range(na, nb)}
     tmin = max(0.0, min(need.values()) - 0.05); tmax = max(need.values()) + 0.05
     want = {}
     for n, ts in need.items():
@@ -126,7 +129,7 @@ for si, shot in enumerate(SHOTS):
             tau = n / FPS; ts = need[n]
             c1 = camera(shot, tau, ts); c0 = camera(shot, tau - 0.5 / FPS, ts - 0.5 / FPS)
             mv = abs(c1[2] - c0[2]) * (H / c1[2]) * 1.5
-            ks = int(min(32, mv / 4)); ks = ks if ks >= 6 else 1
+            ks = int(min(32, mv / 4)); ks = ks if ks >= 4 else 1
             if ks > 1:
                 acc = np.zeros((H, W, 3), np.float32)
                 for u in np.linspace(0, 1, ks):
