@@ -284,4 +284,8 @@ _(anti-patterns to never repeat — populated by /feedback over time)_
 - Future edit idea he sent (2026-11-30): @hanzbeats-style — dark warm-lit close-ups of hands on keys (landscape on
   black) cut on the beat with a white audio-reactive particle ring on pure black between shots. Needs him filmed
   playing in low warm light.
+- FREQUENCIES (2026-12-01, 173 BPM Cm, J Sewell edit, bars 21-36 = 0:27.75-0:50.05, screen only): 10 song-mode takes
+  with his per-file notes (macro = start + filler only; one-chord Serum MIDI; Serum 2 lead; sax; "various sounds,
+  perfect fill clip"; putting in the Serum 2 lead "use for specific notes"; mixed drums; Serum 2 drop chords;
+  ShaperBox; mixer). Macro used twice (open + push into the drop). Pipeline: tools/beat-edit/frequencies/. Awaiting feedback.
 
