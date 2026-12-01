@@ -293,4 +293,10 @@ _(anti-patterns to never repeat — populated by /feedback over time)_
     roll shot for page ends: if the notes run out before the crop edge, re-source the same notes from an earlier bar
     (here bar 35 <- bar 31, note overlap 0.85-0.96 at the hit line).** v2 also: 0.7 s macro opener (was 1.4 s), short
     zoom punches on the bar-23/25/27/29 downbeats, sax gone (mixer holds 2 bars), whips rebalanced.
+  - v2 feedback: the drop roll shot "isn't correct" (smooth-follow roll with the play line AT the keyboard edge and no
+    visible playhead: notes slid into the keys, toolbar + velocity lanes in frame) -> **for a play-at-the-edge roll keep
+    a strip of the keyboard in frame (keys light as notes play), crop out toolbar/velocity.** "Not very captivating" +
+    start a few seconds earlier -> start bar 19 (0:25.0); recordings began at bar 21 and bars 13-20 are a different
+    section, so he's recording bars 19-36: hats/drum MIDI rolls, Serum 2 GUI, a face cam for a drop split.
+    **Ask for footage that covers the requested window BEFORE building if the takes start late.**
 
