@@ -40,6 +40,7 @@ V = dict(
     MIXF2=dict(clip="10_mixer", cx=735, top=150, h=700, split=True),                  # face + mixer (real time)
     CHORDF=dict(clip="02_serum_chord", track=0.30, top=200, h=940, xmin=470, split=True, fh=640, fy=350),  # face on top, roll below
     SAXMAC=dict(clip="01_macro", cx=1300, top=560, h=580),                              # Track 8 '#5 Wet Sax' + fade-in, playhead x 1241
+    TRYP=dict(clip="01_macro", cx=1280, top=630, h=460),                               # Track 8 '9. PRO-800 - One Shot - Trypticon at Night'
     DRUMMAC=dict(clip="07_drums", cx=1245, top=180, h=760),                             # Track 10 'Drums mixed', playhead x ~1200
     MIXBF=dict(clip="10_mixer", cx=1040, top=170, h=800, split=True),                 # drop meters under the face
     DROP_S=dict(clip="08_unl", cx=685, top=175, h=765, xmin=470, shift_bars=-4),   # bar 35 shown from bar 31 (same notes, full page)                  # strips with the drop meters
@@ -57,8 +58,7 @@ SHOTS = [   # beats from bar 19 (v5, Dec 2)
     (50, 54, "LEAD06", dict(push=(1.0, 1.05))),                   # lead notes hitting
     (54, 56, "SHAPER", dict(push=(1.0, 1.05))),                   # ShaperBox
     (56, 60, "DRUMMAC", dict(push=(1.06, 1.0), punch=56)),        # drums in the macro (bar 33)
-    (60, 64, "DROP_S", dict(zoom=dict(punch=0.0, plen=9, z1=1.22, z2=1.28, exit_beats=0.0, zx=640, zy=615))),  # note zoom
-    (64, 68, "FILL", dict(push=(1.0, 1.06))),                     # Glitch-in-the-Matrix fill
+    (60, 68, "TRYP", dict(push=(1.0, 1.10), punch=64)),           # Trypticon at Night one-shot (bar 34), playhead riding it
     (68, 72, "SHAPER", dict(zoom=dict(punch=0.0, plen=24, z1=1.12, z2=1.2, exit_beats=1.0, zx=925, zy=650))),   # ShaperBox + exit
 ]
 

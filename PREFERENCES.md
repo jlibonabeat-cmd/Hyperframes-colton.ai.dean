@@ -317,4 +317,8 @@ _(anti-patterns to never repeat — populated by /feedback over time)_
     enters (sax at 0:05) show it on the MACRO following the playhead over that clip (incl. its fade-in), until the
     next element lands; **face + mixer split is disengaging** -> replaced with the drums-macro take (Drums mixed clip
     playing in time) at 0:16 and 0:19.4. Face panel 640 px for a dense roll so its lowest row stays above y 1500.
+  - v5 feedback -> v6: the end section (bars 34-36) = the "Trypticon at Night" PRO-800 one-shot as the MAIN focus,
+    centred, playhead riding it (same treatment as the sax); the drop-roll note zoom there was "irrelevant".
+    **When an audio one-shot / sample enters, frame THAT clip centred in the macro (not at the screen edge); if the
+    take has it under the taskbar, use another take where it sits mid-screen.**
 
