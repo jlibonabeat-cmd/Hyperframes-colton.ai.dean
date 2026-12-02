@@ -44,6 +44,12 @@ Each bullet should end with a date in parentheses — that traces back to the pe
   (warm burn on the vocal entry).
 - Make this the default (variant A) for new DAW reels; offer the exit-rush ending as the alternative.
 
+**Footage from an older project file (Dark Knight, 2026-12-02)**
+- Check the FL title bar (*.flp* name) on every recording. Takes recorded in an earlier save of the project often don't match
+  the final beat (Dark Knight: the 'finish me.flp' chords/preset/one-shots never lined up; only the pluck's first 4 bars did).
+  Say which takes are unusable and why before building.
+- A piano roll where FL doesn't draw the playhead (Dark Knight 808 Dweller) can't be used; ask for a re-record.
+
 **Macro / audio clips**
 8. **Audio elements (sax, one-shots, drum loops, flute) are shown on the MACRO: the clip centred in frame, playhead
    riding it from its entry (incl. the fade-in) until the next element lands.** This is the macro use he likes. A
