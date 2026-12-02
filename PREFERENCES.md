@@ -313,4 +313,8 @@ _(anti-patterns to never repeat — populated by /feedback over time)_
     face split later, not at the start. (4) Plugin cutaways (Pigments / Serum / Smooth Operator / Soft Clipper) when
     the footage has them - none in this batch (only a channel-rack glimpse). (5) Always deliver full 1080x1920 at
     high quality (CRF 12, ~10 Mbps).
+  - v4 feedback -> v5: **face ALWAYS on top in splits** (he rejected roll-top / face-bottom); when a new audio element
+    enters (sax at 0:05) show it on the MACRO following the playhead over that clip (incl. its fade-in), until the
+    next element lands; **face + mixer split is disengaging** -> replaced with the drums-macro take (Drums mixed clip
+    playing in time) at 0:16 and 0:19.4. Face panel 640 px for a dense roll so its lowest row stays above y 1500.
 

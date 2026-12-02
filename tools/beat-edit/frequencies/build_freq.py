@@ -38,27 +38,27 @@ V = dict(
     # split views (face on top 1080x800, DAW below 1080x1120): 'h' = source crop height for the 1080x1120 panel
     MIXF=dict(clip="10_mixer", cx=735, top=150, h=700, split=True, shift_bars=2),      # bars 19-20 filler: mixer from 21-22
     MIXF2=dict(clip="10_mixer", cx=735, top=150, h=700, split=True),                  # face + mixer (real time)
-    CHORDF=dict(clip="02_serum_chord", track=0.30, top=140, h=740, xmin=470, split="bottom"),  # roll on top, face below
+    CHORDF=dict(clip="02_serum_chord", track=0.30, top=200, h=940, xmin=470, split=True, fh=640, fy=350),  # face on top, roll below
+    SAXMAC=dict(clip="01_macro", cx=1300, top=560, h=580),                              # Track 8 '#5 Wet Sax' + fade-in, playhead x 1241
+    DRUMMAC=dict(clip="07_drums", cx=1245, top=180, h=760),                             # Track 10 'Drums mixed', playhead x ~1200
     MIXBF=dict(clip="10_mixer", cx=1040, top=170, h=800, split=True),                 # drop meters under the face
     DROP_S=dict(clip="08_unl", cx=685, top=175, h=765, xmin=470, shift_bars=-4),   # bar 35 shown from bar 31 (same notes, full page)                  # strips with the drop meters
 )
 # (beat0, beat1, view, motion)
-SHOTS = [   # beats from bar 19 (v4, Dec 2)
-    (0, 8, "MACRO0", dict(push=(1.0, 1.12), tilt=(7, 3))),        # bars 19-20: open on the arrangement, held
-    (8, 14, "CHORD", dict(push=(1.0, 1.05))),                     # bar 21: chords enter (playhead tracked in)
-    (14, 18, "CHORDF", dict(push=(1.0, 1.04), face=15.0)),        # chords + you (roll top, face below)
-    (18, 22, "LEAD", dict(push=(1.0, 1.06))),                     # Serum 2 lead hits
-    (22, 26, "MIXF2", dict(face=16.6)),                           # you + mixer, static
-    (26, 34, "CHORD", dict(zoom=dict(punch=4.0, plen=9, z1=1.45, z2=1.55, exit_beats=0.0, zy=690))),  # chords, motion zoom on bar 27
+SHOTS = [   # beats from bar 19 (v5, Dec 2)
+    (0, 8, "MACRO0", dict(push=(1.0, 1.12), tilt=(7, 3))),        # bars 19-20: arrangement, held
+    (8, 14, "CHORDF", dict(push=(1.0, 1.04), face=15.0)),         # bar 21: you on top, chords below
+    (14, 24, "SAXMAC", dict(push=(1.0, 1.10))),                   # sax fades in (0:05) -> kalimba accent at bar 25
+    (24, 34, "CHORD", dict(zoom=dict(punch=6.0, plen=9, z1=1.45, z2=1.55, exit_beats=0.0, zy=690))),  # chords, zoom on bar 27
     (34, 37, "LEAD", dict(push=(1.0, 1.05))),                     # lead hits
     (37, 40, "MACRO", dict(push=(1.1, 1.45), tilt=(-4, 0))),      # push into the drop
-    (40, 46, "DROP", dict(push=(1.0, 1.05), punch=40)),           # DROP: Serum 2 chords, keys lighting
-    (46, 50, "MIXBF", dict(face=20.0)),                           # you + drop meters, static
+    (40, 46, "DROP", dict(push=(1.0, 1.05), punch=40)),           # DROP: Serum 2 chords
+    (46, 50, "DRUMMAC", dict(push=(1.0, 1.06), punch=48)),        # drums in the macro
     (50, 54, "LEAD06", dict(push=(1.0, 1.05))),                   # lead notes hitting
     (54, 56, "SHAPER", dict(push=(1.0, 1.05))),                   # ShaperBox
-    (56, 62, "DROP", dict(push=(1.0, 1.04))),                     # chords bars 33-34.5
-    (62, 64, "MIXB", dict()),                                     # drop meters, static
-    (64, 68, "DROP_S", dict(zoom=dict(punch=0.0, plen=9, z1=1.22, z2=1.28, exit_beats=0.0, zx=640, zy=615))),  # note zoom
+    (56, 60, "DRUMMAC", dict(push=(1.06, 1.0), punch=56)),        # drums in the macro (bar 33)
+    (60, 64, "DROP_S", dict(zoom=dict(punch=0.0, plen=9, z1=1.22, z2=1.28, exit_beats=0.0, zx=640, zy=615))),  # note zoom
+    (64, 68, "FILL", dict(push=(1.0, 1.06))),                     # Glitch-in-the-Matrix fill
     (68, 72, "SHAPER", dict(zoom=dict(punch=0.0, plen=24, z1=1.12, z2=1.2, exit_beats=1.0, zx=925, zy=650))),   # ShaperBox + exit
 ]
 
@@ -113,7 +113,7 @@ def camera(shot, tau, src_t):
         a = min(1.0, (z - 1) / (zc["z1"] - 1))
         if "zx" in zc: cx = cx + (zc["zx"] - cx) * a
         if "zy" in zc: cy = cy + (zc["zy"] - cy) * a
-    hh = h / z; ww = hh * (W / PH_ if v.get('split') else 9 / 16)
+    hh = h / z; ww = hh * (W / (H - v.get('fh', FH)) if v.get('split') else 9 / 16)
     if "track" in v:
         pth = PATH[v["clip"]]; k = min(max(int(round(src_t * 30)), 0), len(pth) - 1)
         cx = pth[k] + (0.5 - v["track"]) * ww
@@ -149,13 +149,13 @@ for si, shot in enumerate(SHOTS):
     want = {}
     for n, ts in need.items():
         want.setdefault(int(round((ts - tmin) * 60)), []).append(n)
-    split = V[vn].get("split"); OH = PH_ if split else H
+    split = V[vn].get("split"); fh = V[vn].get("fh", FH); OH = (H - fh) if split else H
     faces = None
     if split:
         f0 = mo["face"]; nfr = nb - na
         raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{f0 - (n0 - na) / FPS:.3f}", "-i", "/home/claude/mystery/face_graded.mp4",
-                              "-frames:v", str(nfr), "-vf", f"crop=1080:{FH}:0:330", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], capture_output=True).stdout
-        faces = np.frombuffer(raw, np.uint8).reshape(-1, FH, W, 3)
+                              "-frames:v", str(nfr), "-vf", f"crop=1080:{fh}:0:{V[vn].get('fy', 330 + (FH - fh) // 2)}", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], capture_output=True).stdout
+        faces = np.frombuffer(raw, np.uint8).reshape(-1, fh, W, 3)
     pr = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{tmin:.3f}", "-to", f"{tmax:.3f}", "-i", f"rec/{clip}.mp4",
                            "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], stdout=subprocess.PIPE)
     k = 0; last = None; maxk = max(want)
@@ -186,7 +186,7 @@ for si, shot in enumerate(SHOTS):
                 if split == "bottom":
                     out = np.vstack([out, fi]); out[PH_ - 2:PH_ + 2] = 12
                 else:
-                    out = np.vstack([fi, out]); out[FH - 2:FH + 2] = 12
+                    out = np.vstack([fi, out]); out[fh - 2:fh + 2] = 12
             tag = "main" if n0 <= n < n1 else ("pre" if n < n0 else "post")
             cv2.imwrite(f"frames/{tag}_{si:02d}_{n:04d}.png", np.clip(out, 0, 255).astype(np.uint8), [cv2.IMWRITE_PNG_COMPRESSION, 1])
         k += 1
