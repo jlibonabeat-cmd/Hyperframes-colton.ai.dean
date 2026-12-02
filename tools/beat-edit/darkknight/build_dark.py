@@ -45,7 +45,7 @@ PATH = {r: _path(r) for r in ("01", "05", "06", "09")}
 V = dict(
     PLUCK=dict(clip="01_17-11-23", path="01", phx=688, track=0.30, top=340, h=600, xmin=40),          # Serum 2 pluck MIDI (follow view, playhead x 688)
     PIGF=dict(clip="09_17-21-52", path="09", phx=1362, track=0.35, top=300, h=560),           # Pigments #3 -> #4 (follow, playhead x 1362)
-    SMOOTH=dict(clip="11_17-24-56", cx=1075, top=215, h=640),                                 # Smooth Operator: spectrum + name
+    SMOOTH=dict(clip="11_17-24-56", cx=1075, top=105, h=1025),                                # Smooth Operator full screen, zoomed out as far as the frame allows (toolbar/taskbar kept out)
     SMOOTHF=dict(clip="11_17-24-56", cx=1075, top=5, h=1006, split=True),                     # whole Smooth Operator window under the face
     DRUMS=dict(clip="10_17-22-58", phx=800, track=0.35, top=520, h=620),                      # CLICKS + Rum perc loop 130 clips, playhead x 800
     DRUMSW=dict(clip="10_17-22-58", phx=800, track=0.30, top=390, h=720),
@@ -55,7 +55,7 @@ SHOTS_1 = [
     (2, 8, "SMOOTHF", dict(push=(1.0, 1.03), face=16.6)),            # face on top + Smooth Operator through the bar-2 gap (no MIDI moving there)
     (8, 11, "PLUCK", dict(push=(1.0, 1.05))),                        # pluck's second phrase, first note on the cut (bar 3)
     (11, 16, "PIGF", dict(punch=12, push=(1.0, 1.06))),              # Pigments #4 high notes from bar 4 (punch on the note)
-    (16, 23.5, "SMOOTH", dict(punch=20, push=(1.0, 1.12))),          # Smooth Operator spectrum, punch as the lows drop out on bar 6
+    (16, 23.5, "SMOOTH", dict(pan=(880, 1265), push=(1.0, 1.02))),  # Smooth Operator, camera travels across the whole curve (no punch-in)
     (23.5, 28, "SMOOTHF", dict(push=(1.0, 1.03), face=20.0)),        # face + Smooth Operator while Pigments holds one long note
     (28, 32, "PIGF", dict(push=(1.0, 1.06))),                        # Pigments #4 high notes again (bar 8), clean loop cut
 ]
@@ -66,7 +66,7 @@ SHOTS_3 = [
     (8, 12, "DRUMS", dict(push=(1.0, 1.08))),                        # CLICKS + perc loop, playhead riding the clips
     (12, 16, "PIGF", dict(punch=12, push=(1.0, 1.06))),              # Pigments #4 high notes (bar 20), first note on the cut
     (16, 20, "DRUMS", dict(push=(1.04, 1.12), punch=16)),            # CLICKS hit on bar 21
-    (20, 24, "SMOOTH", dict(punch=20, push=(1.0, 1.12))),            # Smooth Operator, punch as the lows drop out on bar 22
+    (20, 24, "SMOOTH", dict(pan=(1265, 880), push=(1.0, 1.02))),    # Smooth Operator, camera travels across the whole curve (no punch-in)
     (24, 28, "SMOOTHF", dict(push=(1.0, 1.03), face=22.6)),          # face + Smooth Operator while Pigments holds C#3
     (28, 32, "PIGF", dict(punch=28, push=(1.0, 1.06))),              # Pigments #4 high notes again (bar 24), clean loop cut
 ]

@@ -44,6 +44,13 @@ Each bullet should end with a date in parentheses — that traces back to the pe
   (warm burn on the vocal entry).
 - Make this the default (variant A) for new DAW reels; offer the exit-rush ending as the alternative.
 
+**Full-screen plugin shots: zoom OUT (Dark Knight v1 feedback, 2026-12-02)**
+- Full-screen (no face) shots of a wide plugin like Smooth Operator were "far too zoomed in". The face-split version
+  (whole window ~970 px wide in the lower panel) looks fine.
+- In full screen, use the tallest crop the frame allows (h ~1025, toolbar + taskbar kept out), so the window fills the width
+  with the arrangement and playhead around it, and pan slowly across the window to show all of it. No punch-ins or strong pushes
+  on plugin shots (push <= 1.02).
+
 **Footage from an older project file (Dark Knight, 2026-12-02)**
 - Check the FL title bar (*.flp* name) on every recording. Takes recorded in an earlier save of the project often don't match
   the final beat (Dark Knight: the 'finish me.flp' chords/preset/one-shots never lined up; only the pluck's first 4 bars did).
