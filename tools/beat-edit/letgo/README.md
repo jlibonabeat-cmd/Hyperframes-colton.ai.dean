@@ -1,0 +1,39 @@
+# Let Go of U (146 BPM, Dm) — J Sewell edit A, Dec 2 2026
+
+Window: from 0:13, "when the main chords stop" = bars 9–16 = 0:13.15–0:26.30 (13.15 s, an 8-bar loop, under the 15 s max).
+
+## Takes (all song-mode, FL clock visible, 1920x1200/60)
+`runs.json` is the clock OCR (`song step = rate*t + b`). Every take's own audio was matched against the beat at the
+clock position (r 0.86–0.96). The recorded audio lags the clock by a constant 150–170 ms, so sync goes by the clock.
+
+| file | label | used |
+|---|---|---|
+| 01_macro | macro | wide tilted opener (bars 9–10.5); Vocal Chop 20 clip entering at bar 13 |
+| 02_pigments | melody 2: MIDI, then preset shown | run 0 MIDI (bars 10.5–11.1, exit zoom bars 16–17); run 1 GUI 'Indistinct*' (bars 14.1–14.75) |
+| 03_pluck | Serum 2 pluck MIDI | bars 11.75–12.75 (pattern ends at bar 13: cut before the page end) |
+| 04_pluckin | pluck going in | not used (note entry, not playback) |
+| 05_bass | bass one shot Scanner: putting in, then follow | run 1 follow only (bars 14.75–15.25) |
+| 06_smooth | Smooth Operator (master) | face split, bars 15.25–16 |
+| 07_comp | MJUCjr | Klangheim VU, bars 11.1–11.75 |
+| 08_shaper | ShaperBox 3 on Vocal Chop 20 | Pitch tab, bars 13.6–14.1 (he clicks Time → Pitch → Filter → Time; tab shown bar 13.14–14.17) |
+
+All rolls and the macro are follow views: playhead fixed at x 1021 (rolls) / x 898 (macro). On this theme the
+playhead is dark teal (R≈0): `(R<12)&(G+B>50)`. Notes: `(G>170)&(G-R>50)&(B>100)&(B<230)`.
+
+## Shot plan (beats from bar 9)
+0–6 MACRO tilt · 6–8.5 Pigments MIDI (first note on the cut) · 8.5–11 MJUCjr VU · 11–15 pluck MIDI (first hit on the cut) ·
+15–18.5 vocal chop on the macro (enters at beat 16) · 18.5–20.5 ShaperBox pitch curve · 20.5–23 Pigments GUI, camera travels
+logo/preset → keys (melody back at beat 22) · 23–25 bass follow (note change on bar 15) · 25–28 face + Smooth Operator ·
+28–32 Pigments MIDI zoom + exit rush. FX: warm burn on the vocal entry, flash + streak on the exit.
+
+## Lessons from the build
+- The melody holds one F#5 for ~1.5 beats at bar 11 and the bass sustains long notes: a roll sitting on one held note
+  reads as a frozen frame. Cut to a plugin there (MJUCjr), and keep bass shots around note changes.
+- Face + melody-roll split didn't work here: with the velocity lane kept out, this melody (y 500–780) lands in the
+  caption zone of the lower panel, and 1.5 beats of lookahead needs a wide crop.
+- Plugin tabs: check which tab is showing per frame (colour scan) and cut inside one tab, never across his click.
+
+## Run
+`python3 build_letgo.py && python3 assemble.py && python3 ../fin_impact.py out/base.mp4 out/imp.mp4 &&
+python3 ../fx_overlays.py out/imp.mp4 out/LET_GO_OF_U_A.mp4 fx.json`.
+Face: `/home/claude/mystery/face_graded.mp4` at 20.0 s (beige hoodie, an earlier session).
