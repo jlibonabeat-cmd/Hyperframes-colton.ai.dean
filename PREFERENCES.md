@@ -10,6 +10,46 @@ Each bullet should end with a date in parentheses — that traces back to the pe
 
 ---
 
+## DAW reel hard rules (distilled from In the dark + Frequencies, 2026-12-02) — check EVERY one before sending
+
+**Footage & sync**
+1. **Prove every take is in time before using it**: correlate the take's own recorded audio with the master at the
+   same pattern position (`tools/cookup-edit/runmatch.py`). Early drafts / patterns he changed later are NOT the beat.
+   Silent OBS audio -> FL clock only, and only song-mode or pattern positions that really repeat.
+2. **Check coverage against his window first.** If the takes don't cover the bars he asked for, say so before
+   building. Borrowed footage (other bars) only as no-note filler, and tell him.
+3. If an attachment he mentions didn't arrive, say so plainly instead of guessing.
+
+**Roll shots**
+4. **The blue playhead line is visible in every roll frame.** Follow the measured playhead path (including its run-in
+   from the page start); for play-at-the-keyboard-edge rolls keep a strip of keys in frame (they light up as notes
+   play). No toolbar or velocity lane in full-screen rolls.
+5. **No page ends**: notes must run to the crop edge. If a take runs out, re-source the same notes from an earlier
+   repeat (verify the overlap).
+6. **Show a roll only from the bar its notes play.** Never pad with the playhead travelling toward notes.
+7. Never hold one roll for 4 bars in a short reel; keep cutting ~every bar to the end.
+
+**Macro / audio clips**
+8. **Audio elements (sax, one-shots, drum loops, flute) are shown on the MACRO: the clip centred in frame, playhead
+   riding it from its entry (incl. the fade-in) until the next element lands.** This is the macro use he likes. A
+   wide tilted macro HOLD (~2-3 s) is the opener. If the clip sits at the screen edge / under the taskbar in one take,
+   use another take where it is mid-screen.
+9. Element-led story from frame one: each shot = the element that just entered.
+
+**Face / mixer / plugins**
+10. **Face ALWAYS on top in splits** (shrink the face panel to ~640 px for a dense roll so notes stay above y 1500).
+11. **Face + mixer split is disengaging**; mixer shots are static (no forced push-in) and short. Prefer a drum macro,
+    the roll, or a plugin.
+12. Plugin crops must be readable: logo + preset name + controls, never a name cut in half.
+13. Plugin cutaways (Pigments / Serum / Smooth Operator / Soft Clipper) only from same-session synced footage; if
+    there is none, say so and ask him to record it.
+
+**Look & delivery**
+14. **Transitions: NEVER the rainbow-band transition; avoid the prism leak.** Whips, zoom-blur and motion zooms are
+    good; an exit rush is fine on the last shot.
+15. No colour grading/filtering.
+16. Deliver 1080x1920 / 30 fps, CRF 12 (~9-10 Mbps).
+
 ## Visual style
 
 _(colors, typography, density, placement — populated by /feedback over time)_
