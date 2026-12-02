@@ -38,6 +38,13 @@ logo/preset → keys (melody back at beat 22) · 23–25 bass follow (note chang
 python3 ../fx_overlays.py out/imp.mp4 out/LET_GO_OF_U_A.mp4 fx.json`.
 Face: `/home/claude/mystery/face_graded.mp4` at 20.0 s (beige hoodie, an earlier session).
 
+## Variant C (`VARIANT=C python3 build_letgo.py`, fx `fx_c.json`)
+Longer holds, face earlier, ends on the face with a clean bar-line cut (loops) instead of the exit rush:
+0–3 macro · 3–6 pluck MIDI (first note) · 6–11 face + Pigments preset as the melody enters · 11–13 pluck hits · 13–15 MJUCjr ·
+15–18 vocal chop on the macro · 18–20.5 ShaperBox Pitch · 20.5–22 quick macro, opposite tilt · 22–25 melody MIDI back on the cut
+(punch) · 25–29 Pigments preset, camera keys → preset name · 29–32 face + Smooth Operator.
+Left out: ShaperBox Time tab (the left-side framing is a flat line and dark), melody bars 11.1–11.75 / 12.4–12.75 / 15.4–16 (held notes).
+
 ## Feedback on A (Dec 2)
 - 0:00–0:01: loved the macro as the Serum pluck comes in → B cuts to the pluck MIDI on its first note (bar 9 b3).
 - 0:11–0:13: the exit zoom was wrong (zoomed past the high note, near-empty grid with the note at the top edge) → B

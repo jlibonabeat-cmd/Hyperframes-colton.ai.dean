@@ -30,6 +30,7 @@ V = dict(
     PIGZ=dict(clip="02_pigments", run=0, phx=1021, track=0.18, top=415, h=470),
     PLUCK=dict(clip="03_pluck", phx=1021, track=0.40, top=290, h=470),                        # Serum 2 pluck MIDI (notes y 400-630)
     COMP=dict(clip="07_comp", cx=1050, top=240, h=520),                                       # MJUCjr: Klangheim logo + VU
+    SHAPERT=dict(clip="08_shaper", cx=800, top=170, h=860, xmin=545),                         # same framing, Time tab (bar 15.22-17)
     SHAPER=dict(clip="08_shaper", cx=800, top=170, h=860, xmin=545),                          # ShaperBox 3 logo + Pitch step curve (tab shown bar 13.14-14.17)
     GUI=dict(clip="02_pigments", run=1, cx=760, top=160, h=700),                            # Pigments GUI full screen, camera travels logo/preset -> keys/knobs
     PIGF=dict(clip="02_pigments", run=0, phx=1021, track=0.10, top=165, h=720, split=True),   # face on top, melody MIDI below
@@ -38,7 +39,7 @@ V = dict(
     SMOOTHF=dict(clip="06_smooth", cx=990, top=0, h=960, split=True),                         # Smooth Operator whole window under the face
 )
 # (beat0, beat1, view, motion) — beats from bar 9
-SHOTS = [
+SHOTS_B = [
     (0, 3, "MACRO", dict(push=(1.0, 1.06), tilt=(7, 4))),          # wide tilted arrangement: bass comes in
     (3, 6, "PLUCK", dict(push=(1.0, 1.05))),                       # Serum 2 pluck MIDI from its first note (bar 9 b3), as Jack asked
     (6, 8.5, "PIG", dict(push=(1.0, 1.05))),                       # Pigments melody, first note on the cut (bar 10 b2)
@@ -52,6 +53,27 @@ SHOTS = [
     (28, 32, "PIGZ", dict(zoom=dict(punch=0.0, plen=8, z1=1.1, z2=1.3, exit_beats=0.75,
                                     ztrack=[(16.0, 688), (16.125, 591), (16.5625, 666), (16.8125, 645)]))),   # zoom leans toward the note at the playhead (40%), whole melody stays in view + exit rush
 ]
+TR_B = {1: "cut", 2: "cut", 3: "whipH", 4: "cut", 5: "whipV", 6: "zoom", 7: "whipH", 8: "whipV", 9: "cut", 10: "zoom"}
+
+# variant C: longer holds, face + Pigments preset as the melody enters, ShaperBox Time tab, ends on the face (clean loop cut)
+SHOTS_C = [
+    (0, 3, "MACRO", dict(push=(1.0, 1.06), tilt=(7, 4))),          # wide tilted arrangement (opener he loved)
+    (3, 6, "PLUCK", dict(push=(1.0, 1.05))),                       # Serum 2 pluck MIDI from its first note
+    (6, 11, "GUIF", dict(push=(1.0, 1.05), face=16.6)),            # face on top, Pigments 'Indistinct*' as the melody enters (bar 10 b2)
+    (11, 13, "PLUCK", dict(push=(1.0, 1.05))),                     # pluck hits again (bar 11 b3 -> 12 b1), first hit on the cut
+    (13, 15, "COMP", dict(push=(1.0, 1.06), punch=14)),            # MJUCjr VU (melody holds a long note here)
+    (15, 18, "VOX", dict(push=(1.0, 1.08))),                       # vocal chop slides in, enters at beat 16
+    (18, 20.5, "SHAPER", dict(push=(1.0, 1.05))),                  # ShaperBox Pitch curve on the chop (before his tab click)
+    (20.5, 22, "MACRO", dict(push=(1.12, 1.2), tilt=(-6, -3))),    # quick wide macro, opposite tilt, into the melody's return
+    (22, 25, "PIG", dict(punch=22, push=(1.0, 1.05))),             # melody back on the cut (bar 14 b2), punch on the note
+    (25, 29, "GUI", dict(pan=(1100, 760), push=(1.04, 1.0))),     # Pigments preset, camera travels keys -> logo/preset as the line jumps up (bar 16.1)
+    (29, 32, "SMOOTHF", dict(face=20.0)),                          # end on the face + Smooth Operator, clean bar-line cut (loops)
+]
+TR_C = {1: "cut", 2: "zoom", 3: "cut", 4: "whipH", 5: "whipV", 6: "zoom", 7: "whipH", 8: "cut", 9: "whipH", 10: "zoom"}
+
+VARIANT = os.environ.get("VARIANT", "B")
+SHOTS = SHOTS_C if VARIANT == "C" else SHOTS_B
+TR = TR_C if VARIANT == "C" else TR_B
 
 
 def _ztrack(keys, bar, glide=0.07):
@@ -172,5 +194,5 @@ for si, shot in enumerate(SHOTS):
     pr.kill()
     report.append((si, n0, n1, round(need[n0], 3), round(need[n1 - 1], 3)))
     print("shot", si, vn, "frames", n0, n1, "src", round(need[n0], 2), "->", round(need[n1 - 1], 2), flush=True)
-json.dump(dict(shots=report, nf=NF), open("plan.json", "w"))
+json.dump(dict(shots=report, nf=NF, tr={str(k): v for k, v in TR.items()}, variant=VARIANT), open("plan.json", "w"))
 print("frames total", NF)
