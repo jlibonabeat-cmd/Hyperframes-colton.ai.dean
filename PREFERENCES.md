@@ -305,4 +305,12 @@ _(anti-patterns to never repeat — populated by /feedback over time)_
     meters on bars 30.5-31 and 34.5-35; waveform shots (fill clip, mixed drums) cut; ends on ShaperBox + exit rush.
     Split DAW panels can't hold a full-height dense roll inside the safe zone -> put the face over mixer/plugin, not
     over a tall roll.
+  - v3 feedback (Dec 2) -> v4 final: (1) **open on the tilted macro/arrangement shot and HOLD it (~2.8 s)** so the
+    intro breathes; bring the 0:13+ element-led storytelling to the start (each shot = the element that just entered).
+    (2) **The blue playhead must be visible in every roll frame**: fixed crops lost it while the playhead was still
+    travelling in from the page start -> crops now follow the measured playhead path (incl. the run-in). (3) The
+    melody roll in a split WITH him (roll on top, face below); **no push-in on mixer shots** (static); the mixer +
+    face split later, not at the start. (4) Plugin cutaways (Pigments / Serum / Smooth Operator / Soft Clipper) when
+    the footage has them - none in this batch (only a channel-rack glimpse). (5) Always deliver full 1080x1920 at
+    high quality (CRF 12, ~10 Mbps).
 
