@@ -52,22 +52,22 @@ V = dict(
 )
 SHOTS_1 = [
     (0, 2, "PLUCK", dict(push=(1.0, 1.05))),                         # pluck from bar 1: the hook (notes stop at bar 1.6)
-    (2, 8, "SMOOTHF", dict(push=(1.0, 1.03), face=16.6)),            # face on top + Smooth Operator through the bar-2 gap (no MIDI moving there)
+    (2, 8, "SMOOTHF", dict(push=(1.0, 1.16), tilt=(6, 2), face=16.6)),  # face + Smooth Operator: J Sewell tilted window, slow rotate + zoom in on the curve
     (8, 11, "PLUCK", dict(push=(1.0, 1.05))),                        # pluck's second phrase, first note on the cut (bar 3)
     (11, 16, "PIGF", dict(punch=12, push=(1.0, 1.06))),              # Pigments #4 high notes from bar 4 (punch on the note)
-    (16, 23.5, "SMOOTH", dict(pan=(880, 1265), push=(1.0, 1.02))),  # Smooth Operator, camera travels across the whole curve (no punch-in)
-    (23.5, 28, "SMOOTHF", dict(push=(1.0, 1.03), face=20.0)),        # face + Smooth Operator while Pigments holds one long note
+    (16, 23.5, "SMOOTH", dict(pan=(880, 1265), push=(1.0, 1.06), tilt=(-4, -1))),  # Smooth Operator: tilted handheld travel across the curve, gentle push
+    (23.5, 28, "SMOOTHF", dict(push=(1.16, 1.0), tilt=(-6, -2), face=20.0)),  # face + Smooth Operator: tilted the other way, slow rotate + zoom out
     (28, 32, "PIGF", dict(push=(1.0, 1.06))),                        # Pigments #4 high notes again (bar 8), clean loop cut
 ]
 TR_1 = {1: "zoom", 2: "cut", 3: "whipH", 4: "whipV", 5: "zoom", 6: "cut"}
 SHOTS_3 = [
     (0, 4, "DRUMSW", dict(push=(1.0, 1.06), tilt=(7, 4))),           # wide tilted arrangement: CLICKS + Rum perc loop 130
-    (4, 8, "SMOOTHF", dict(push=(1.0, 1.03), face=18.2)),            # face on top + Smooth Operator (Pigments holds one long note)
+    (4, 8, "SMOOTHF", dict(push=(1.0, 1.16), tilt=(6, 2), face=18.2)),  # face + Smooth Operator: J Sewell tilted window, slow rotate + zoom in on the curve
     (8, 12, "DRUMS", dict(push=(1.0, 1.08))),                        # CLICKS + perc loop, playhead riding the clips
     (12, 16, "PIGF", dict(punch=12, push=(1.0, 1.06))),              # Pigments #4 high notes (bar 20), first note on the cut
     (16, 20, "DRUMS", dict(push=(1.04, 1.12), punch=16)),            # CLICKS hit on bar 21
-    (20, 24, "SMOOTH", dict(pan=(1265, 880), push=(1.0, 1.02))),    # Smooth Operator, camera travels across the whole curve (no punch-in)
-    (24, 28, "SMOOTHF", dict(push=(1.0, 1.03), face=22.6)),          # face + Smooth Operator while Pigments holds C#3
+    (20, 24, "SMOOTH", dict(pan=(1265, 880), push=(1.0, 1.06), tilt=(4, 1))),    # Smooth Operator: tilted handheld travel across the curve, gentle push
+    (24, 28, "SMOOTHF", dict(push=(1.16, 1.0), tilt=(-6, -2), face=22.6)),  # face + Smooth Operator: tilted the other way, slow rotate + zoom out
     (28, 32, "PIGF", dict(punch=28, push=(1.0, 1.06))),              # Pigments #4 high notes again (bar 24), clean loop cut
 ]
 TR_3 = {1: "whipH", 2: "zoom", 3: "cut", 4: "whipV", 5: "zoom", 6: "whipH", 7: "cut"}

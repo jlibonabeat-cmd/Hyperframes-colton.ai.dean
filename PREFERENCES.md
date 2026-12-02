@@ -47,6 +47,11 @@ Each bullet should end with a date in parentheses — that traces back to the pe
 **Full-screen plugin shots: zoom OUT (Dark Knight v1 feedback, 2026-12-02)**
 - Full-screen (no face) shots of a wide plugin like Smooth Operator were "far too zoomed in". The face-split version
   (whole window ~970 px wide in the lower panel) looks fine.
+- **Plugin shots are never static ("a bit bland", Dark Knight v2).** Frame them the J Sewell way
+  (`_reference/creator-library/jsewellbeats/videos/testing-my-new-kit/analysis.md`: "plugin windows rotated about 5–10°
+  and slowly rotate and push, like a handheld camera"): the subject (the curve/spectrum/meter that moves) centred,
+  window tilted ~6° easing to ~2°, with a slow zoom in (1.0 → 1.16) on one shot and a slow zoom out on the next,
+  tilting the opposite way. Full-screen plugin shots: tilt ~4° → 1° while panning across, push ~1.06.
 - In full screen, use the tallest crop the frame allows (h ~1025, toolbar + taskbar kept out), so the window fills the width
   with the arrangement and playhead around it, and pan slowly across the window to show all of it. No punch-ins or strong pushes
   on plugin shots (push <= 1.02).
