@@ -27,7 +27,7 @@ V = dict(
     MACRO=dict(clip="01_macro", cx=1040, top=150, h=960),                                   # wide: tracks 2-8 + ruler, playhead x 898
     VOX=dict(clip="01_macro", phx=898, track=0.30, top=330, h=560),                          # Track 4 'Vocal Chop 20 - Closure' from bar 13
     PIG=dict(clip="02_pigments", run=0, phx=1021, track=0.40, top=415, h=470),               # melody MIDI (notes y 550-780, velocity lane from 887)
-    PIGZ=dict(clip="02_pigments", run=0, phx=1021, track=0.40, top=415, h=470),
+    PIGZ=dict(clip="02_pigments", run=0, phx=1021, track=0.18, top=415, h=470),
     PLUCK=dict(clip="03_pluck", phx=1021, track=0.40, top=290, h=470),                        # Serum 2 pluck MIDI (notes y 400-630)
     COMP=dict(clip="07_comp", cx=1050, top=240, h=520),                                       # MJUCjr: Klangheim logo + VU
     SHAPER=dict(clip="08_shaper", cx=800, top=170, h=860, xmin=545),                          # ShaperBox 3 logo + Pitch step curve (tab shown bar 13.14-14.17)
@@ -39,7 +39,8 @@ V = dict(
 )
 # (beat0, beat1, view, motion) — beats from bar 9
 SHOTS = [
-    (0, 6, "MACRO", dict(push=(1.0, 1.10), tilt=(7, 3))),          # wide tilted arrangement: bass + pluck come in
+    (0, 3, "MACRO", dict(push=(1.0, 1.06), tilt=(7, 4))),          # wide tilted arrangement: bass comes in
+    (3, 6, "PLUCK", dict(push=(1.0, 1.05))),                       # Serum 2 pluck MIDI from its first note (bar 9 b3), as Jack asked
     (6, 8.5, "PIG", dict(push=(1.0, 1.05))),                       # Pigments melody, first note on the cut (bar 10 b2)
     (8.5, 11, "COMP", dict(push=(1.0, 1.06), punch=9)),            # MJUCjr VU while the melody holds F#5 (roll would sit on one note)
     (11, 15, "PLUCK", dict(push=(1.0, 1.06))),                     # Serum 2 pluck hits (bar 11 b3 -> bar 12), first hit on the cut
@@ -48,8 +49,19 @@ SHOTS = [
     (20.5, 23, "GUI", dict(pan=(760, 1100), push=(1.0, 1.04))),    # Pigments 'Indistinct*': camera travels to the keys as the melody returns (bar 14 b2)
     (23, 25, "BASS", dict(push=(1.0, 1.05))),                      # bass notes, note change on bar 15 (cut before the long held note)
     (25, 28, "SMOOTHF", dict(face=20.0)),                          # face + Smooth Operator (static)
-    (28, 32, "PIGZ", dict(zoom=dict(punch=0.0, plen=8, z1=1.3, z2=1.5, exit_beats=0.75, zy=690))),   # note zoom + exit rush
+    (28, 32, "PIGZ", dict(zoom=dict(punch=0.0, plen=8, z1=1.1, z2=1.3, exit_beats=0.75,
+                                    ztrack=[(16.0, 688), (16.125, 591), (16.5625, 666), (16.8125, 645)]))),   # zoom leans toward the note at the playhead (40%), whole melody stays in view + exit rush
 ]
+
+
+def _ztrack(keys, bar, glide=0.07):
+    """y of the note at the playhead; glides (smoothstep) into each next note over `glide` bars before it lands."""
+    y = keys[0][1]
+    for (b0, y0), (b1, y1) in zip(keys, keys[1:]):
+        if bar >= b1: y = y1
+        elif bar > b1 - glide:
+            u = (bar - (b1 - glide)) / glide; y = y0 + (y1 - y0) * u * u * (3 - 2 * u)
+    return y
 
 
 def ease_out(u): u = min(max(u, 0), 1); return 1 - (1 - u) ** 3
@@ -80,6 +92,7 @@ def camera(shot, tau, src_t):
         a = min(1.0, (z - 1) / (zc["z1"] - 1))
         if "zx" in zc: cx = cx + (zc["zx"] - cx) * a
         if "zy" in zc: cy = cy + (zc["zy"] - cy) * a
+        if "ztrack" in zc: cy = cy + (_ztrack(zc["ztrack"], BAR0 + tau / BAR) - cy) * a
     hh = h / z; ww = hh * (W / (H - v.get('fh', FH)) if v.get('split') else 9 / 16)
     if "track" in v:
         cx = v["phx"] + (0.5 - v["track"]) * ww
@@ -132,7 +145,7 @@ for si, shot in enumerate(SHOTS):
         for n in want.get(k, []):
             tau = n / FPS; ts = need[n]
             c1 = camera(shot, tau, ts); c0 = camera(shot, tau - 0.5 / FPS, ts - 0.5 / FPS)
-            mv = abs(c1[2] - c0[2]) * (H / c1[2]) * 1.5
+            mv = max(abs(c1[2] - c0[2]) * (H / c1[2]) * 1.5, abs(c1[1] - c0[1]) * (H / c1[2]) * 1.2)
             ks = int(min(32, mv / 4)); ks = ks if ks >= 4 else 1
             if ks > 1:
                 acc = np.zeros((OH, W, 3), np.float32)

@@ -28,6 +28,10 @@ Each bullet should end with a date in parentheses — that traces back to the pe
    repeat (verify the overlap).
 6. **Show a roll only from the bar its notes play.** Never pad with the playhead travelling toward notes.
 7. Never hold one roll for 4 bars in a short reel; keep cutting ~every bar to the end.
+7b. **Note zooms keep the playing note well inside the frame.** A punch-in that leaves the held note at the top edge
+   and an empty grid reads as broken (Let Go of U A, 0:11-0:13). Measure the note rows at the playhead per beat and
+   let the zoom lean toward the note being played, with the whole phrase in view; never zoom past the melody's range.
+   A roll sitting on one long held note (melody or sub bass) reads as a frozen frame: cut away or keep it moving.
 
 **Macro / audio clips**
 8. **Audio elements (sax, one-shots, drum loops, flute) are shown on the MACRO: the clip centred in frame, playhead
@@ -35,6 +39,8 @@ Each bullet should end with a date in parentheses — that traces back to the pe
    wide tilted macro HOLD (~2-3 s) is the opener. If the clip sits at the screen edge / under the taskbar in one take,
    use another take where it is mid-screen.
 9. Element-led story from frame one: each shot = the element that just entered.
+   Let Go of U (Dec 2): he loved the wide macro opener *as the Serum pluck comes in* — when an element enters on the
+   macro, cut to that element's MIDI right on its first note.
 
 **Face / mixer / plugins**
 10. **Face ALWAYS on top in splits** (shrink the face panel to ~640 px for a dense roll so notes stay above y 1500).

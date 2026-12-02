@@ -3,7 +3,7 @@ import json, glob, subprocess, numpy as np, cv2, math
 W, H, FPS = 1080, 1920, 30
 plan = json.load(open("plan.json")); NF = plan["nf"]
 BAR = 4 * 60 / 146
-TR = {1: "cut", 2: "whipH", 3: "cut", 4: "whipV", 5: "zoom", 6: "whipH", 7: "whipV", 8: "cut", 9: "zoom"}   # 1/3: melody / pluck note lands on the cut -> hard cut
+TR = {1: "cut", 2: "cut", 3: "whipH", 4: "cut", 5: "whipV", 6: "zoom", 7: "whipH", 8: "whipV", 9: "cut", 10: "zoom"}   # 1/2/4: pluck / melody / pluck note lands on the cut -> hard cut
 files = {}
 for p in glob.glob("frames/*.png"):
     tag, si, n = p.split("/")[-1][:-4].split("_"); files[(tag, int(si), int(n))] = p
