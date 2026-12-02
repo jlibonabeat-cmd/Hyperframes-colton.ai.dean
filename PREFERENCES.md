@@ -33,6 +33,17 @@ Each bullet should end with a date in parentheses — that traces back to the pe
    let the zoom lean toward the note being played, with the whole phrase in view; never zoom past the melody's range.
    A roll sitting on one long held note (melody or sub bass) reads as a frozen frame: cut away or keep it moving.
 
+**Preferred structure (Let Go of U C, 2026-12-02 — "I massively prefer this style")**
+- Hook: wide tilted macro until the first element lands, then that element's MIDI on its first note.
+- Face split EARLY (~0:02-0:04) with the instrument's plugin GUI as the melody enters, held ~2 s (not saved for later).
+- Fewer, longer shots (~11 shots / 13 s, 2-5 beats each); no shot sits on a single held note.
+- Plugin GUIs get a slow camera travel (preset name/logo <-> keys lighting up) instead of a static frame.
+- A second quick macro with the OPPOSITE tilt as the bridge into a returning element; the returning element's MIDI
+  comes back on a hard cut with a zoom punch on the note.
+- End on the face + a plugin with a clean bar-line cut that loops. No exit rush / flash at the end. Only one light FX
+  (warm burn on the vocal entry).
+- Make this the default (variant A) for new DAW reels; offer the exit-rush ending as the alternative.
+
 **Macro / audio clips**
 8. **Audio elements (sax, one-shots, drum loops, flute) are shown on the MACRO: the clip centred in frame, playhead
    riding it from its entry (incl. the fade-in) until the next element lands.** This is the macro use he likes. A
