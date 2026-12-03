@@ -43,34 +43,39 @@ PATH = {r: _path(r) for r in ("01", "05", "06", "09")}
 
 # views: clip, crop (cx, top, h) in source px; 'track' = measured playhead (PATH[path]) or fixed 'phx' at this fraction of the crop width
 V = dict(
-    PLUCK=dict(clip="01_17-11-23", path="01", phx=688, track=0.30, top=340, h=600, xmin=40),          # Serum 2 pluck MIDI (follow view, playhead x 688)
+    PLUCK=dict(clip="01_17-11-23", path="01", phx=688, track=0.30, top=290, h=600, xmin=40),          # Serum 2 pluck MIDI (follow view, playhead x 688)
     PIGF=dict(clip="09_17-21-52", path="09", phx=1362, track=0.35, top=300, h=560),           # Pigments #3 -> #4 (follow, playhead x 1362)
+    PLUCKL=dict(clip="01_17-11-23", path="01", phx=688, track=0.10, top=330, h=560),        # pluck with the playhead near the left edge: more of the coming phrase in view
+    PIG4=dict(clip="06_17-17-56", path="06", track=0.35, top=250, h=520),                    # Pigments #4 page view (playhead on screen bars 2.5-6.5)
+    PIGW=dict(clip="09_17-21-52", path="09", phx=1362, track=0.35, top=130, h=960),           # Pigments wide (keys + held note + grid), for tilted handheld moves
+    PIGFS=dict(clip="09_17-21-52", path="09", phx=1362, track=0.35, top=250, h=620, split=True),  # face on top + Pigments roll below
     SMOOTH=dict(clip="11_17-24-56", cx=1075, top=105, h=1025),                                # Smooth Operator full screen, zoomed out as far as the frame allows (toolbar/taskbar kept out)
     SMOOTHF=dict(clip="11_17-24-56", cx=1075, top=5, h=1006, split=True),                     # whole Smooth Operator window under the face
     DRUMS=dict(clip="10_17-22-58", phx=800, track=0.35, top=520, h=620),                      # CLICKS + Rum perc loop 130 clips, playhead x 800
     DRUMSW=dict(clip="10_17-22-58", phx=800, track=0.30, top=390, h=720),
 )
+FZ = (1.35, 1.1)   # face panels start zoomed in on Jack and slowly pull out (Dark Knight v3 feedback)
 SHOTS_1 = [
-    (0, 2, "PLUCK", dict(push=(1.0, 1.05))),                         # pluck from bar 1: the hook (notes stop at bar 1.6)
-    (2, 8, "SMOOTHF", dict(push=(1.0, 1.16), tilt=(6, 2), face=16.6)),  # face + Smooth Operator: J Sewell tilted window, slow rotate + zoom in on the curve
-    (8, 11, "PLUCK", dict(push=(1.0, 1.05))),                        # pluck's second phrase, first note on the cut (bar 3)
-    (11, 16, "PIGF", dict(punch=12, push=(1.0, 1.06))),              # Pigments #4 high notes from bar 4 (punch on the note)
-    (16, 23.5, "SMOOTH", dict(pan=(880, 1265), push=(1.0, 1.06), tilt=(-4, -1))),  # Smooth Operator: tilted handheld travel across the curve, gentle push
-    (23.5, 28, "SMOOTHF", dict(push=(1.16, 1.0), tilt=(-6, -2), face=20.0)),  # face + Smooth Operator: tilted the other way, slow rotate + zoom out
-    (28, 32, "PIGF", dict(push=(1.0, 1.06))),                        # Pigments #4 high notes again (bar 8), clean loop cut
+    (0, 2, "PLUCK", dict(push=(1.0, 1.05))),                                     # pluck from bar 1: the hook
+    (2, 6.6, "SMOOTHF", dict(push=(1.0, 1.16), tilt=(6, 2), face=16.6, facez=FZ)),  # face (slow zoom out) + Smooth Operator (tilted zoom in); 2.0 s, was 2.6 s
+    (6.6, 8, "PIGW", dict(push=(1.0, 1.08), tilt=(-6, -3))),                     # Pigments wide, tilted handheld push, next note sliding in (bar 3)
+    (8, 11, "PLUCK", dict(push=(1.0, 1.05))),                                    # pluck's second phrase, first note on the cut (bar 3)
+    (11, 16, "PIGF", dict(punch=12, push=(1.0, 1.06))),                          # Pigments #4 high notes from bar 4 (punch on the note)
+    (16, 23.5, "SMOOTH", dict(pan=(880, 1265), push=(1.0, 1.06), tilt=(-4, -1))),  # Smooth Operator full screen: tilted travel across the curve
+    (23.5, 28, "PIGFS", dict(push=(1.0, 1.06), face=20.0, facez=FZ)),            # face (slow zoom out) + Pigments, long note enters on the cut (bar 6.9)
+    (28, 32, "PIGF", dict(punch=28, push=(1.0, 1.06))),                          # Pigments high notes (bar 8) full screen, clean loop cut
 ]
-TR_1 = {1: "zoom", 2: "cut", 3: "whipH", 4: "whipV", 5: "zoom", 6: "cut"}
+TR_1 = {1: "zoom", 2: "whipH", 3: "cut", 4: "whipV", 5: "zoom", 6: "cut", 7: "cut"}
 SHOTS_3 = [
-    (0, 4, "DRUMSW", dict(push=(1.0, 1.06), tilt=(7, 4))),           # wide tilted arrangement: CLICKS + Rum perc loop 130
-    (4, 8, "SMOOTHF", dict(push=(1.0, 1.16), tilt=(6, 2), face=18.2)),  # face + Smooth Operator: J Sewell tilted window, slow rotate + zoom in on the curve
-    (8, 12, "DRUMS", dict(push=(1.0, 1.08))),                        # CLICKS + perc loop, playhead riding the clips
-    (12, 16, "PIGF", dict(punch=12, push=(1.0, 1.06))),              # Pigments #4 high notes (bar 20), first note on the cut
-    (16, 20, "DRUMS", dict(push=(1.04, 1.12), punch=16)),            # CLICKS hit on bar 21
-    (20, 24, "SMOOTH", dict(pan=(1265, 880), push=(1.0, 1.06), tilt=(4, 1))),    # Smooth Operator: tilted handheld travel across the curve, gentle push
-    (24, 28, "SMOOTHF", dict(push=(1.16, 1.0), tilt=(-6, -2), face=22.6)),  # face + Smooth Operator: tilted the other way, slow rotate + zoom out
-    (28, 32, "PIGF", dict(punch=28, push=(1.0, 1.06))),              # Pigments #4 high notes again (bar 24), clean loop cut
+    (0, 4, "DRUMSW", dict(push=(1.0, 1.06), tilt=(7, 4))),                       # wide tilted arrangement: CLICKS + Rum perc loop 130
+    (4, 7, "SMOOTHF", dict(push=(1.0, 1.16), tilt=(6, 2), face=18.2, facez=FZ)),  # face (slow zoom out) + Smooth Operator (tilted zoom in); 1.3 s
+    (7, 12, "DRUMS", dict(push=(1.0, 1.08))),                                    # CLICKS + perc loop, playhead riding the clips
+    (12, 16, "PIGF", dict(punch=12, push=(1.0, 1.06))),                          # Pigments #4 high notes (bar 20), first note on the cut
+    (16, 23.5, "SMOOTH", dict(pan=(1265, 880), push=(1.0, 1.06), tilt=(4, 1))),  # Smooth Operator full screen (no return to the drum loops)
+    (23.5, 28, "PIGFS", dict(push=(1.0, 1.06), face=22.6, facez=FZ)),            # face (slow zoom out) + Pigments, long note enters on the cut (bar 22.9)
+    (28, 32, "PIGF", dict(punch=28, push=(1.0, 1.06))),                          # Pigments high notes (bar 24) full screen, clean loop cut
 ]
-TR_3 = {1: "whipH", 2: "zoom", 3: "cut", 4: "whipV", 5: "zoom", 6: "whipH", 7: "cut"}
+TR_3 = {1: "whipH", 2: "cut", 3: "whipV", 4: "zoom", 5: "cut", 6: "cut"}
 SHOTS = {1: SHOTS_1, 3: SHOTS_3}[SEC]; TR = {1: TR_1, 3: TR_3}[SEC]; VARIANT = f"S{SEC}"
 
 
@@ -115,6 +120,19 @@ def camera(shot, tau, src_t):
 
 
 PH_ = 1120; FH = 800   # split: DAW panel height, face panel height
+FY0, FREG = 230, 1000   # face source region read per split shot (panel at z=1 is y 330..1130)
+FACE_TGT = (470, 630)   # zoom target in the face source: his head + shoulders
+
+
+def face_frame(reg, fh, zz, u):
+    """face panel with a slow zoom: zz=(z_start, z_end) eased over the shot; zoom centres on FACE_TGT, z=1 is the old framing"""
+    z = zz[0] + (zz[1] - zz[0]) * (u * u * (3 - 2 * u))
+    base = (540.0, 330 + fh / 2.0); a = min(max((z - 1.0) / 0.35, 0.0), 1.0)
+    cx = base[0] + (FACE_TGT[0] - base[0]) * a; cy = base[1] + (FACE_TGT[1] - base[1]) * a - FY0
+    w, h = 1080 / z, fh / z
+    x0 = min(max(cx - w / 2, 0), 1080 - w); y0 = min(max(cy - h / 2, 0), FREG - h)
+    M = np.float32([[z, 0, -x0 * z], [0, z, -y0 * z]])
+    return cv2.warpAffine(reg, M, (1080, fh), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
 
 
 def crop(img, cx, cy, hh, ang, oh=H):
@@ -146,8 +164,8 @@ for si, shot in enumerate(SHOTS):
     if split:
         f0 = mo["face"]; nfr = nb - na
         raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{f0 - (n0 - na) / FPS:.3f}", "-i", FACE,
-                              "-frames:v", str(nfr), "-vf", f"crop=1080:{fh}:0:{V[vn].get('fy', 330 + (FH - fh) // 2)}", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], capture_output=True).stdout
-        faces = np.frombuffer(raw, np.uint8).reshape(-1, fh, W, 3)
+                              "-frames:v", str(nfr), "-vf", f"crop=1080:{FREG}:0:{FY0}", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], capture_output=True).stdout
+        faces = np.frombuffer(raw, np.uint8).reshape(-1, FREG, W, 3)
     pr = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{tmin:.3f}", "-to", f"{tmax:.3f}", "-i", f"rec/{clip}.mp4",
                            "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], stdout=subprocess.PIPE)
     k = 0; last = None; maxk = max(want)
@@ -174,7 +192,7 @@ for si, shot in enumerate(SHOTS):
                 if px: f[..., 2] = np.roll(f[..., 2], px, 1); f[..., 0] = np.roll(f[..., 0], -px, 1)
                 a = ex ** 2 * 0.9; f = f * (1 - a) + np.array([0.82, 0.93, 1.0], np.float32) * a; out = f * 255
             if split:
-                fi = faces[min(n - na, len(faces) - 1)].astype(np.float32)
+                fi = face_frame(faces[min(n - na, len(faces) - 1)], fh, mo.get("facez", (1.0, 1.0)), min(max((n - n0) / max(1, n1 - n0 - 1), 0), 1)).astype(np.float32)
                 if split == "bottom":
                     out = np.vstack([out, fi]); out[PH_ - 2:PH_ + 2] = 12
                 else:

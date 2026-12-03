@@ -52,6 +52,12 @@ Each bullet should end with a date in parentheses — that traces back to the pe
   and slowly rotate and push, like a handheld camera"): the subject (the curve/spectrum/meter that moves) centred,
   window tilted ~6° easing to ~2°, with a slow zoom in (1.0 → 1.16) on one shot and a slow zoom out on the next,
   tilting the opposite way. Full-screen plugin shots: tilt ~4° → 1° while panning across, push ~1.06.
+- **Face panels (Dark Knight v3 feedback, 2026-12-03):** frame tighter on Jack and slowly pull out — start ~1.35x
+  on his head and shoulders and ease out to ~1.1x over the shot (`facez` in build_dark.py), while the DAW panel below
+  does its own tilted zoom. Keep the face + plugin split to ~1.5–2 s; he liked the movement but 2.6 s was too long.
+- **Never two similar shots back to back** (e.g. full-screen Smooth Operator then face + Smooth Operator). Follow a plugin
+  shot with a roll or the face over a different element. Don't cut back to an element already shown unless it's doing
+  something new.
 - In full screen, use the tallest crop the frame allows (h ~1025, toolbar + taskbar kept out), so the window fills the width
   with the arrangement and playhead around it, and pan slowly across the window to show all of it. No punch-ins or strong pushes
   on plugin shots (push <= 1.02).
