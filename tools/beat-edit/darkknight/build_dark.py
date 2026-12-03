@@ -46,8 +46,12 @@ V = dict(
     PLUCK=dict(clip="01_17-11-23", path="01", phx=688, track=0.30, top=290, h=600, xmin=40),          # Serum 2 pluck MIDI (follow view, playhead x 688)
     PIGF=dict(clip="09_17-21-52", path="09", phx=1362, track=0.35, top=300, h=560),           # Pigments #3 -> #4 (follow, playhead x 1362)
     PLUCKL=dict(clip="01_17-11-23", path="01", phx=688, track=0.10, top=330, h=560),        # pluck with the playhead near the left edge: more of the coming phrase in view
+    PLUCKS=dict(clip="01_17-11-23", path="01", phx=688, track=0.35, top=410, h=440, xmin=40, split=True),  # face on top + pluck roll
+    PIGW2=dict(clip="09_17-21-52", path="09", phx=1362, track=0.35, top=200, h=670),          # Pigments wide, grid only (velocity lane starts ~y 875)
+    DRUMSF=dict(clip="10_17-22-58", phx=800, track=0.35, top=470, h=600, split=True),        # face on top + CLICKS / perc loop clips
+    SMOOTHD=dict(clip="11_17-24-56", cx=1075, top=230, h=560),                               # Smooth Operator detail: curve + live spectrum, camera travelling across
     PIG4=dict(clip="06_17-17-56", path="06", track=0.35, top=250, h=520),                    # Pigments #4 page view (playhead on screen bars 2.5-6.5)
-    PIGW=dict(clip="09_17-21-52", path="09", phx=1362, track=0.35, top=130, h=960),           # Pigments wide (keys + held note + grid), for tilted handheld moves
+    PIGW=dict(clip="09_17-21-52", path="09", phx=1362, track=0.35, top=130, h=740),           # Pigments wide (keys + held note + grid), for tilted handheld moves
     PIGFS=dict(clip="09_17-21-52", path="09", phx=1362, track=0.35, top=250, h=620, split=True),  # face on top + Pigments roll below
     SMOOTH=dict(clip="11_17-24-56", cx=1075, top=105, h=1025),                                # Smooth Operator full screen, zoomed out as far as the frame allows (toolbar/taskbar kept out)
     SMOOTHF=dict(clip="11_17-24-56", cx=1075, top=5, h=1006, split=True),                     # whole Smooth Operator window under the face
@@ -76,7 +80,31 @@ SHOTS_3 = [
     (28, 32, "PIGF", dict(punch=28, push=(1.0, 1.06))),                          # Pigments high notes (bar 24) full screen, clean loop cut
 ]
 TR_3 = {1: "whipH", 2: "cut", 3: "whipV", 4: "zoom", 5: "cut", 6: "cut"}
-SHOTS = {1: SHOTS_1, 3: SHOTS_3}[SEC]; TR = {1: TR_1, 3: TR_3}[SEC]; VARIANT = f"S{SEC}"
+# variant B (Dec 3): face-first hook, fewer cuts, long Pigments holds that push in on the notes
+SHOTS_1B = [
+    (0, 2.4, "PLUCKS", dict(push=(1.0, 1.05), face=16.6, facez=FZ)),            # hook: face (zoom out) over the pluck's first phrase
+    (2.4, 6.4, "SMOOTH", dict(pan=(880, 1265), push=(1.0, 1.06), tilt=(-4, -1))),  # Smooth Operator full screen through the bar-2 drop-out
+    (6.4, 8, "PIGW", dict(push=(1.0, 1.08), tilt=(6, 3))),                        # Pigments wide, tilted, next note sliding in
+    (8, 11, "PLUCK", dict(push=(1.0, 1.05))),                                     # pluck's second phrase on the cut (bar 3)
+    (11, 16, "PIGF", dict(punch=12, push=(1.0, 1.08))),                           # Pigments notes (bars 3.75-5), punch on the first
+    (16, 22.4, "SMOOTHD", dict(pan=(760, 1390), push=(1.0, 1.1), tilt=(5, 1))),   # J Sewell plugin macro: tight on the spectrum, camera travelling across
+    (22.4, 28, "PIGW2", dict(push=(1.0, 1.15), tilt=(-6, -1))),                   # tilted handheld push as the melody comes back
+    (28, 32, "PIGFS", dict(push=(1.0, 1.06), face=21.0, facez=FZ)),  # end on the face (zoom out) over the bar-8 high notes, loops
+]
+TR_1B = {1: "whipH", 2: "zoom", 3: "cut", 4: "whipV", 5: "zoom", 6: "whipH", 7: "cut"}
+SHOTS_3B = [
+    (0, 4, "DRUMSF", dict(push=(1.0, 1.06), face=18.2, facez=FZ)),               # hook: face (zoom out) over the CLICKS + perc loop clips
+    (4, 6.4, "SMOOTH", dict(pan=(880, 1265), push=(1.0, 1.06), tilt=(-4, -1))),   # Smooth Operator full screen through the melody's rest
+    (6.4, 12, "PIGW", dict(push=(1.0, 1.1), tilt=(6, 2))),                       # Pigments wide, tilted handheld push (bars 18.6-20)
+    (12, 16, "PIGF", dict(punch=12, push=(1.0, 1.06))),                           # Pigments high notes (bar 20), punch on the first
+    (16, 19.5, "SMOOTHF", dict(push=(1.0, 1.16), tilt=(-6, -2), face=22.6, facez=FZ)),  # face (zoom out) + Smooth Operator (melody on one low note)
+    (19.5, 22.4, "DRUMSW", dict(push=(1.0, 1.08), tilt=(7, 3))),                  # wide tilted perc clips through the bar-22 gap
+    (22.4, 28, "PIGW2", dict(push=(1.0, 1.15), tilt=(-6, -1))),                   # tilted handheld push as the melody comes back
+    (28, 32, "PIGFS", dict(push=(1.0, 1.06), face=15.0, facez=FZ)),               # end on the face (zoom out) over the bar-24 high notes, loops
+]
+TR_3B = {1: "whipH", 2: "zoom", 3: "cut", 4: "whipV", 5: "zoom", 6: "whipH", 7: "cut"}
+VAR = os.environ.get("VAR", "A")
+SHOTS = {1: SHOTS_1, 3: SHOTS_3, 11: SHOTS_1B, 13: SHOTS_3B}[SEC + (10 if VAR == "B" else 0)]; TR = {1: TR_1, 3: TR_3, 11: TR_1B, 13: TR_3B}[SEC + (10 if VAR == "B" else 0)]; VARIANT = f"S{SEC}"
 
 
 def ease_out(u): u = min(max(u, 0), 1); return 1 - (1 - u) ** 3

@@ -30,3 +30,9 @@ The beat is 24 bars in three 8-bar sections. Jack wants one piece per section.
 - **Playhead colour on the red ("finish me_3") theme:** grey-teal, about (B, G, R) = (130, 130, 75). `phnotes.py` detects both this and the dark-teal variant.
 - **Melody content:** the Pigments melody is mostly long held C#3 notes. The moving notes (A3 → G#3) fall on bars 4–4.75 and 8–8.75 of each section, so roll shots go there and face or plugin shots cover the held notes.
 - **Taskbar check:** keep crop bottoms above y ≈ 1130. Tilted wide shots otherwise show the Windows taskbar, which `qa_all` plus a taskbar check now catches.
+
+## Variant B (`VAR=B SEC=1|3 python3 build_dark.py`)
+Face-first hook (face over the pluck / over the perc clips, slow zoom out), fewer cuts, a J Sewell plugin macro (S1:
+tight on the Smooth Operator spectrum, camera travelling across), wide tilted Pigments push, end on the face over the
+high notes. S3 B shows the perc clips twice (split at the open, wide through the bar-22 gap) because nothing else covers
+bars 21.9-22.6 without repeating Smooth Operator back to back.
