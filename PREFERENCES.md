@@ -33,6 +33,15 @@ Each bullet should end with a date in parentheses — that traces back to the pe
    let the zoom lean toward the note being played, with the whole phrase in view; never zoom past the melody's range.
    A roll sitting on one long held note (melody or sub bass) reads as a frozen frame: cut away or keep it moving.
 
+**Pacing: calmer (2026-12-07): "a lot of the edits recently are a tad too busy, cuts are too frequent"**
+- Recent edits (Dark Knight, Eyes Closed, Deep In The Water) ran 8–10 shots in ~13–15 s. That's too many.
+- Aim for about 5–6 shots per 15 s: hold each 2.5–3.5 s (≈ 1.5–2 bars), and nothing shorter than ~1.5 s.
+- Let the camera move (tilted slow push/pull, pans across plugins, face zoom-outs) carry the energy instead of cuts.
+- Cut only where something new enters (an element's first note, a section change, a drop). Never cut just to fill time.
+- Fewer transitions too: hard cuts on note entries, and at most 2–3 whips/zooms per edit.
+- Sample / loop content for TikTok and IG (9:16): keep it short for retention. One 8-bar phrase (~13–15 s) that loops beats a
+  30 s piece.
+
 **Preferred structure (Let Go of U C, 2026-12-02 — "I massively prefer this style")**
 - Hook: wide tilted macro until the first element lands, then that element's MIDI on its first note.
 - Face split EARLY (~0:02-0:04) with the instrument's plugin GUI as the melody enters, held ~2 s (not saved for later).
