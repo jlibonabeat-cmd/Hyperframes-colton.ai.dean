@@ -7,7 +7,7 @@ import json, os, subprocess, math, numpy as np, cv2
 
 W, H, FPS = 1080, 1920, 30
 BPM = 131.0; BAR = 4 * 60 / BPM; BEAT = BAR / 4; STEP = BAR / 16
-SEC = 1; VAR = "A"
+SEC = 1; VAR = os.environ.get("VAR", "A")
 BAR0 = 1; NBARS = 8
 T0 = (BAR0 - 1) * BAR
 NF = int(round(NBARS * BAR * FPS))
@@ -56,6 +56,25 @@ SHOTS = [
 ]
 TR = {1: "cut", 2: "zoom", 3: "whipH", 4: "cut", 5: "zoom"}
 VARIANT = "W1"
+if VAR == "B":   # variant B: the footage A left out (Pigments synth page, ShaperBox filter page) + Serum full screen; ends face + YE*
+    V.update(
+        SERUM=dict(clip="02_10-31-57", cx=540, top=120, h=880),                          # Serum 2 window full screen, travel logo -> preset name -> filters
+        PIGSYN=dict(clip="06_10-37-10", cx=620, top=167, h=800),                          # Pigments synth page of the bass preset (engine, filters, funcs, envelopes)
+        SHAPF=dict(clip="07_10-38-07", cx=820, top=150, h=830, split=True),               # face + ShaperBox filter page (Warm LP ramp)
+        BASS4=dict(clip="03_10-33-36", path="03", track=0.35, top=330, h=520, shift_bars=-4),  # rec 03 bars 3-4 shown at 7-8 (25-160 Hz r 0.999)
+        YEF=dict(clip="06_10-37-10", cx=950, top=300, h=620, split=True),                 # face + YE* particles / keys / macros
+    )
+    SHOTS = [
+        (0, 6.5, "SERUM", dict(pan=(540, 1480), push=(1.0, 1.05), tilt=(6, 2))),         # hook: the preset we made, camera travelling across it
+        (6.5, 13, "PIGSYN", dict(pan=(620, 1360), push=(1.05, 1.0), tilt=(-6, -2))),     # bass to G# (bar 2.6): the bass preset's synth page
+        (13, 17, "SHAPF", dict(pan=(820, 1320), push=(1.0, 1.06), tilt=(5, 2), face=16.6, facez=FZ)),  # chord change (bar 4.25): face + filter ramp on the chops
+        (17, 24, "CHORDS", dict(push=(1.0, 1.08), tilt=(-6, -2))),                       # phrase 2: the pad chords
+        (24, 28, "VOX", dict(push=(1.0, 1.08), tilt=(5, 2))),                             # bar 7: vocal chop comes back in (and the bass drops an octave)
+        (28, 32, "YEF", dict(pan=(950, 1170), push=(1.0, 1.06), tilt=(-4, -1), face=20.0, facez=FZ)),  # last bar: face + YE*, clean loop
+    ]
+    TR = {1: "cut", 2: "zoom", 3: "whipH", 4: "cut", 5: "zoom"}
+    VARIANT = "W1B"
+
 
 
 def ease_out(u): u = min(max(u, 0), 1); return 1 - (1 - u) ** 3

@@ -42,6 +42,9 @@ Each bullet should end with a date in parentheses — that traces back to the pe
   change, chord changes, a run of new elements) a faster cut sequence is fine, with each cut landing on one of those changes.
   The cut rate follows the music, not a quota. Before building, list the musical changes per bar; fast runs only go there.
 - Fewer transitions too: hard cuts on note entries, and at most 2–3 whips/zooms per edit.
+- Confirmed on In Waves A (2026-12-07, "love this"): 6 shots in 14.7 s, each cut on a bass/chord/phrase change, the
+  Serum preset we sell shown once in a face split with the camera travelling logo -> preset name (soft promo), ending on
+  face + plugin. Variant B used the footage A left out (Pigments synth page, ShaperBox filter page, Serum full screen).
 - Sample / loop content for TikTok and IG (9:16): keep it short for retention. One 8-bar phrase (~13–15 s) that loops beats a
   30 s piece.
 
