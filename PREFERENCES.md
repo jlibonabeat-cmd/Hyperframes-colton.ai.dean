@@ -38,6 +38,9 @@ Each bullet should end with a date in parentheses — that traces back to the pe
 - Aim for about 5–6 shots per 15 s: hold each 2.5–3.5 s (≈ 1.5–2 bars), and nothing shorter than ~1.5 s.
 - Let the camera move (tilted slow push/pull, pans across plugins, face zoom-outs) carry the energy instead of cuts.
 - Cut only where something new enters (an element's first note, a section change, a drop). Never cut just to fill time.
+- Jack's clarification: "a cut every few seconds should suffice", BUT when the music itself is changing fast (a bassline note
+  change, chord changes, a run of new elements) a faster cut sequence is fine, with each cut landing on one of those changes.
+  The cut rate follows the music, not a quota. Before building, list the musical changes per bar; fast runs only go there.
 - Fewer transitions too: hard cuts on note entries, and at most 2–3 whips/zooms per edit.
 - Sample / loop content for TikTok and IG (9:16): keep it short for retention. One 8-bar phrase (~13–15 s) that loops beats a
   30 s piece.
