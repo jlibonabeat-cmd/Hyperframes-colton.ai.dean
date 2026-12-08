@@ -55,6 +55,7 @@ Each bullet should end with a date in parentheses — that traces back to the pe
 - When several 808s share a pattern, the grey ghost notes in one channel's roll are another 808 playing. Cut to that channel's roll for those notes ("temporarily change to the other 808 midi").
 - Before planning, build a per-16th "who plays" map from each recording's bright notes (`tools/beat-edit/finishme/layout.py`: step = s_now + (note_x - playhead)/px_per_step, voted over frames).
 - Never hold a roll after its last note in that bar.
+- A shifted take only counts if its notes land on the playhead at the same steps. Matching full-mix audio isn't enough: the FINISH ME Spinz take from bars 9-16 had its notes later in the bar than bars 26/30.
 - Fewer transitions too: hard cuts on note entries, and at most 2–3 whips/zooms per edit.
 - Confirmed on In Waves A (2026-12-07, "love this"): 6 shots in 14.7 s, each cut on a bass/chord/phrase change, the
   Serum preset we sell shown once in a face split with the camera travelling logo -> preset name (soft promo), ending on

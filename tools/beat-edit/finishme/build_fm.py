@@ -64,6 +64,8 @@ V = dict(
     CRYPTP=dict(clip=R["09"], phx=92, track=0.03, xmin=86, top=130, h=760),                 # 808 Crypt bars 22-23.75: smooth follow, playhead pinned at the grid edge (x 92)
     CVLR8=dict(clip=R["08"], path="08", track=0.3, xmin=95, top=180, h=700),                # 808 Cvlr Enhanced (Pattern 7, plays bar 20)
     SERAF=dict(clip=R["11"], path="11", track=0.25, xmin=95, top=280, h=520, split=True),   # face + 808 Seraphim
+    SPZ12=dict(clip=R["12"], phx=372, track=0.25, xmin=95, top=200, h=680),                # all-808 take, IKIGAI Spinz selected (26.0-26.65)
+    SPZ12S=dict(clip=R["12"], phx=372, track=0.25, xmin=95, top=200, h=680, shift_bars=-4),  # same, shown at bar 30 (808 band r 0.999 on its notes)
     CV12=dict(clip=R["12"], phx=372, track=0.2, xmin=95, top=200, h=680, smin=26.7, smax=29.9),  # all-808 take with Cvlr selected (26.65-29.96)
     SERAPHZ=dict(clip=R["11"], path="11", track=0.2, xmin=95, top=190, h=700),  # 808 Seraphim bars 25-27, dynamic zoom
     STK7=dict(clip=R["10"], stack=["FACE", "SPINZP", "SNAPSP3"]),                            # drop: face + 808 IKIGAI Spinz + snaps (Crypt bars 17-18.45 skipped: he draws a note at 18.43)
@@ -100,12 +102,12 @@ TR = {1: "zoom", 2: "cut", 3: "cut", 4: "cut", 5: "cut", 6: "whipH"}
 if VAR == "B":
     SHOTS += [
         (37, 41, "SERAPHZ", dict(dyn=(1.0, 1.25, 4), tilt=(-5, -2))),                        # bar 25: Seraphim
-        (41, 45, "SPINZ6Z", dict(dyn=(1.0, 1.25, 4), tilt=(5, 2))),                          # bar 26: IKIGAI Spinz
-        (45, 49, "SERAPHZ", dict(dyn=(1.0, 1.25, 2), tilt=(5, 2))),                          # bar 27: Seraphim (3 hits)
+        (41, 43.5, "SPZ12", dict(push=(1.0, 1.1), tilt=(5, 2))),                             # 26.0-26.62: IKIGAI Spinz (notes 26.25, 26.5)
+        (43.5, 49, "SERAPHZ", dict(dyn=(1.0, 1.25, 4), tilt=(5, 2))),                        # 26.62-28: Seraphim, into its bar-27 hits
         (49, 53, "CV12", dict(dyn=(1.0, 1.25, 4), tilt=(-5, -2))),                           # bar 28: Cvlr
         (53, 57, "SERAF", dict(push=(1.0, 1.06), face=20.0, facez=FZ)),                      # bar 29: face + Seraphim
-        (57, 61, "SPINZ6Z", dict(dyn=(1.0, 1.25, 4), tilt=(-5, -2))),                        # bar 30: IKIGAI Spinz
-        (61, 65, "SERAPHZ", dict(dyn=(1.0, 1.25, 4), tilt=(-5, -2))),                        # bar 31: Seraphim
+        (57, 59.5, "SPZ12S", dict(push=(1.0, 1.1), tilt=(-5, -2))),                          # 30.0-30.62: IKIGAI Spinz
+        (59.5, 65, "SERAPHZ", dict(dyn=(1.0, 1.25, 4), tilt=(-5, -2))),                      # 30.62-32: Seraphim, into its bar-31 hit
         (65, 69, "CVLRF", dict(push=(1.0, 1.06), face=21.0, facez=FZ)),                      # bar 32: face + Cvlr, ends bar 33
     ]
     TR = {1: "zoom", 2: "cut", 3: "cut", 4: "cut", 5: "cut", 6: "whipH", 7: "cut", 8: "cut", 9: "cut", 10: "cut", 11: "cut", 12: "cut", 13: "cut", 14: "cut"}
