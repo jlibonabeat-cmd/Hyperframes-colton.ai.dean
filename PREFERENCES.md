@@ -45,6 +45,12 @@ Each bullet should end with a date in parentheses — that traces back to the pe
 - Never use a roll stretch where FL hides the playhead (auto-scroll pins it behind the keyboard). Check `ph_XX.json` for None across the window.
 - If that bar repeats in the audio, borrow an earlier pass where the line is visible (shift_bars, band spectra r >= 0.96).
 - Also diff note masks on static-page rolls: Crypt had a note drawn in mid-take (bar 18.43), which is now excluded.
+**No stacked piano rolls (2026-12-08, FINISH ME):** "not sure about this double screen section with 2 FL Studio parts".
+- Two FL panels on top of each other read badly: one is always idle or looks out of sync.
+- Use one roll per shot. When 808 parts trade bars, cut on each 808 change instead.
+- Face + one FL panel splits are fine.
+- He asked for "a more dynamic zoom tracking shot on the MIDI" instead: `dyn=(z0, z1, period_beats)` pushes in on the playhead each period, with a quick pull-out on the beat.
+- Keep z1 <= ~1.3 and the playhead ~20% from the left, so upcoming notes stay in frame.
 - Fewer transitions too: hard cuts on note entries, and at most 2–3 whips/zooms per edit.
 - Confirmed on In Waves A (2026-12-07, "love this"): 6 shots in 14.7 s, each cut on a bass/chord/phrase change, the
   Serum preset we sell shown once in a face split with the camera travelling logo -> preset name (soft promo), ending on

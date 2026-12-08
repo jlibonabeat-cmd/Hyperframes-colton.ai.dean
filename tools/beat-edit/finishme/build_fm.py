@@ -36,6 +36,17 @@ def _path(rec):
 
 
 PATH = {r: _path(r) for r in ("09", "10", "11")}
+
+
+def _ymid(rec):
+    rows = json.load(open(f"ph_{rec}.json"))
+    ys = np.array([np.nan if p[3] is None else (p[3] + p[4]) / 2 for p in rows], float)
+    idx = np.nonzero(~np.isnan(ys))[0]
+    ys = np.interp(np.arange(len(ys)), idx, ys[idx])
+    k = np.ones(21) / 21; return np.convolve(np.pad(ys, 10, mode="edge"), k, mode="valid")
+
+
+YMID = {r: _ymid(r) for r in ("09", "10", "11")}
 R = {k: v for k, v in [(f.split("/")[-1][:-4][:2], f.split("/")[-1][:-4]) for f in RUNS]}
 
 STK_PH0 = 960
@@ -45,6 +56,11 @@ V = dict(
     SPINZP=dict(clip=R["10"], path="10", track=0.3, top=400, h=330, xmin=95, panel=640),     # stack: 808 IKIGAI Spinz (Pattern 7)
     SNAPSP3=dict(clip=R["04"], phx=626, track=0.9, xmin=92, top=270, h=380, panel=640),       # stack: snaps landing on the playhead
     SPINZP2=dict(clip=R["10"], path="10", track=0.3, top=360, h=420, xmin=95, panel=960),    # stack: 808 IKIGAI Spinz (Pattern 7)
+    SPINZF=dict(clip=R["10"], path="10", track=0.3, xmin=95, top=330, h=520, split=True),   # face + 808 IKIGAI Spinz (Pattern 7)
+    CRYPTZ=dict(clip=R["09"], path="09", track=0.22, xmin=95, top=130, h=760),  # 808 Crypt bars 19-21, dynamic zoom riding the playhead
+    SPINZZ=dict(clip=R["10"], path="10", track=0.18, xmin=95, top=120, h=760, shift_bars=-4),  # Spinz bars 18.5-19.5 at 22.5-23.5 (808 band r 0.997)
+    SPINZ6Z=dict(clip=R["03"], phx=626, track=0.3, xmin=95, top=240, h=600, shift_bars=-16),  # 808 IKIGAI Spinz Pattern 6 bar 10 shown at 26 (r 1.0)
+    SERAPHZ=dict(clip=R["11"], path="11", track=0.2, xmin=95, top=190, h=700),  # 808 Seraphim bars 25-27, dynamic zoom
     STK7=dict(clip=R["10"], stack=["FACE", "SPINZP", "SNAPSP3"]),                            # drop: face + 808 IKIGAI Spinz + snaps (Crypt bars 17-18.45 skipped: he draws a note at 18.43)
     CRYPTP2=dict(clip=R["09"], path="09", track=0.3, xmin=95, top=250, h=560, panel=960),    # stack: 808 Crypt bars 19-21, playhead sweeping
     DLOOPP=dict(clip=R["07"], phx=340, track=0.02, top=440, h=420, xmin=330, panel=960),     # stack: perc loop clip
@@ -68,10 +84,10 @@ V = dict(
 FZ = (1.35, 1.1)
 SHOTS = [
     (0, 5, "MACRO", dict(push=(1.0, 1.06), tilt=(6, 2))),                                     # pre-drop: the arrangement with the drop clips coming in
-    (5, 13, "STK7", dict(push=(1.0, 1.05), face=15.0, facez=FZ)),                             # DROP (bar 17): face + 808 IKIGAI Spinz + snaps
-    (13, 21, "STKP", dict(push=(1.0, 1.05))),                                                 # bar 19: perc loop enters over the 808 Crypt
+    (5, 13, "SPINZF", dict(push=(1.0, 1.08), face=15.0, facez=FZ)),                          # DROP (bar 17): face + 808 IKIGAI Spinz
+    (13, 21, "CRYPTZ", dict(dyn=(1.0, 1.3, 4), tilt=(5, 2))),                                # bar 19: 808 Crypt, zoom pushes in on the playhead each beat-bar
     (21, 27, "SNAPSF", dict(push=(1.0, 1.05), face=16.6, facez=FZ)),                          # bar 21: the beat drops out (21.5-22) -> face + snaps
-    (27, 31, "CRYPT", dict(push=(1.0, 1.06), tilt=(5, 2))),                                   # bar 22.5-23.5: Crypt full, playhead sweeping (source 18.5-19.5, after the note draw)
+    (27, 31, "SPINZZ", dict(dyn=(1.0, 1.25, 2), tilt=(-5, -2))),                               # bar 22.5: 808 IKIGAI Spinz, dynamic zoom
 ]
 if VAR == "A":
     SHOTS += [(31, 37, "DRUMLOOPF", dict(push=(1.0, 1.05), face=18.2, facez=FZ))]           # bar 23: perc loop re-enters -> end on face + perc
@@ -79,12 +95,13 @@ if VAR == "A":
 else:
     SHOTS += [
         (31, 37, "DRUMLOOPF", dict(push=(1.0, 1.05), face=18.2, facez=FZ)),                  # bar 23: face + perc loop re-entering
-        (37, 45, "STK6", dict(push=(1.0, 1.05))),                                             # bar 25: Pattern 6 break -> 808 Seraphim + IKIGAI Spinz trading bars
+        (37, 41, "SERAPHZ", dict(dyn=(1.0, 1.25, 4), tilt=(-5, -2))),                        # bar 25: Pattern 6 -> 808 Seraphim (plays bar 25), zoom riding the playhead
+        (41, 45, "SPINZ6Z", dict(dyn=(1.0, 1.25, 4), tilt=(5, 2))),                          # bar 26: 808 changes -> IKIGAI Spinz
         (45, 53, "CHOPS", dict(push=(1.0, 1.06), tilt=(5, 2))),                               # bar 27: drums back -> the vocal chops
         (53, 61, "SPINZ6", dict(push=(1.0, 1.06), tilt=(-5, -2))),                           # bar 29: 808 IKIGAI Spinz
-        (61, 69, "STKEND", dict(push=(1.0, 1.04), face=21.0, facez=FZ)),                     # bar 31: face + Seraphim then the other 808 (Cvlr) at bar 32, ends bar 33
+        (61, 69, "CVLRF", dict(push=(1.0, 1.06), face=21.0, facez=FZ)),                      # bar 31: face + the other 808 (Cvlr), ends bar 33
     ]
-    TR = {1: "zoom", 2: "cut", 3: "cut", 4: "cut", 5: "whipH", 6: "cut", 7: "cut", 8: "whipV", 9: "cut"}
+    TR = {1: "zoom", 2: "cut", 3: "cut", 4: "cut", 5: "whipH", 6: "cut", 7: "cut", 8: "cut", 9: "whipV", 10: "cut"}
 VARIANT = "FM" + VAR
 
 
@@ -101,6 +118,11 @@ def camera(shot, tau, src_t):
     if "punch" in mo and tau >= mo["punch"] * BEAT:
         dt = tau - mo["punch"] * BEAT
         z *= 1 + 0.10 * np.exp(-dt / 0.10) * min(1.0, dt * FPS / 2 + 0.5)
+    if "dyn" in mo:
+        z0, z1, per = mo["dyn"]; q = (tau - T0s) / (per * BEAT); k = int(q); f = q - k
+        sm = lambda x: x * x * (3 - 2 * x)
+        if f < 0.14 and k > 0: z = z1 - (z1 - z0) * ease_out(f / 0.14)
+        else: z = z0 + (z1 - z0) * sm(min(max((f - (0.14 if k > 0 else 0)) / (0.86 if k > 0 else 1.0), 0), 1))
     if "tilt" in mo: ang = mo["tilt"][0] + (mo["tilt"][1] - mo["tilt"][0]) * u
     h = v["h"]; cy = v["top"] + h / 2
     cx = v.get("cx", 960)
@@ -118,6 +140,9 @@ def camera(shot, tau, src_t):
         if "zy" in zc: cy = cy + (zc["zy"] - cy) * a
         if "ztrack" in zc: cy = cy + (_ztrack(zc["ztrack"], BAR0 + tau / BAR) - cy) * a
     hh = h / z; ww = hh * (W / v['panel'] if v.get('panel') else (W / (H - v.get('fh', FH)) if v.get('split') else 9 / 16))
+    if v.get("ytrack") and v.get("path") in YMID:
+        ym = YMID[v["path"]]; yy = ym[min(max(int(round(src_t * 30)), 0), len(ym) - 1)]
+        a = min(1.0, max(0.0, (z - 1) / 0.5)); cy = cy + (yy - cy) * (0.35 + 0.65 * a)
     if "track" in v:
         pth = PATH.get(v.get("path"))
         phx = v.get("phx", 960)
