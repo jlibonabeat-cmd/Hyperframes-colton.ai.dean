@@ -17,7 +17,7 @@ FACE = "/home/claude/mystery/face_graded.mp4"
 
 
 def run_for(clip, step, idx=None):
-    rs = sorted([r for r in RUNS[f"rec/{clip}.mp4"] if r["t1"] - r["t0"] > 5], key=lambda r: r["t0"])
+    rs = sorted([r for r in RUNS[f"rec/{clip}.mp4"] if r["t1"] - r["t0"] > 3], key=lambda r: r["t0"])
     if idx is not None: return rs[idx]
     ok = [r for r in rs if r["s0"] - 1 <= step <= r["s1"] + 1]
     return max(ok or rs, key=lambda r: r["t1"] - r["t0"])
@@ -35,7 +35,7 @@ def _path(rec):
     return out
 
 
-PATH = {r: _path(r) for r in ("09", "10", "11")}
+PATH = {r: _path(r) for r in ("08", "09", "10", "11")}
 
 
 def _ymid(rec):
@@ -46,13 +46,13 @@ def _ymid(rec):
     k = np.ones(21) / 21; return np.convolve(np.pad(ys, 10, mode="edge"), k, mode="valid")
 
 
-YMID = {r: _ymid(r) for r in ("09", "10", "11")}
+YMID = {r: _ymid(r) for r in ("08", "09", "10", "11")}
 R = {k: v for k, v in [(f.split("/")[-1][:-4][:2], f.split("/")[-1][:-4]) for f in RUNS]}
 
 STK_PH0 = 960
 V = dict(
     MACRO=dict(clip=R["01"], phx=1496, track=0.6, top=110, h=1000),                            # arrangement, smooth-follow playhead at x 1496: drop clips coming in
-    CRYPTP=dict(clip=R["09"], path="09", track=0.3, xmin=95, top=315, h=440, panel=640),     # stack: 808 Crypt page, playhead sweeping (bars 17-20)
+    CRYPTPOLD=dict(clip=R["09"], path="09", track=0.3, xmin=95, top=315, h=440, panel=640),     # stack: 808 Crypt page, playhead sweeping (bars 17-20)
     SPINZP=dict(clip=R["10"], path="10", track=0.3, top=400, h=330, xmin=95, panel=640),     # stack: 808 IKIGAI Spinz (Pattern 7)
     SNAPSP3=dict(clip=R["04"], phx=626, track=0.9, xmin=92, top=270, h=380, panel=640),       # stack: snaps landing on the playhead
     SPINZP2=dict(clip=R["10"], path="10", track=0.3, top=360, h=420, xmin=95, panel=960),    # stack: 808 IKIGAI Spinz (Pattern 7)
@@ -60,6 +60,11 @@ V = dict(
     CRYPTZ=dict(clip=R["09"], path="09", track=0.22, xmin=95, top=130, h=760),  # 808 Crypt bars 19-21, dynamic zoom riding the playhead
     SPINZZ=dict(clip=R["10"], path="10", track=0.18, xmin=95, top=120, h=760, shift_bars=-4),  # Spinz bars 18.5-19.5 at 22.5-23.5 (808 band r 0.997)
     SPINZ6Z=dict(clip=R["03"], phx=626, track=0.3, xmin=95, top=240, h=600, shift_bars=-16),  # 808 IKIGAI Spinz Pattern 6 bar 10 shown at 26 (r 1.0)
+    CRYPTF=dict(clip=R["09"], path="09", track=0.3, xmin=95, top=330, h=520, split=True),   # face + 808 Crypt (real, bars 17-18.5)
+    CRYPTP=dict(clip=R["09"], phx=92, track=0.03, xmin=86, top=130, h=760),                 # 808 Crypt bars 22-23.75: smooth follow, playhead pinned at the grid edge (x 92)
+    CVLR8=dict(clip=R["08"], path="08", track=0.3, xmin=95, top=180, h=700),                # 808 Cvlr Enhanced (Pattern 7, plays bar 20)
+    SERAF=dict(clip=R["11"], path="11", track=0.25, xmin=95, top=280, h=520, split=True),   # face + 808 Seraphim
+    CV12=dict(clip=R["12"], phx=372, track=0.2, xmin=95, top=200, h=680, smin=26.7, smax=29.9),  # all-808 take with Cvlr selected (26.65-29.96)
     SERAPHZ=dict(clip=R["11"], path="11", track=0.2, xmin=95, top=190, h=700),  # 808 Seraphim bars 25-27, dynamic zoom
     STK7=dict(clip=R["10"], stack=["FACE", "SPINZP", "SNAPSP3"]),                            # drop: face + 808 IKIGAI Spinz + snaps (Crypt bars 17-18.45 skipped: he draws a note at 18.43)
     CRYPTP2=dict(clip=R["09"], path="09", track=0.3, xmin=95, top=250, h=560, panel=960),    # stack: 808 Crypt bars 19-21, playhead sweeping
@@ -84,24 +89,26 @@ V = dict(
 FZ = (1.35, 1.1)
 SHOTS = [
     (0, 5, "MACRO", dict(push=(1.0, 1.06), tilt=(6, 2))),                                     # pre-drop: the arrangement with the drop clips coming in
-    (5, 13, "SPINZF", dict(push=(1.0, 1.08), face=15.0, facez=FZ)),                          # DROP (bar 17): face + 808 IKIGAI Spinz
-    (13, 21, "CRYPTZ", dict(dyn=(1.0, 1.3, 4), tilt=(5, 2))),                                # bar 19: 808 Crypt, zoom pushes in on the playhead each beat-bar
-    (21, 27, "SNAPSF", dict(push=(1.0, 1.05), face=16.6, facez=FZ)),                          # bar 21: the beat drops out (21.5-22) -> face + snaps
-    (27, 31, "SPINZZ", dict(dyn=(1.0, 1.25, 2), tilt=(-5, -2))),                               # bar 22.5: 808 IKIGAI Spinz, dynamic zoom
+    (5, 11, "CRYPTF", dict(push=(1.0, 1.06), face=15.0, facez=FZ, trk=[(17, 0.3), (18.12, 0.3), (18.3, 0.9), (18.5, 0.9)])),  # DROP: face + 808 Crypt (playhead slides right before 18.43 so the note he draws stays off-frame)
+    (11, 16, "CRYPTZ", dict(dyn=(1.0, 1.3, 4), tilt=(5, 2))),                                 # 18.5-20: 808 Crypt, zoom riding the playhead
+    (16, 21, "CVLR8", dict(dyn=(1.0, 1.25, 4), tilt=(-5, -2))),                               # 19.75: Crypt stops, its grey notes are Cvlr -> cut to the Cvlr roll
+    (21, 25, "SNAPSF", dict(push=(1.0, 1.05), face=16.6, facez=FZ)),                          # bar 21: the beat drops out -> face + snaps
+    (25, 30, "CRYPTP", dict(dyn=(1.0, 1.25, 4))),                                # 22-23.75: 808 Crypt back in, playhead at the grid edge
+    (30, 37, "DRUMLOOPF", dict(push=(1.0, 1.05), face=18.2, facez=FZ)),                       # 23.75-25: face + perc loop (bar 24 808 not recorded)
 ]
-if VAR == "A":
-    SHOTS += [(31, 37, "DRUMLOOPF", dict(push=(1.0, 1.05), face=18.2, facez=FZ))]           # bar 23: perc loop re-enters -> end on face + perc
-    TR = {1: "zoom", 2: "cut", 3: "cut", 4: "cut", 5: "whipH"}
-else:
+TR = {1: "zoom", 2: "cut", 3: "cut", 4: "cut", 5: "cut", 6: "whipH"}
+if VAR == "B":
     SHOTS += [
-        (31, 37, "DRUMLOOPF", dict(push=(1.0, 1.05), face=18.2, facez=FZ)),                  # bar 23: face + perc loop re-entering
-        (37, 41, "SERAPHZ", dict(dyn=(1.0, 1.25, 4), tilt=(-5, -2))),                        # bar 25: Pattern 6 -> 808 Seraphim (plays bar 25), zoom riding the playhead
-        (41, 45, "SPINZ6Z", dict(dyn=(1.0, 1.25, 4), tilt=(5, 2))),                          # bar 26: 808 changes -> IKIGAI Spinz
-        (45, 53, "CHOPS", dict(push=(1.0, 1.06), tilt=(5, 2))),                               # bar 27: drums back -> the vocal chops
-        (53, 61, "SPINZ6", dict(push=(1.0, 1.06), tilt=(-5, -2))),                           # bar 29: 808 IKIGAI Spinz
-        (61, 69, "CVLRF", dict(push=(1.0, 1.06), face=21.0, facez=FZ)),                      # bar 31: face + the other 808 (Cvlr), ends bar 33
+        (37, 41, "SERAPHZ", dict(dyn=(1.0, 1.25, 4), tilt=(-5, -2))),                        # bar 25: Seraphim
+        (41, 45, "SPINZ6Z", dict(dyn=(1.0, 1.25, 4), tilt=(5, 2))),                          # bar 26: IKIGAI Spinz
+        (45, 49, "SERAPHZ", dict(dyn=(1.0, 1.25, 2), tilt=(5, 2))),                          # bar 27: Seraphim (3 hits)
+        (49, 53, "CV12", dict(dyn=(1.0, 1.25, 4), tilt=(-5, -2))),                           # bar 28: Cvlr
+        (53, 57, "SERAF", dict(push=(1.0, 1.06), face=20.0, facez=FZ)),                      # bar 29: face + Seraphim
+        (57, 61, "SPINZ6Z", dict(dyn=(1.0, 1.25, 4), tilt=(-5, -2))),                        # bar 30: IKIGAI Spinz
+        (61, 65, "SERAPHZ", dict(dyn=(1.0, 1.25, 4), tilt=(-5, -2))),                        # bar 31: Seraphim
+        (65, 69, "CVLRF", dict(push=(1.0, 1.06), face=21.0, facez=FZ)),                      # bar 32: face + Cvlr, ends bar 33
     ]
-    TR = {1: "zoom", 2: "cut", 3: "cut", 4: "cut", 5: "whipH", 6: "cut", 7: "cut", 8: "cut", 9: "whipV", 10: "cut"}
+    TR = {1: "zoom", 2: "cut", 3: "cut", 4: "cut", 5: "cut", 6: "whipH", 7: "cut", 8: "cut", 9: "cut", 10: "cut", 11: "cut", 12: "cut", 13: "cut", 14: "cut"}
 VARIANT = "FM" + VAR
 
 
@@ -147,7 +154,9 @@ def camera(shot, tau, src_t):
         pth = PATH.get(v.get("path"))
         phx = v.get("phx", 960)
         if pth is not None: phx = pth[min(max(int(round(src_t * 30)), 0), len(pth) - 1)]
-        cx = phx + (0.5 - v["track"]) * ww
+        trk = v["track"]
+        if "trk" in mo: trk = float(np.interp(BAR0 + tau / BAR, [a for a, _ in mo["trk"]], [b for _, b in mo["trk"]]))
+        cx = phx + (0.5 - trk) * ww
     cx = min(max(cx, v.get("xmin", 0) + ww / 2), SW - ww / 2)
     cy = min(max(cy, hh / 2 + (60 if z > 1.2 else 0)), SH - 40 - hh / 2) if not (v.get('split') or v.get('panel')) else cy
     return cx, cy, hh, ang, ex

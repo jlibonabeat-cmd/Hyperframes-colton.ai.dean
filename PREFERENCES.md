@@ -51,6 +51,10 @@ Each bullet should end with a date in parentheses — that traces back to the pe
 - Face + one FL panel splits are fine.
 - He asked for "a more dynamic zoom tracking shot on the MIDI" instead: `dyn=(z0, z1, period_beats)` pushes in on the playhead each period, with a quick pull-out on the beat.
 - Keep z1 <= ~1.3 and the playhead ~20% from the left, so upcoming notes stay in frame.
+**Show the 808 that is actually playing (2026-12-08, FINISH ME):** Jack: "the midi notes are right up to this point then you need to change the part to be on the selected parts that are greyed out"; "pointless shot no note is hit".
+- When several 808s share a pattern, the grey ghost notes in one channel's roll are another 808 playing. Cut to that channel's roll for those notes ("temporarily change to the other 808 midi").
+- Before planning, build a per-16th "who plays" map from each recording's bright notes (`tools/beat-edit/finishme/layout.py`: step = s_now + (note_x - playhead)/px_per_step, voted over frames).
+- Never hold a roll after its last note in that bar.
 - Fewer transitions too: hard cuts on note entries, and at most 2–3 whips/zooms per edit.
 - Confirmed on In Waves A (2026-12-07, "love this"): 6 shots in 14.7 s, each cut on a bass/chord/phrase change, the
   Serum preset we sell shown once in a face split with the camera travelling logo -> preset name (soft promo), ending on
