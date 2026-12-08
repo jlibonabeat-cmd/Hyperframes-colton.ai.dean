@@ -1,0 +1,25 @@
+# DIFFERENT DAY (140 BPM), edit from 0:24 (bar 15) to bar 25 (0:41.1)
+
+**Structure:** pre-drop bars 15-16, drop at bar 17 (0:27.4), breakdown from bar 25 (the edit ends there and loops).
+
+**FL layout:** the clock sits further right in this session, so the OCR crop is `crop=150:46:942:3` (see ocr_all.py).
+
+**Roll views:**
+- 808, snare, clap and cowbell: smooth follow with the playhead pinned at the grid edge (x 92). Onsets come from `edgehits.py`: note pixels appearing just right of the line. px/step is about 94 (808).
+- Hats and pre-drop snare: page view with a sweeping playhead.
+
+| bars | shot |
+|---|---|
+| 15-16.25 | macro (labelled "basic use before drop") |
+| 16.25-17 | pre-drop snare roll (notes 16.62-16.75) |
+| 17-18.07 | DROP: phone reaction cam + 808 (hits 17.0-17.75 + held note) |
+| 18.07-20.75 | hats. Camera starts with the playhead on the right so the roll it just played stays in view through the 18.3-18.6 rest, then leads the rolls at 19.5-20.25 |
+| 20.75-22 | 808, dynamic zoom (hits 21.0-21.75) |
+| 22-23.5 | Smooth Operator master (labelled "use sparingly"): used once, camera travelling across the curve |
+| 23.5-25 | reaction cam + 808, clean loop |
+
+**Face:** IMG_0291 phone reaction cam, sped up 1.07x so the ~65 BPM nods sit at half-time of 140. Offsets 2.55 / 12.65 s are nod bottoms.
+
+**Not used:**
+- Snare pattern (05): one roll every 4 bars, otherwise an empty grid.
+- Clap (06) and cowbell (07): a single tiny tick per bar, so they read as empty rolls.
