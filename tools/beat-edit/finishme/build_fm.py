@@ -113,14 +113,14 @@ if VAR == "B":
     TR = {1: "zoom", 2: "cut", 3: "cut", 4: "cut", 5: "cut", 6: "whipH", 7: "cut", 8: "cut", 9: "cut", 10: "cut", 11: "cut", 12: "cut", 13: "cut", 14: "cut"}
 if VAR == "C":   # hook cut: the 4-808 rotation (bars 25-33), reaction cam on the first hit
     SHOTS = [
-        (0, 4, "SERAF", dict(push=(1.0, 1.06), face=23.66, facez=(1.15, 1.0))),                       # 25: reaction (side-eye) + Seraphim's first hits
+        (0, 4, "SERAF", dict(push=(1.0, 1.06), face=23.66, facez=(1.04, 1.0))),                       # 25: reaction (side-eye) + Seraphim's first hits
         (4, 6.5, "SPZ12", dict(push=(1.0, 1.1), tilt=(5, 2))),                               # 26.0-26.62: IKIGAI Spinz
         (6.5, 12, "SERAPHZ", dict(dyn=(1.0, 1.25, 4), tilt=(5, 2))),                         # 26.62-28: Seraphim
         (12, 16, "CV12", dict(dyn=(1.0, 1.25, 4), tilt=(-5, -2))),                           # 28: Cvlr
-        (16, 20, "SERAF", dict(push=(1.0, 1.06), face=2.44, facez=(1.15, 1.0))),                      # 29: reaction + Seraphim
+        (16, 20, "SERAF", dict(push=(1.0, 1.06), face=2.44, facez=(1.04, 1.0))),                      # 29: reaction + Seraphim
         (20, 22.5, "SPZ12S", dict(push=(1.0, 1.1), tilt=(-5, -2))),                          # 30.0-30.62: IKIGAI Spinz
         (22.5, 28, "SERAPHZ", dict(dyn=(1.0, 1.25, 4), tilt=(-5, -2))),                      # 30.62-32: Seraphim
-        (28, 32, "CVLRF", dict(push=(1.0, 1.06), face=12.08, facez=(1.15, 1.0))),                     # 32: reaction + Cvlr, loops to bar 25
+        (28, 32, "CVLRF", dict(push=(1.0, 1.06), face=12.08, facez=(1.04, 1.0))),                     # 32: reaction + Cvlr, loops to bar 25
     ]
     TR = {k: "cut" for k in range(1, 8)}
 VARIANT = "FM" + VAR
@@ -180,7 +180,7 @@ PH_ = 1120; FH = 800   # split: DAW panel height, face panel height
 FY0, FREG = 230, 1000   # face source region read per split shot (panel at z=1 is y 330..1130)
 FACE_TGT = (470, 630)   # zoom target in the face source: his head + shoulders
 if VAR == "C":   # phone reaction cam (IMG_0291, 4K portrait), sped up 1.12x so his nods sit at half-time of 147
-    FACE = "extra/face_rx.mp4"; FY0 = 600; FACE_TGT = (760, 830)
+    FACE = "extra/face_rx.mp4"; FY0 = 560; FACE_TGT = (620, 1060)
 
 
 def face_frame(reg, fh, zz, u):
