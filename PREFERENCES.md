@@ -41,6 +41,10 @@ Each bullet should end with a date in parentheses — that traces back to the pe
 - Jack's clarification: "a cut every few seconds should suffice", BUT when the music itself is changing fast (a bassline note
   change, chord changes, a run of new elements) a faster cut sequence is fine, with each cut landing on one of those changes.
   The cut rate follows the music, not a quota. Before building, list the musical changes per bar; fast runs only go there.
+**Roll shots must show the tracking line (2026-12-08, FINISH ME):** "doesn't actually show the tracking line of where we are following the midi so feels disengaging".
+- Never use a roll stretch where FL hides the playhead (auto-scroll pins it behind the keyboard). Check `ph_XX.json` for None across the window.
+- If that bar repeats in the audio, borrow an earlier pass where the line is visible (shift_bars, band spectra r >= 0.96).
+- Also diff note masks on static-page rolls: Crypt had a note drawn in mid-take (bar 18.43), which is now excluded.
 - Fewer transitions too: hard cuts on note entries, and at most 2–3 whips/zooms per edit.
 - Confirmed on In Waves A (2026-12-07, "love this"): 6 shots in 14.7 s, each cut on a bass/chord/phrase change, the
   Serum preset we sell shown once in a face split with the camera travelling logo -> preset name (soft promo), ending on

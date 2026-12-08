@@ -45,10 +45,11 @@ V = dict(
     SPINZP=dict(clip=R["10"], path="10", track=0.3, top=400, h=330, xmin=95, panel=640),     # stack: 808 IKIGAI Spinz (Pattern 7)
     SNAPSP3=dict(clip=R["04"], phx=626, track=0.9, xmin=92, top=270, h=380, panel=640),       # stack: snaps landing on the playhead
     SPINZP2=dict(clip=R["10"], path="10", track=0.3, top=360, h=420, xmin=95, panel=960),    # stack: 808 IKIGAI Spinz (Pattern 7)
-    STK7=dict(clip=R["09"], stack=["FACE", "CRYPTP", "SNAPSP3"]),                            # drop: face + 808 Crypt + snaps, in time
+    STK7=dict(clip=R["10"], stack=["FACE", "SPINZP", "SNAPSP3"]),                            # drop: face + 808 IKIGAI Spinz + snaps (Crypt bars 17-18.45 skipped: he draws a note at 18.43)
+    CRYPTP2=dict(clip=R["09"], path="09", track=0.3, xmin=95, top=250, h=560, panel=960),    # stack: 808 Crypt bars 19-21, playhead sweeping
     DLOOPP=dict(clip=R["07"], phx=340, track=0.02, top=440, h=420, xmin=330, panel=960),     # stack: perc loop clip
     SNAPSP=dict(clip=R["04"], phx=626, track=0.9, xmin=0, top=250, h=420, panel=960),        # stack: snaps landing on the playhead
-    STKP=dict(clip=R["07"], stack=["DLOOPP", "SPINZP2"]),
+    STKP=dict(clip=R["07"], stack=["DLOOPP", "CRYPTP2"]),                                    # perc loop + 808 Crypt stacked
     SERAPHP=dict(clip=R["11"], path="11", track=0.45, xmin=95, top=225, h=500, panel=960),   # stack: 808 Seraphim (plays the odd bars)
     SPINZP6=dict(clip=R["03"], phx=626, track=0.3, top=280, h=420, shift_bars=-16, panel=960),  # stack: 808 IKIGAI Spinz Pattern 6 (even bars), bars 9-11 shown at 25-27
     STK6=dict(clip=R["11"], stack=["SERAPHP", "SPINZP6"]),                                   # Seraphim + Spinz trading bars
@@ -57,7 +58,7 @@ V = dict(
     STKEND=dict(clip=R["12"], stack=["FACE", "SERAPHP3", "CVLRP3"]),                         # face + Seraphim (bar 31) + Cvlr (bar 32)                                    # perc loop + 808 IKIGAI Spinz stacked
     DRUMLOOP=dict(clip=R["07"], phx=340, track=0.02, top=150, h=880, xmin=330),               # Perc Loop 'Ultimate Bounce' clip entering at bar 19 (playhead pinned at x 340)
     DRUMLOOPF=dict(clip=R["07"], phx=340, track=0.02, top=150, h=660, xmin=330, split=True),  # face + Vox - Love Me + the perc loop (re-enters bar 23)
-    CRYPT=dict(clip=R["09"], cx=300, xmin=118, top=250, h=620),                                 # 808 Crypt, auto-scroll: notes play at the grid's left edge
+    CRYPT=dict(clip=R["09"], path="09", track=0.3, xmin=95, top=250, h=620, shift_bars=-4),   # Crypt bars 18-19 (playhead visible) shown at 22-23: 25-160 Hz r 0.965-0.997                                 # 808 Crypt, auto-scroll: notes play at the grid's left edge
     SNAPSF=dict(clip=R["04"], phx=626, track=0.95, xmin=0, top=170, h=700, split=True),               # face + Snap - Splint: playhead near the right, notes land on it and trail off
     SERAPH=dict(clip=R["11"], path="11", track=0.45, xmin=95, top=150, h=730),                          # 808 Seraphim #2 (Pattern 6), bars 25-27 real
     CHOPS=dict(clip=R["02"], cx=335, xmin=132, top=150, h=720, shift_bars=-16),                # chops MIDI (Risky slices), Pattern 6 bars 11-13 shown at 27-29
@@ -67,22 +68,23 @@ V = dict(
 FZ = (1.35, 1.1)
 SHOTS = [
     (0, 5, "MACRO", dict(push=(1.0, 1.06), tilt=(6, 2))),                                     # pre-drop: the arrangement with the drop clips coming in
-    (5, 13, "STK7", dict(push=(1.0, 1.05), face=15.0, facez=FZ)),                             # DROP (bar 17): face + 808 Crypt + snaps stacked
-    (13, 21, "STKP", dict(push=(1.0, 1.05))),                                                 # bar 19: perc loop enters over the 808 IKIGAI Spinz
-    (21, 29, "CRYPT", dict(push=(1.0, 1.06), tilt=(5, 2))),                                   # bar 21: drop repeats -> the other 808 (Crypt)
+    (5, 13, "STK7", dict(push=(1.0, 1.05), face=15.0, facez=FZ)),                             # DROP (bar 17): face + 808 IKIGAI Spinz + snaps
+    (13, 21, "STKP", dict(push=(1.0, 1.05))),                                                 # bar 19: perc loop enters over the 808 Crypt
+    (21, 27, "SNAPSF", dict(push=(1.0, 1.05), face=16.6, facez=FZ)),                          # bar 21: the beat drops out (21.5-22) -> face + snaps
+    (27, 31, "CRYPT", dict(push=(1.0, 1.06), tilt=(5, 2))),                                   # bar 22.5-23.5: Crypt full, playhead sweeping (source 18.5-19.5, after the note draw)
 ]
 if VAR == "A":
-    SHOTS += [(29, 37, "DRUMLOOPF", dict(push=(1.0, 1.05), face=18.2, facez=FZ))]           # bar 23: perc loop re-enters -> end on face + perc
-    TR = {1: "zoom", 2: "cut", 3: "whipH", 4: "cut"}
+    SHOTS += [(31, 37, "DRUMLOOPF", dict(push=(1.0, 1.05), face=18.2, facez=FZ))]           # bar 23: perc loop re-enters -> end on face + perc
+    TR = {1: "zoom", 2: "cut", 3: "cut", 4: "cut", 5: "whipH"}
 else:
     SHOTS += [
-        (29, 37, "DRUMLOOPF", dict(push=(1.0, 1.05), face=18.2, facez=FZ)),                  # bar 23: face + perc loop re-entering
+        (31, 37, "DRUMLOOPF", dict(push=(1.0, 1.05), face=18.2, facez=FZ)),                  # bar 23: face + perc loop re-entering
         (37, 45, "STK6", dict(push=(1.0, 1.05))),                                             # bar 25: Pattern 6 break -> 808 Seraphim + IKIGAI Spinz trading bars
         (45, 53, "CHOPS", dict(push=(1.0, 1.06), tilt=(5, 2))),                               # bar 27: drums back -> the vocal chops
         (53, 61, "SPINZ6", dict(push=(1.0, 1.06), tilt=(-5, -2))),                           # bar 29: 808 IKIGAI Spinz
         (61, 69, "STKEND", dict(push=(1.0, 1.04), face=21.0, facez=FZ)),                     # bar 31: face + Seraphim then the other 808 (Cvlr) at bar 32, ends bar 33
     ]
-    TR = {1: "zoom", 2: "cut", 3: "whipH", 4: "cut", 5: "cut", 6: "cut", 7: "whipV", 8: "cut"}
+    TR = {1: "zoom", 2: "cut", 3: "cut", 4: "cut", 5: "whipH", 6: "cut", 7: "cut", 8: "whipV", 9: "cut"}
 VARIANT = "FM" + VAR
 
 
