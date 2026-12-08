@@ -56,6 +56,12 @@ Each bullet should end with a date in parentheses — that traces back to the pe
 - Before planning, build a per-16th "who plays" map from each recording's bright notes (`tools/beat-edit/finishme/layout.py`: step = s_now + (note_x - playhead)/px_per_step, voted over frames).
 - Never hold a roll after its last note in that bar.
 - A shifted take only counts if its notes land on the playhead at the same steps. Matching full-mix audio isn't enough: the FINISH ME Spinz take from bars 9-16 had its notes later in the bar than bars 26/30.
+**Phone reaction cam is fair game (2026-12-08, Jack sent IMG_0291):** "you could use footage like this also for future edits".
+- The footage: a 4K portrait phone shot of him listening, nodding and screw-facing in the studio (beige hoodie, black fleece).
+- Use it in face splits, and especially as a hook: open on a reaction (side-eye or screw face) over the first big hit.
+- Its audio is usually a different track, so don't sync to it. Instead match his nod tempo to the beat: measure the nods, speed the clip up or slow it down (e.g. 1.12x for 147 BPM), and pick offsets so a nod bottom lands on the shot's downbeat.
+- The head is bigger than on the webcam, so use a lighter face zoom (1.15 to 1.0).
+- Keep using the webcam face clip too. Never mix outfits within one edit unless he says it's fine.
 - Fewer transitions too: hard cuts on note entries, and at most 2–3 whips/zooms per edit.
 - Confirmed on In Waves A (2026-12-07, "love this"): 6 shots in 14.7 s, each cut on a bass/chord/phrase change, the
   Serum preset we sell shown once in a face split with the camera travelling logo -> preset name (soft promo), ending on

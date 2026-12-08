@@ -28,3 +28,9 @@ New in build_fm.py: **stacked views** (`stack=[...]`, each sub-view has `panel=<
 - Snare (rec 05): the pattern is off-screen to the left.
 - Cvlr single take (rec 08): 2 bars only.
 - Pattern-6 macro (rec 13): one macro shot per edit is enough.
+
+V3 hook cut (`VAR=C`): bars 25-33 (0:39-0:52), the 4-808 rotation. Seraphim / Spinz / Seraphim / Cvlr, cut on each 808 change.
+- Face splits use the phone reaction cam (IMG_0291.MOV: 4K portrait, 60 fps, audio is not this beat).
+- Prep: `ffmpeg -i IMG_0291.MOV -an -vf "setpts=PTS/1.12,fps=30,scale=1080:1920" extra/face_rx.mp4`. The 1.12x speed-up moves his ~65 BPM nods to half-time of 147.
+- Settings: FY0=600, FACE_TGT=(760,830), facez (1.15, 1.0) because the head is bigger than on the webcam. Face offsets are picked on nod bottoms (ys.npy), so a nod lands on each split's downbeat.
+- Frame 104: the source has a dropped OBS frame, patched by copying frame 103.

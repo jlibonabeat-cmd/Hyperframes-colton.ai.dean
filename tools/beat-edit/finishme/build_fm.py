@@ -8,7 +8,7 @@ import json, os, subprocess, math, numpy as np, cv2
 W, H, FPS = 1080, 1920, 30
 BPM = 147.0; BAR = 4 * 60 / BPM; BEAT = BAR / 4; STEP = BAR / 16
 VAR = os.environ.get("VAR", "A")
-BAR0 = 15.75; NBARS = 9.25 if VAR == "A" else 17.25
+BAR0 = 25 if VAR == "C" else 15.75; NBARS = 8 if VAR == "C" else (9.25 if VAR == "A" else 17.25)
 T0 = (BAR0 - 1) * BAR
 NF = int(round(NBARS * BAR * FPS))
 SW, SH = 1920, 1200
@@ -111,6 +111,18 @@ if VAR == "B":
         (65, 69, "CVLRF", dict(push=(1.0, 1.06), face=21.0, facez=FZ)),                      # bar 32: face + Cvlr, ends bar 33
     ]
     TR = {1: "zoom", 2: "cut", 3: "cut", 4: "cut", 5: "cut", 6: "whipH", 7: "cut", 8: "cut", 9: "cut", 10: "cut", 11: "cut", 12: "cut", 13: "cut", 14: "cut"}
+if VAR == "C":   # hook cut: the 4-808 rotation (bars 25-33), reaction cam on the first hit
+    SHOTS = [
+        (0, 4, "SERAF", dict(push=(1.0, 1.06), face=23.66, facez=(1.15, 1.0))),                       # 25: reaction (side-eye) + Seraphim's first hits
+        (4, 6.5, "SPZ12", dict(push=(1.0, 1.1), tilt=(5, 2))),                               # 26.0-26.62: IKIGAI Spinz
+        (6.5, 12, "SERAPHZ", dict(dyn=(1.0, 1.25, 4), tilt=(5, 2))),                         # 26.62-28: Seraphim
+        (12, 16, "CV12", dict(dyn=(1.0, 1.25, 4), tilt=(-5, -2))),                           # 28: Cvlr
+        (16, 20, "SERAF", dict(push=(1.0, 1.06), face=2.44, facez=(1.15, 1.0))),                      # 29: reaction + Seraphim
+        (20, 22.5, "SPZ12S", dict(push=(1.0, 1.1), tilt=(-5, -2))),                          # 30.0-30.62: IKIGAI Spinz
+        (22.5, 28, "SERAPHZ", dict(dyn=(1.0, 1.25, 4), tilt=(-5, -2))),                      # 30.62-32: Seraphim
+        (28, 32, "CVLRF", dict(push=(1.0, 1.06), face=12.08, facez=(1.15, 1.0))),                     # 32: reaction + Cvlr, loops to bar 25
+    ]
+    TR = {k: "cut" for k in range(1, 8)}
 VARIANT = "FM" + VAR
 
 
@@ -167,12 +179,14 @@ def camera(shot, tau, src_t):
 PH_ = 1120; FH = 800   # split: DAW panel height, face panel height
 FY0, FREG = 230, 1000   # face source region read per split shot (panel at z=1 is y 330..1130)
 FACE_TGT = (470, 630)   # zoom target in the face source: his head + shoulders
+if VAR == "C":   # phone reaction cam (IMG_0291, 4K portrait), sped up 1.12x so his nods sit at half-time of 147
+    FACE = "extra/face_rx.mp4"; FY0 = 600; FACE_TGT = (760, 830)
 
 
 def face_frame(reg, fh, zz, u):
     """face panel with a slow zoom: zz=(z_start, z_end) eased over the shot; zoom centres on FACE_TGT, z=1 is the old framing"""
     z = zz[0] + (zz[1] - zz[0]) * (u * u * (3 - 2 * u))
-    base = (540.0, 330 + fh / 2.0); a = min(max((z - 1.0) / 0.35, 0.0), 1.0)
+    base = (540.0, FY0 + FREG / 2.0); a = min(max((z - 1.0) / 0.35, 0.0), 1.0)
     cx = base[0] + (FACE_TGT[0] - base[0]) * a; cy = base[1] + (FACE_TGT[1] - base[1]) * a - FY0
     w, h = 1080 / z, fh / z
     x0 = min(max(cx - w / 2, 0), 1080 - w); y0 = min(max(cy - h / 2, 0), FREG - h)
