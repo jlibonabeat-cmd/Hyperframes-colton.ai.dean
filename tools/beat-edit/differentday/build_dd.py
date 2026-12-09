@@ -12,7 +12,7 @@ T0 = (BAR0 - 1) * BAR
 NF = int(round(NBARS * BAR * FPS))
 SW, SH = 1920, 1200
 RUNS = json.load(open("runs.json"))
-FACE = "extra/face_rx140.mp4"
+FACE = "extra/face_cap140.mp4"   # new cap clip (copy_A886...mov), sped up 1.1x
 
 
 def run_for(clip, step, idx=None):
@@ -45,20 +45,20 @@ V = dict(
     HATS=dict(clip=R["03"], path="03", track=0.3, xmin=95, top=300, h=620),                    # hi-hats (page view, rolls 19.5-20.25)
     SNARE=dict(clip=R["05"], phx=92, track=0.06, xmin=86, top=380, h=520),                     # snare pattern (roll 20.06-20.25)
     B808=dict(clip=R["04"], phx=92, track=0.06, xmin=91, top=380, h=600),                      # 808 full, dynamic zoom
+    HATS4=dict(clip=R["03"], path="03", track=0.3, xmin=95, top=300, h=620, shift_bars=-4),  # hats bars 18-19.5 shown at 22-23.5 (hat band r 0.99/0.97)
     SO=dict(clip=R["08"], cx=300, top=240, h=560),                                             # Smooth Operator on the master (once)
     SNAREF=dict(clip=R["05"], phx=92, track=0.06, xmin=86, top=420, h=480, split=True),        # face + snare (roll 24.0-24.3)
 )
 FZ = (1.04, 1.0)
 SHOTS = [
-    (0, 5, "MACRO", dict(push=(1.0, 1.06), tilt=(6, 2))),                       # 15-16.25: pre-drop, the arrangement
-    (5, 8, "SNPRE", dict(push=(1.0, 1.12), tilt=(-5, -2))),                     # 16.25: snare roll (16.62-16.75) into the drop
-    (8, 12.28, "B808F", dict(push=(1.0, 1.05), face=2.55, facez=FZ)),              # 17: DROP, reaction + 808 (hits 17.0-17.75, held into 18)
-    (12.28, 23, "HATS", dict(push=(1.0, 1.15), tilt=(5, 2), trk=[(18.07, 0.85), (18.5, 0.85), (18.64, 0.3)])),                    # 18.25-20.75: hats through the rolls at 19.5-20.25
+    (0, 8, "MACRO", dict(push=(1.0, 1.08), tilt=(6, 2))),                       # 15-17: pre-drop, the arrangement
+    (8, 12.28, "B808F", dict(push=(1.0, 1.05), face=5.03, facez=FZ)),           # 17: DROP, reaction + 808 (hits 17.0-17.75, held into 18)
+    (12.28, 23, "HATS", dict(push=(1.0, 1.15), tilt=(5, 2), trk=[(18.07, 0.85), (18.5, 0.85), (18.64, 0.3)])),  # 18.07-20.75: hats, rolls 19.5-20.25
     (23, 28, "B808", dict(dyn=(1.0, 1.25, 4))),                                 # 20.75-22: 808 pattern again (hits 21.0-21.75)
-    (28, 34, "SO", dict(pan=(300, 860), push=(1.0, 1.05), tilt=(5, 2))),        # 22-23.5: Smooth Operator on the master (once)
-    (34, 40, "B808F", dict(push=(1.0, 1.05), face=12.65, facez=FZ)),            # 23.5-25: reaction + 808 (23.5, 23.75, held bar 24), loops
+    (28, 34, "HATS4", dict(push=(1.0, 1.12), tilt=(-5, -2), trk=[(22.0, 0.85), (22.5, 0.85), (22.64, 0.3)])),                  # 22-23.5: hats
+    (34, 40, "B808F", dict(push=(1.0, 1.05), face=15.12, facez=FZ)),            # 23.5-25: reaction + 808, loops
 ]
-TR = {1: "cut", 2: "zoom", 3: "cut", 4: "cut", 5: "whipH", 6: "cut"}
+TR = {1: "zoom", 2: "cut", 3: "whipH", 4: "cut", 5: "cut"}
 VARIANT = "DD" + VAR
 
 
@@ -115,7 +115,7 @@ def camera(shot, tau, src_t):
 PH_ = 1120; FH = 800   # split: DAW panel height, face panel height
 FY0, FREG = 230, 1000   # face source region read per split shot (panel at z=1 is y 330..1130)
 FACE_TGT = (470, 630)   # zoom target in the face source: his head + shoulders
-FY0 = 560; FACE_TGT = (620, 1060)   # phone reaction cam framing (full width, desk in view)
+FY0 = 500; FACE_TGT = (790, 880)   # cap clip framing: cap, guitar, shoulders
 
 
 def face_frame(reg, fh, zz, u):

@@ -62,6 +62,10 @@ Each bullet should end with a date in parentheses — that traces back to the pe
 - Its audio is usually a different track, so don't sync to it. Instead match his nod tempo to the beat: measure the nods, speed the clip up or slow it down (e.g. 1.12x for 147 BPM), and pick offsets so a nod bottom lands on the shot's downbeat.
 - The head is bigger than on the webcam. Jack found 1.15x "too zoomed in, we need to seem a bit further away", so show the full frame width (facez 1.04 to 1.0) with the desk in view. For wider shots, the phone has to be placed further back when filming.
 - Keep using the webcam face clip too. Never mix outfits within one edit unless he says it's fine.
+**Every shot must be relevant to what you hear (2026-12-09, DIFFERENT DAY):** Jack said the pre-drop snare roll (4 tiny notes waiting off to the right of the playhead) and the Smooth Operator master shot "have no relevance".
+- A roll shot only earns its place if its notes hit the playhead while you can hear them. Notes sitting off to the side waiting don't count.
+- Master-chain plugin shots (labelled "use sparingly") are optional. Leave them out unless there's a clear moment for them; another roll of a playing element is better.
+- New face clip (copy_A886...mov, 1080x1920 30 fps, blue cap + guitars): his preferred footage from now on. Speed it up so his nods match the beat (1.1x at 140 BPM) and use FY0=500, FACE_TGT=(790,880). Trim the start (sitting down) and the end (reaching for the phone at ~27 s).
 - Fewer transitions too: hard cuts on note entries, and at most 2–3 whips/zooms per edit.
 - Confirmed on In Waves A (2026-12-07, "love this"): 6 shots in 14.7 s, each cut on a bass/chord/phrase change, the
   Serum preset we sell shown once in a face split with the camera travelling logo -> preset name (soft promo), ending on
