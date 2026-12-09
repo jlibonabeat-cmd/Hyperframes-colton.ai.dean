@@ -47,12 +47,14 @@ V = dict(
     SNARE=dict(clip=R["05"], phx=92, track=0.06, xmin=86, top=380, h=520),                     # snare pattern (roll 20.06-20.25)
     B808=dict(clip=R["04"], phx=92, track=0.06, xmin=91, top=380, h=600),                      # 808 full, dynamic zoom
     HATS4=dict(clip=R["03"], path="03", track=0.3, xmin=95, top=300, h=620, shift_bars=-4),  # hats bars 18-19.5 shown at 22-23.5 (hat band r 0.99/0.97)
-    FACEFULL=dict(clip=R["01"]),                                                              # full-screen face (breakdown)
+    FACEFULL=dict(clip=R["01"]),
+    HATSF=dict(clip=R["03"], path="03", track=0.3, xmin=95, top=300, h=620, split=True),      # face + hats
+    SNAREC=dict(clip=R["05"], phx=92, track=0.06, xmin=91, top=340, h=600),                    # snare fills (rolls 20.0-20.3, 24.0-24.3), pinned playhead                                                              # full-screen face (breakdown)
     SO=dict(clip=R["08"], cx=300, top=240, h=560),                                             # Smooth Operator on the master (once)
     SNAREF=dict(clip=R["05"], phx=92, track=0.06, xmin=86, top=420, h=480, split=True),        # face + snare (roll 24.0-24.3)
 )
 FZ = (1.04, 1.0)
-FO = dict(A=(5.03, 15.12, 8.24), B=(9.38, 12.4, 15.73))[VAR]   # face offsets on nod bottoms: drop split, end split, breakdown full
+FO = dict(A=(5.03, 15.12, 8.24), B=(9.38, 12.4, 15.73), C=(3.55, 11.33, 19.33))[VAR]   # face offsets on nod bottoms: drop split, end split, breakdown full
 SHOTS = [
     (0, 4.28, "B808F", dict(push=(1.0, 1.05), face=FO[0], facez=FZ)),          # 17: DROP, reaction + 808 (hits 17.0-17.75)
     (4.28, 15, "HATS", dict(push=(1.0, 1.15), tilt=(5, 2), trk=[(18.07, 0.85), (18.5, 0.85), (18.64, 0.3)])),  # 18.07-20.75: hats
@@ -62,6 +64,18 @@ SHOTS = [
     (32, 40, "FACEFULL", dict(push=(1.0, 1.06), face=FO[2])),                   # 25-27: breakdown (drums/808 out), full-screen vibing, loops
 ]
 TR = {1: "whipH", 2: "cut", 3: "cut", 4: "cut", 5: "cut"}
+if VAR == "C":   # alt cut: 808 MIDI hook, snare fills get their own shots, face over hats and 808, breakdown on face
+    SHOTS = [
+        (0, 4.28, "B808", dict(dyn=(1.0, 1.25, 4))),                                          # 17: DROP on the 808 MIDI (hits 17.0-17.75)
+        (4.28, 11, "HATSF", dict(push=(1.0, 1.08), face=FO[0], facez=FZ, trk=[(18.07, 0.85), (18.5, 0.85), (18.64, 0.3)])),  # 18.07: face + hats
+        (11, 13.5, "SNAREC", dict(push=(1.0, 1.12))),                            # 19.75: snare fill lands (20.0-20.3)
+        (13.5, 20, "B808F", dict(push=(1.0, 1.05), face=FO[1], facez=FZ)),                    # 20.375: face + 808 (hits 21.0-21.75)
+        (20, 27, "HATS4", dict(push=(1.0, 1.12), tilt=(-5, -2), trk=[(22.0, 0.85), (22.5, 0.85), (22.64, 0.3)])),  # 22: hats
+        (27, 29.5, "SNAREC", dict(push=(1.0, 1.12))),                        # 23.6: snare fill (24.0-24.3)
+        (29.5, 32, "B808", dict(dyn=(1.0, 1.2, 4))),                                          # 24.375: 808 into the breakdown
+        (32, 40, "FACEFULL", dict(push=(1.0, 1.06), face=FO[2])),                             # 25-27: breakdown, full-screen vibing, loops
+    ]
+    TR = {1: "whipH", 2: "cut", 3: "cut", 4: "whipV", 5: "cut", 6: "cut", 7: "cut"}
 VARIANT = "DD" + VAR
 
 

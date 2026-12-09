@@ -34,3 +34,12 @@ Without the tone-map step the HLG footage comes out pale.
 - `VAR=A`: graded cap clip (regraded 2026-12-09 with a softer filter: copy_EDA4E031...mov, same take as copy_A886). Face offsets 5.03 / 15.12 / 8.24.
 - `VAR=B`: graded no-cap clip (copy_EA853...mov). Sped up 1.07x, FY0 470, face offsets 9.38 / 12.4 / 15.73.
 - Both clips are HLG HDR and get the tone-map step (see above).
+
+`VAR=C` (2026-12-09), regraded cap clip:
+- Drop on the 808 MIDI full screen.
+- Face + hats at 18.07.
+- Snare fill cutaways for 19.75-20.375 and 23.75-24.375. They cut in just before each roll and out as soon as it's played (grid empty after).
+- Face + 808 at 20.375, hats at 22, 808 at 24.375.
+- Full-screen face breakdown at 25-27.
+
+Snare view: no tilt, because tilt exposes the keyboard strip. xmin=91 keeps the pinned playhead line at the frame edge.
