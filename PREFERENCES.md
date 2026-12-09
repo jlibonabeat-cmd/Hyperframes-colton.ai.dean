@@ -72,6 +72,10 @@ Each bullet should end with a date in parentheses — that traces back to the pe
   `zscale=tin=arib-std-b67:min=bt2020nc:pin=bt2020:rin=tv:t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=mobius:param=0.3:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p`
   and tag the output as bt709.
 - Before delivering, compare a face frame from the edit side by side with his file.
+**Start on the drop (2026-12-09, DIFFERENT DAY):** "start at the drop not 2 seconds before, and lengthen the later part instead".
+- Open right on the first hit of the drop. No pre-drop macro lead-in unless he asks.
+- Spend the length at the end instead. When the recordings run out at a breakdown, he chose a full-screen vibing shot of himself (phone clip) for 2 bars, cut on the bar so it loops.
+- This is an exception to "never full-frame face": it's fine on the 9:16 phone clips in a breakdown.
 - Fewer transitions too: hard cuts on note entries, and at most 2–3 whips/zooms per edit.
 - Confirmed on In Waves A (2026-12-07, "love this"): 6 shots in 14.7 s, each cut on a bass/chord/phrase change, the
   Serum preset we sell shown once in a face split with the camera travelling logo -> preset name (soft promo), ending on

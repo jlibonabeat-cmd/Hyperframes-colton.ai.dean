@@ -7,12 +7,13 @@ import json, os, subprocess, math, numpy as np, cv2
 W, H, FPS = 1080, 1920, 30
 BPM = 140.0; BAR = 4 * 60 / BPM; BEAT = BAR / 4; STEP = BAR / 16
 VAR = os.environ.get("VAR", "A")
-BAR0 = 15; NBARS = 10
+BAR0 = 17; NBARS = 10
 T0 = (BAR0 - 1) * BAR
 NF = int(round(NBARS * BAR * FPS))
 SW, SH = 1920, 1200
 RUNS = json.load(open("runs.json"))
-FACE = "extra/face_cap140.mp4"   # new cap clip (copy_A886...mov), sped up 1.1x
+FACE = "extra/face_cap140.mp4"   # graded cap clip (copy_A886...mov), HLG->709, sped up 1.1x
+if VAR == "B": FACE = "extra/face_nocap140.mp4"   # graded no-cap clip (copy_EA853...mov), HLG->709, sped up 1.07x
 
 
 def run_for(clip, step, idx=None):
@@ -46,19 +47,21 @@ V = dict(
     SNARE=dict(clip=R["05"], phx=92, track=0.06, xmin=86, top=380, h=520),                     # snare pattern (roll 20.06-20.25)
     B808=dict(clip=R["04"], phx=92, track=0.06, xmin=91, top=380, h=600),                      # 808 full, dynamic zoom
     HATS4=dict(clip=R["03"], path="03", track=0.3, xmin=95, top=300, h=620, shift_bars=-4),  # hats bars 18-19.5 shown at 22-23.5 (hat band r 0.99/0.97)
+    FACEFULL=dict(clip=R["01"]),                                                              # full-screen face (breakdown)
     SO=dict(clip=R["08"], cx=300, top=240, h=560),                                             # Smooth Operator on the master (once)
     SNAREF=dict(clip=R["05"], phx=92, track=0.06, xmin=86, top=420, h=480, split=True),        # face + snare (roll 24.0-24.3)
 )
 FZ = (1.04, 1.0)
+FO = dict(A=(5.03, 15.12, 8.24), B=(9.38, 12.4, 15.73))[VAR]   # face offsets on nod bottoms: drop split, end split, breakdown full
 SHOTS = [
-    (0, 8, "MACRO", dict(push=(1.0, 1.08), tilt=(6, 2))),                       # 15-17: pre-drop, the arrangement
-    (8, 12.28, "B808F", dict(push=(1.0, 1.05), face=5.03, facez=FZ)),           # 17: DROP, reaction + 808 (hits 17.0-17.75, held into 18)
-    (12.28, 23, "HATS", dict(push=(1.0, 1.15), tilt=(5, 2), trk=[(18.07, 0.85), (18.5, 0.85), (18.64, 0.3)])),  # 18.07-20.75: hats, rolls 19.5-20.25
-    (23, 28, "B808", dict(dyn=(1.0, 1.25, 4))),                                 # 20.75-22: 808 pattern again (hits 21.0-21.75)
-    (28, 34, "HATS4", dict(push=(1.0, 1.12), tilt=(-5, -2), trk=[(22.0, 0.85), (22.5, 0.85), (22.64, 0.3)])),                  # 22-23.5: hats
-    (34, 40, "B808F", dict(push=(1.0, 1.05), face=15.12, facez=FZ)),            # 23.5-25: reaction + 808, loops
+    (0, 4.28, "B808F", dict(push=(1.0, 1.05), face=FO[0], facez=FZ)),          # 17: DROP, reaction + 808 (hits 17.0-17.75)
+    (4.28, 15, "HATS", dict(push=(1.0, 1.15), tilt=(5, 2), trk=[(18.07, 0.85), (18.5, 0.85), (18.64, 0.3)])),  # 18.07-20.75: hats
+    (15, 20, "B808", dict(dyn=(1.0, 1.25, 4))),                                 # 20.75-22: 808 (hits 21.0-21.75)
+    (20, 26, "HATS4", dict(push=(1.0, 1.12), tilt=(-5, -2), trk=[(22.0, 0.85), (22.5, 0.85), (22.64, 0.3)])),  # 22-23.5: hats
+    (26, 32, "B808F", dict(push=(1.0, 1.05), face=FO[1], facez=FZ)),            # 23.5-25: reaction + 808
+    (32, 40, "FACEFULL", dict(push=(1.0, 1.06), face=FO[2])),                   # 25-27: breakdown (drums/808 out), full-screen vibing, loops
 ]
-TR = {1: "zoom", 2: "cut", 3: "whipH", 4: "cut", 5: "cut"}
+TR = {1: "whipH", 2: "cut", 3: "cut", 4: "cut", 5: "cut"}
 VARIANT = "DD" + VAR
 
 
@@ -116,6 +119,7 @@ PH_ = 1120; FH = 800   # split: DAW panel height, face panel height
 FY0, FREG = 230, 1000   # face source region read per split shot (panel at z=1 is y 330..1130)
 FACE_TGT = (470, 630)   # zoom target in the face source: his head + shoulders
 FY0 = 500; FACE_TGT = (790, 880)   # cap clip framing: cap, guitar, shoulders
+if VAR == "B": FY0 = 470; FACE_TGT = (540, 900)   # no-cap clip framing (closer shot): head, hoodie, lamp
 
 
 def face_frame(reg, fh, zz, u):
@@ -193,6 +197,20 @@ def render(si, shot, vn, OH, emit):
 report = []
 for si, shot in enumerate(SHOTS):
     b0, b1, vn, mo = shot; v = V[vn]
+    if vn == "FACEFULL":   # full-screen face (breakdown), slow push, no colour change
+        n0 = int(math.ceil(b0 * BEAT * FPS - 1e-6)); n1 = min(NF, int(math.ceil(b1 * BEAT * FPS - 1e-6))); na = max(0, n0 - 5); nb = min(NF, n1 + 5)
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{mo['face'] - (n0 - na) / FPS:.3f}", "-i", FACE, "-frames:v", str(nb - na),
+                              "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], capture_output=True).stdout
+        fr = np.frombuffer(raw, np.uint8).reshape(-1, H, W, 3)
+        z0, z1 = mo.get("push", (1.0, 1.06)); cx, cy = mo.get("ctr", (540, 900))
+        for n in range(na, nb):
+            u = min(max((n - n0) / max(1, n1 - n0 - 1), 0), 1); z = z0 + (z1 - z0) * (u * u * (3 - 2 * u))
+            M = np.float32([[z, 0, cx - cx * z], [0, z, cy - cy * z]])
+            out = cv2.warpAffine(np.ascontiguousarray(fr[min(n - na, len(fr) - 1)]), M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
+            tag = "main" if n0 <= n < n1 else ("pre" if n < n0 else "post")
+            cv2.imwrite(f"frames/{tag}_{si:02d}_{n:04d}.png", out, [cv2.IMWRITE_PNG_COMPRESSION, 1])
+        report.append((si, n0, n1, mo["face"], mo["face"])); print("shot", si, vn, "frames", n0, n1, flush=True)
+        continue
     if "stack" in v:
         os.makedirs("panels", exist_ok=True); PHs = H // len(v["stack"])
         n0 = int(math.ceil(b0 * BEAT * FPS - 1e-6)); n1 = min(NF, int(math.ceil(b1 * BEAT * FPS - 1e-6))); na = max(0, n0 - 5); nb = min(NF, n1 + 5)

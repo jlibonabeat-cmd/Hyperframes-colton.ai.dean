@@ -28,3 +28,9 @@
 `ffmpeg -i copy_A886...mov -an -vf "setpts=PTS/1.1,fps=30,zscale=tin=arib-std-b67:min=bt2020nc:pin=bt2020:rin=tv:t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=mobius:param=0.3:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p" -c:v libx264 -crf 12 -color_primaries bt709 -color_trc bt709 -colorspace bt709 extra/face_cap140.mp4`
 
 Without the tone-map step the HLG footage comes out pale.
+
+**2026-12-09 re-cut:** starts on the drop (bar 17, 0:27.4) and runs to bar 27 (0:44.6), about 17 s.
+- Bars 25-27 are the breakdown (drums and 808 out, no OBS footage), shown as a full-screen vibing face (`FACEFULL`, slow push).
+- `VAR=A`: graded cap clip. Face offsets 5.03 / 15.12 / 8.24.
+- `VAR=B`: graded no-cap clip (copy_EA853...mov). Sped up 1.07x, FY0 470, face offsets 9.38 / 12.4 / 15.73.
+- Both clips are HLG HDR and get the tone-map step (see above).
