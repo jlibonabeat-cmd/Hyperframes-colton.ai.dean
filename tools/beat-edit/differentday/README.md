@@ -31,6 +31,6 @@ Without the tone-map step the HLG footage comes out pale.
 
 **2026-12-09 re-cut:** starts on the drop (bar 17, 0:27.4) and runs to bar 27 (0:44.6), about 17 s.
 - Bars 25-27 are the breakdown (drums and 808 out, no OBS footage), shown as a full-screen vibing face (`FACEFULL`, slow push).
-- `VAR=A`: graded cap clip. Face offsets 5.03 / 15.12 / 8.24.
+- `VAR=A`: graded cap clip (regraded 2026-12-09 with a softer filter: copy_EDA4E031...mov, same take as copy_A886). Face offsets 5.03 / 15.12 / 8.24.
 - `VAR=B`: graded no-cap clip (copy_EA853...mov). Sped up 1.07x, FY0 470, face offsets 9.38 / 12.4 / 15.73.
 - Both clips are HLG HDR and get the tone-map step (see above).
