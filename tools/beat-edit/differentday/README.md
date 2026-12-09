@@ -23,3 +23,8 @@
 **Not used:**
 - Snare pattern (05): one roll every 4 bars, otherwise an empty grid.
 - Clap (06) and cowbell (07): a single tiny tick per bar, so they read as empty rolls.
+
+**Face clip prep (graded cap clip, HLG HDR):**
+`ffmpeg -i copy_A886...mov -an -vf "setpts=PTS/1.1,fps=30,zscale=tin=arib-std-b67:min=bt2020nc:pin=bt2020:rin=tv:t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=mobius:param=0.3:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p" -c:v libx264 -crf 12 -color_primaries bt709 -color_trc bt709 -colorspace bt709 extra/face_cap140.mp4`
+
+Without the tone-map step the HLG footage comes out pale.
