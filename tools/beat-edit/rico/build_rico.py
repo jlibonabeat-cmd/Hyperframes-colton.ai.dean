@@ -14,7 +14,7 @@ T0 = (BAR0 - 1) * BAR
 NF = int(round(NBARS * BAR * FPS))
 SW, SH = 1920, 1200
 RUNS = json.load(open("runs.json"))
-FACE = "extra/face_cap162.mp4"
+FACE = "extra/face_cap162.mp4" if VAR == "A" else "extra/face_nocap162.mp4"
 
 
 def run_for(clip, step, idx=None):
@@ -48,6 +48,8 @@ V = dict(
     SHPLK=dict(clip=R["02"], cx=1540, top=150, h=820, shift_bars=-8, run=1),                             # ShaperBox Time on the pluck (+8)
     SHP800=dict(clip=R["07"], cx=1200, top=150, h=820, shift_bars=-16),                                   # ShaperBox filter on the Pro-800 one-shots (+16)
     FACEFULL=dict(clip=R["05"]),
+    BASS4=dict(clip=R["05"], path="05", track=0.35, xmin=592, top=200, h=640, shift_bars=-4),          # bass full, bars 13-17 from 9-13
+    PORTAL8=dict(clip=R["03"], cx=955, top=130, h=820, shift_bars=-8, run=1),                          # Portal, bars 15-17 from 7-9
 )
 FZ = (1.04, 1.0)
 SHOTS = [
@@ -61,6 +63,18 @@ SHOTS = [
     (42, 48, "BASSF", dict(push=(1.0, 1.05), face=17.01, facez=FZ)),                  # 19.5-21: face + bass, loops to 9
 ]
 TR = {1: "whipH", 2: "cut", 3: "cut", 4: "cut", 5: "zoom", 6: "cut", 7: "cut"}
+FOB = (8.03, 12.0)   # no-cap clip nod bottoms (eyes-closed vibing stretch)
+if VAR == "B":   # variant: MIDI hook, no-cap clip, cutaways reordered
+    SHOTS = [
+        (0, 6, "BASS", dict(dyn=(1.0, 1.25, 4))),                         # 9: DROP on the bass MIDI
+        (6, 12, "BASSF", dict(push=(1.0, 1.05), face=FOB[0], facez=FZ)),               # 10.5: face + bass
+        (12, 18, "SHPLK", dict(pan=(760, 1580), push=(1.0, 1.06), tilt=(-5, -2))),     # 12: ShaperBox Time on the pluck
+        (18, 24, "BASS4", dict(dyn=(1.0, 1.25, 4))),                      # 13.5: bass roll
+        (24, 32, "PORTAL8", dict(pan=(830, 960), push=(1.0, 1.06), tilt=(-6, -2))),   # 15-17: Portal on the pluck
+        (32, 38, "SHP800", dict(pan=(880, 1560), push=(1.0, 1.06), tilt=(5, 2))),      # 17: new layer -> ShaperBox on the Pro-800
+        (38, 48, "BASSF", dict(push=(1.0, 1.05), face=FOB[1], facez=FZ)),              # 18.5-21: face + bass, loops
+    ]
+    TR = {1: "cut", 2: "whipH", 3: "cut", 4: "zoom", 5: "cut", 6: "cut"}
 VARIANT = "RICO" + VAR
 
 
@@ -118,7 +132,7 @@ PH_ = 1120; FH = 800   # split: DAW panel height, face panel height
 FY0, FREG = 230, 1000   # face source region read per split shot (panel at z=1 is y 330..1130)
 FACE_TGT = (470, 630)   # zoom target in the face source: his head + shoulders
 FY0 = 500; FACE_TGT = (790, 880)   # cap clip framing: cap, guitar, shoulders
-VAR_B_FACE = None
+if VAR == "B": FY0 = 470; FACE_TGT = (540, 900)   # no-cap clip framing
 
 
 

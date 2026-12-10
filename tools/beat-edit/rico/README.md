@@ -28,3 +28,7 @@
 - Pluck phrase playlist view.
 - Macro: there's no pre-drop when starting on the drop.
 - Smooth Operator: same reason as Different Day.
+
+**`VAR=B`** uses the graded no-cap clip (copy_EA853), sped up 1.25x, FY0 470, nod offsets 8.03 / 12.0.
+- Shot order: bass MIDI hook (drop) → face + bass → ShaperBox Time on the pluck → bass (bars 13-14.5 from 9-10.5) → Portal (bars 15-17 from 7-9) → ShaperBox on the Pro-800 at bar 17 → face + bass to the loop.
+- No tilt on the bass full shots: tilt exposes the keyboard edge.
