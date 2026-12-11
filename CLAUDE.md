@@ -199,6 +199,7 @@ The CLI reads `hyperframes.json`/`meta.json` from the current directory and reso
 
 ## Authoring Loop
 
+0. **Ask which edit style** (J Sewell / Best of Wavs / Yung Melo / Prod Joa / Wonderlust / loop reel) before building any new edit, unless the user already named it. See the top of `PREFERENCES.md` and `_reference/edit-styles/producer-reel-formats-2026-12-11.md`.
 1. **Read `CREATOR.md`** — identity, handles, niche, division of labor. If the user provides their own pre-edited speaking video, build the visual layer on top of it.
 2. **Read `PREFERENCES.md`** — the user's accumulated taste. Apply as overrides.
 3. **If the user named a creator reference for this build** ("build this like @handle" / "blend @h1 + @h2"): read `_reference/creator-library/<handle>/style-distilled.md` for each named handle (or the raw `videos/*/analysis.md` files if no distilled file yet). Apply their signature moves to the visual layer.

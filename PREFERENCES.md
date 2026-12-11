@@ -10,6 +10,29 @@ Each bullet should end with a date in parentheses — that traces back to the pe
 
 ---
 
+## ⚠️ Ask which edit style before EVERY new edit (2026-12-11)
+
+Jack runs several reel formats. When new footage or a new beat arrives, **ask which style it's for before building anything**. Don't default to J Sewell. Ask one short question (AskUserQuestion) listing:
+- **J Sewell DAW edit**: the default so far, and **no on-screen text**. Use the `jsewell-style-edit` skill plus the rules below.
+- **Best of Wavs**: waveform sample loop.
+- **Yung Melo**: face + screen cook-up with stage badges.
+- **Prod Joa**: AI-reaction layer build.
+- **Wonderlust**: sample-flip banner.
+- **Loop reel**: the `loopvault-loop-reel` skill.
+
+The full breakdowns and prompts are in `_reference/edit-styles/producer-reel-formats-2026-12-11.md`.
+- The text-led styles use on-screen text. That's allowed there, and only there.
+- His standing rules still apply in every style:
+  - his colour untouched (HDR tone-map);
+  - the face only ever split with the screen;
+  - every shot relevant to what's heard;
+  - playhead lines visible;
+  - start on the drop / strongest moment;
+  - loop on a bar line.
+- If he already named the style in his message, don't ask again.
+
+---
+
 ## DAW reel hard rules (distilled from In the dark + Frequencies, 2026-12-02) — check EVERY one before sending
 
 **Footage & sync**
