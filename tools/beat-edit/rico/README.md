@@ -32,3 +32,10 @@
 **`VAR=B`** uses the graded no-cap clip (copy_EA853), sped up 1.25x, FY0 470, nod offsets 8.03 / 12.0.
 - Shot order: bass MIDI hook (drop) → face + bass → ShaperBox Time on the pluck → bass (bars 13-14.5 from 9-10.5) → Portal (bars 15-17 from 7-9) → ShaperBox on the Pro-800 at bar 17 → face + bass to the loop.
 - No tilt on the bass full shots: tilt exposes the keyboard edge.
+
+**`VAR=C`**: 12 s cut starting at B's 0:12 point, bars 17-25 (0:23.7-0:35.6), looping into the breakdown.
+- In bars 17-24 the pluck is NOT playing (its tracks are empty), so no Portal or pluck ShaperBox shots here.
+- Shots: ShaperBox on the Pro-800 (bars 1-2 = the same one-shot clip as 17) → bass roll → no-cap face + bass → bass roll → full-screen vibing to bar 25.
+- Tried and dropped:
+  - macro at 21.5: mostly empty grid at a fixed crop;
+  - face + bass to the end: the bass note runs out at 24.4.

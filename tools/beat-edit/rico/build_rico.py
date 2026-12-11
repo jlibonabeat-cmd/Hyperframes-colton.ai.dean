@@ -36,7 +36,7 @@ def _path(rec):
     return out
 
 
-PATH = {r: _path(r) for r in ("05",)}
+PATH = {r: _path(r) for r in ("05", "04")}
 YMID = {}
 R = {f.split("/")[-1][:2]: f.split("/")[-1][:-4] for f in RUNS}
 
@@ -48,6 +48,7 @@ V = dict(
     SHPLK=dict(clip=R["02"], cx=1540, top=150, h=820, shift_bars=-8, run=1),                             # ShaperBox Time on the pluck (+8)
     SHP800=dict(clip=R["07"], cx=1200, top=150, h=820, shift_bars=-16),                                   # ShaperBox filter on the Pro-800 one-shots (+16)
     FACEFULL=dict(clip=R["05"]),
+    MACRO=dict(clip=R["04"], cx=1150, top=110, h=900),                          # arrangement (one short use)
     BASS4=dict(clip=R["05"], path="05", track=0.35, xmin=592, top=200, h=640, shift_bars=-4),          # bass full, bars 13-17 from 9-13
     PORTAL8=dict(clip=R["03"], cx=955, top=130, h=820, shift_bars=-8, run=1),                          # Portal, bars 15-17 from 7-9
 )
@@ -75,6 +76,17 @@ if VAR == "B":   # variant: MIDI hook, no-cap clip, cutaways reordered
         (38, 48, "BASSF", dict(push=(1.0, 1.05), face=FOB[1], facez=FZ)),              # 18.5-21: face + bass, loops
     ]
     TR = {1: "cut", 2: "whipH", 3: "cut", 4: "zoom", 5: "cut", 6: "cut"}
+if VAR == "C":   # 12 s cut from B's 0:12 point: bar 17 (new layer) to bar 25 (breakdown), loops
+    BAR0 = 17; NBARS = 8; T0 = (BAR0 - 1) * BAR; NF = int(round(NBARS * BAR * FPS))
+    FACE = "extra/face_nocap162.mp4"; FY0 = 470; FACE_TGT = (540, 900)
+    SHOTS = [
+        (0, 4, "SHP800", dict(pan=(880, 1400), push=(1.0, 1.06), tilt=(5, 2))),       # 17: Pro-800 one-shot hits, ShaperBox filter on it (bars 1-2 = same clip)
+        (4, 12, "BASS", dict(dyn=(1.0, 1.25, 4))),                                     # 18-20: bass roll (auto-scroll)
+        (12, 20, "BASSF", dict(push=(1.0, 1.05), face=9.2, facez=FZ)),                 # 20-22: face + bass
+        (20, 26, "BASS", dict(dyn=(1.0, 1.25, 2))),                                    # 22-23.5: bass roll
+        (26, 32, "FACEFULL", dict(push=(1.0, 1.06), face=13.47)),                      # 23.5-25: full-screen vibing to the breakdown, loops
+    ]
+    TR = {1: "cut", 2: "cut", 3: "whipH", 4: "cut"}
 VARIANT = "RICO" + VAR
 
 
@@ -132,7 +144,7 @@ PH_ = 1120; FH = 800   # split: DAW panel height, face panel height
 FY0, FREG = 230, 1000   # face source region read per split shot (panel at z=1 is y 330..1130)
 FACE_TGT = (470, 630)   # zoom target in the face source: his head + shoulders
 FY0 = 500; FACE_TGT = (790, 880)   # cap clip framing: cap, guitar, shoulders
-if VAR == "B": FY0 = 470; FACE_TGT = (540, 900)   # no-cap clip framing
+if VAR in ("B", "C"): FY0 = 470; FACE_TGT = (540, 900)   # no-cap clip framing
 
 
 
