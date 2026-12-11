@@ -39,3 +39,6 @@
 - Tried and dropped:
   - macro at 21.5: mostly empty grid at a fixed crop;
   - face + bass to the end: the bass note runs out at 24.4.
+
+**`VAR=D`**: the longer C, bars 13-25 (0:17.8-0:35.6, 17.8 s), cap clip, face only in splits.
+- Shots: face + bass → Portal → bass → Pro-800 ShaperBox (bar 17) → bass → face + bass → bass → face + bass (bars 19.5-21 shown at 23.5-25) to the loop.

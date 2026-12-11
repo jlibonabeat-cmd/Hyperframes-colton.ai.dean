@@ -76,6 +76,10 @@ Each bullet should end with a date in parentheses — that traces back to the pe
 - Open right on the first hit of the drop. No pre-drop macro lead-in unless he asks.
 - Spend the length at the end instead. When the recordings run out at a breakdown, he chose a full-screen vibing shot of himself (phone clip) for 2 bars, cut on the bar so it loops.
 - This is an exception to "never full-frame face": it's fine on the 9:16 phone clips in a breakdown.
+**Never show him alone (2026-12-11, RICO):** "shots of just me are a bit disengaging as it doesn't involve the production, so only ever have me in a two-shot where it's the screen and me, never me alone".
+- The face only ever appears in a split with a DAW panel that's playing (roll or plugin).
+- No full-screen face shots, including breakdowns. This supersedes the 2026-12-09 breakdown exception.
+- He also preferred the cap clip over the no-cap one for RICO.
 - Fewer transitions too: hard cuts on note entries, and at most 2–3 whips/zooms per edit.
 - Confirmed on In Waves A (2026-12-07, "love this"): 6 shots in 14.7 s, each cut on a bass/chord/phrase change, the
   Serum preset we sell shown once in a face split with the camera travelling logo -> preset name (soft promo), ending on

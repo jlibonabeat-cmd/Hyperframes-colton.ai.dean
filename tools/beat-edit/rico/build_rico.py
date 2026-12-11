@@ -48,7 +48,9 @@ V = dict(
     SHPLK=dict(clip=R["02"], cx=1540, top=150, h=820, shift_bars=-8, run=1),                             # ShaperBox Time on the pluck (+8)
     SHP800=dict(clip=R["07"], cx=1200, top=150, h=820, shift_bars=-16),                                   # ShaperBox filter on the Pro-800 one-shots (+16)
     FACEFULL=dict(clip=R["05"]),
-    MACRO=dict(clip=R["04"], cx=1150, top=110, h=900),                          # arrangement (one short use)
+    MACRO=dict(clip=R["04"], cx=1150, top=110, h=900),
+    BASSFS=dict(clip=R["05"], path="05", track=0.35, xmin=592, top=240, h=560, split=True, shift_bars=-4),  # face + bass, bars 23.5-25 from 19.5-21 (auto-scroll)
+    MACROF=dict(clip=R["04"], cx=1270, top=400, h=640, split=True),                                     # face + arrangement (bars 20-25 page, playhead 1269->1453)                          # arrangement (one short use)
     BASS4=dict(clip=R["05"], path="05", track=0.35, xmin=592, top=200, h=640, shift_bars=-4),          # bass full, bars 13-17 from 9-13
     PORTAL8=dict(clip=R["03"], cx=955, top=130, h=820, shift_bars=-8, run=1),                          # Portal, bars 15-17 from 7-9
 )
@@ -87,6 +89,20 @@ if VAR == "C":   # 12 s cut from B's 0:12 point: bar 17 (new layer) to bar 25 (b
         (26, 32, "FACEFULL", dict(push=(1.0, 1.06), face=13.47)),                      # 23.5-25: full-screen vibing to the breakdown, loops
     ]
     TR = {1: "cut", 2: "cut", 3: "whipH", 4: "cut"}
+if VAR == "D":   # longer C: bars 13-25 (17.8 s), cap clip, face only ever in a split with the screen
+    BAR0 = 13; NBARS = 12; T0 = (BAR0 - 1) * BAR; NF = int(round(NBARS * BAR * FPS))
+    FACE = "extra/face_cap162.mp4"; FY0 = 500; FACE_TGT = (790, 880)
+    SHOTS = [
+        (0, 6, "BASSF4", dict(push=(1.0, 1.05), face=5.23, facez=FZ)),               # 13-14.5: face + bass (bars 9-10.5, bass repeats every 4)
+        (6, 12, "PORTAL8", dict(pan=(830, 980), push=(1.0, 1.06), tilt=(6, 2))),      # 14.5-16: Portal on the pluck (rec bars 6.5-8, +8)
+        (12, 16, "BASS4", dict(dyn=(1.0, 1.25, 4))),                                   # 16-17: bass roll
+        (16, 20, "SHP800", dict(pan=(880, 1400), push=(1.0, 1.06), tilt=(5, 2))),     # 17-18: new layer, Pro-800 one-shot + ShaperBox
+        (20, 28, "BASS", dict(dyn=(1.0, 1.25, 4))),                                    # 18-20: bass roll (auto-scroll)
+        (28, 36, "BASSF", dict(push=(1.0, 1.05), face=9.97, facez=FZ)),                # 20-22: face + bass
+        (36, 42, "BASS", dict(dyn=(1.0, 1.25, 2))),                                    # 22-23.5: bass roll
+        (42, 48, "BASSFS", dict(push=(1.0, 1.05), face=14.72, facez=FZ)),              # 23.5-25: face + bass to the breakdown, loops
+    ]
+    TR = {1: "whipH", 2: "cut", 3: "cut", 4: "cut", 5: "cut", 6: "cut", 7: "cut"}
 VARIANT = "RICO" + VAR
 
 
