@@ -103,6 +103,9 @@ The full breakdowns and prompts are in `_reference/edit-styles/producer-reel-for
 - The face only ever appears in a split with a DAW panel that's playing (roll or plugin).
 - No full-screen face shots, including breakdowns. This supersedes the 2026-12-09 breakdown exception.
 - He also preferred the cap clip over the no-cap one for RICO.
+**Minimum 2 s per visual (2026-12-14, IRIS):** "a visual change once every 2 seconds at most, no more frequent than that".
+- No shot shorter than ~2.0 s. At 132 BPM that's about 1.1 bars, so cut on whole bars and hold the faster-run exception for nothing below 2 s.
+- Macro, mixer and plugin shots are used sparingly (at most 1-2 per edit). The piano rolls carry the edit.
 - Fewer transitions too: hard cuts on note entries, and at most 2–3 whips/zooms per edit.
 - Confirmed on In Waves A (2026-12-07, "love this"): 6 shots in 14.7 s, each cut on a bass/chord/phrase change, the
   Serum preset we sell shown once in a face split with the camera travelling logo -> preset name (soft promo), ending on
