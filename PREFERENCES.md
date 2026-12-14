@@ -36,6 +36,7 @@ The full breakdowns and prompts are in `_reference/edit-styles/producer-reel-for
 - **Layout:** him on top for every build stage, with only the screen below changing. A badge on the split line names each stage (Sample / 808 / Drums / Chops). **The full beat goes full-screen FL Studio** (no face), with a short "Full Beat" badge on the drop only.
 - **Sample stage:** 3–8 s of him listening to the source (2 bars, about 5 s).
 - **Each stage plays that element alone.** The OBS audio is usable as the solo audio only when the take really is solo (pattern-mode 808, or a drums-only take). Song-mode playlist takes carry the full mix, so ask for a solo take/export before building. The full beat is dubbed to his mp3.
+- **The Drums stage shows the whole drum pattern** (the drums playlist: snare, rim, open hats, perc, hats), not just the hi-hat roll. Jack, 2026-12-14: "you're only showing the hi-hat, not the drum pattern". The hat roll can go in the full-beat part.
 - **Hats/rim rolls fill the full-beat part** when they show notes. A rim roll with one sparse note row reads empty, so use playlist/808/hats instead.
 
 ---

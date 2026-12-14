@@ -29,7 +29,7 @@ else:
     parts = [prep(load("rec/01_sample.mp4", 40.0, BAR + 0.05), N(1), -15.0),
              prep(load("beat.wav", 10 * BAR, 2 * BAR + 0.05), N(2)),                         # chops: song bars 11-12 (intro, risers in)
              prep(load("rec/02_808.mp4", pic_t("02_808", S(1)) + LAG, 2 * BAR + 0.05), N(2), -13.0),
-             prep(load("rec/07_drumsolo.mp4", pic_t("07_drumsolo", S(17)) + LAG, 2 * BAR + 0.05), N(2), -16.5),
+             prep(load("rec/07_drumsolo.mp4", pic_t("07_drumsolo", S(18)) + LAG, 2 * BAR + 0.05), N(2), -16.5),
              prep(load("beat.wav", 16 * BAR, 5 * BAR + 0.05), N(12) - N(7), fin=False)]       # full beat 17-20 + bar 21 (sample alone)
 mix = np.vstack(parts).astype(np.float32); e = int(0.12 * SR); mix[-e:] *= np.linspace(1, 0, e)[:, None]
 OUT = "out/mix.wav" if VAR == "A" else "out/mixB.wav"

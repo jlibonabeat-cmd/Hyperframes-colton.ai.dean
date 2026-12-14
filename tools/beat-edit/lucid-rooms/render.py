@@ -55,7 +55,7 @@ if VAR == "B":   # Jack's alternate concept: hook text, Sample -> Chops -> Bass 
         (0, 1, "SAMPLEW", True, ("t", 40.0), "Sample"),
         (1, 3, "CHOPSS", True, ("step", S(11)), "Chops"),
         (3, 5, "R808S", True, ("step", S(1)), "Bass"),
-        (5, 7, "HATSS", True, ("step", S(17)), "Drums"),
+        (5, 7, "DRUMSS", True, ("step", S(18)), "Drums"),     # the drum pattern (drums-only playlist)
         (7, 9, "FINAL", False, ("step", S(17)), "Full Beat"),   # song 17-18
         (9, 11, "HATS", False, ("step", S(19)), None),          # 19-20
         (11, 12, "SAMPLEF", False, ("t", 13.0), None),          # 21: the sample alone -> loops back to the raw sample
