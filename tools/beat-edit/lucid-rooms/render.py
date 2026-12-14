@@ -7,7 +7,8 @@ from PIL import Image, ImageDraw, ImageFont
 
 W, H, FPS = 1080, 1920, 30
 BPM = 97.0; BAR = 240 / BPM; STEP = BAR / 16
-NB = 24; NF = int(round(NB * BAR * FPS))
+VAR = os.environ.get("VAR", "A")
+NB = 24 if VAR == "A" else 12; NF = int(round(NB * BAR * FPS))
 SW, SH = 1920, 1200
 FH = 800; PH = H - FH          # face panel / DAW panel heights in the split
 RUNS = json.load(open("runs.json"))
@@ -20,7 +21,7 @@ def pic_t(rec, step, run=0):
 
 # view: rec, cx (or ph+track), cy, h, split
 V = dict(
-    SAMPLE=dict(rec="01_sample", cx=680, cy=637, h=645),            # YouTube artwork, player controls kept out
+    SAMPLE=dict(rec="01_sample", cx=680, cy=638, h=640, wide=(453, 680, 930)),   # YouTube page (logo + "Vintage Sample Pack" title) -> zoom into the artwork
     SAMPLEF=dict(rec="01_sample", cx=680, cy=637, h=640),
     R808S=dict(rec="02_808", ph=KB, track=0.2, cy=525, h=560),
     DRUMSS=dict(rec="07_drumsolo", ph=1293, track=0.4, cy=800, h=560),  # drums-only take (no 808 track)
@@ -46,17 +47,44 @@ SHOTS = [
     (20, 22, "HATS", False, ("step", S(17)), None),          # 25-26 = 17-18
     (22, 24, "FINAL", False, ("step", S(19)), None),         # 27-28 = 19-20, loops
 ]
-DROP = 8
+HOOK = None
+if VAR == "B":   # Jack's alternate concept: hook text, Sample -> Chops -> Bass -> Drums -> Full beat, loops back to the raw sample
+    V["SAMPLEW"] = dict(rec="01_sample", cx=453, cy=680, h=930, nopush=True)                     # YouTube page: logo + "70s Psych Soul ... Sample Pack"
+    V["HATSS"] = dict(rec="06_hats", ph=KB, track=0.22, cy=620, h=560)              # bouncy, off-grid hats in the split
+    SHOTS = [
+        (0, 1, "SAMPLEW", True, ("t", 40.0), "Sample"),
+        (1, 3, "CHOPSS", True, ("step", S(11)), "Chops"),
+        (3, 5, "R808S", True, ("step", S(1)), "Bass"),
+        (5, 7, "HATSS", True, ("step", S(17)), "Drums"),
+        (7, 9, "FINAL", False, ("step", S(17)), "Full Beat"),   # song 17-18
+        (9, 11, "HATS", False, ("step", S(19)), None),          # 19-20
+        (11, 12, "SAMPLEF", False, ("t", 13.0), None),          # 21: the sample alone -> loops back to the raw sample
+    ]
+    HOOK = "Making a Detroit beat\nbut it's with a\n70s psych soul\nsample"
+DROP = 8 if VAR == "A" else 7
 
 FONT = "/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf"
 def badge(text, size=62):
     f = ImageFont.truetype(FONT, size); x0, y0, x1, y1 = f.getbbox(text)
     pw, ph = 44, 22; w, h = x1 - x0 + 2 * pw, (y1 - y0) + 2 * ph
     im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    d.rounded_rectangle([0, 0, w - 1, h - 1], radius=h // 2 - 4, fill=(0, 0, 0, 232))
-    d.text((pw - x0, ph - y0), text, font=f, fill=(255, 255, 255, 255))
+    d.rounded_rectangle([0, 0, w - 1, h - 1], radius=h // 2 - 4, fill=(255, 255, 255, 245))
+    d.text((pw - x0, ph - y0), text, font=f, fill=(0, 0, 0, 255))
     a = np.array(im).astype(np.float32); return a[..., :3][..., ::-1].copy(), a[..., 3:] / 255.0
 BADGES = {s[5]: badge(s[5]) for s in SHOTS if s[5]}
+def hook_sprite(text, size=50):
+    f = ImageFont.truetype(FONT, size); lines = text.split("\n"); lh = int(size * 1.22)
+    ws = [f.getbbox(l)[2] - f.getbbox(l)[0] for l in lines]; pw, ph = 34, 26
+    w, h = max(ws) + 2 * pw, lh * len(lines) + 2 * ph - (lh - size)
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle([0, 0, w - 1, h - 1], radius=30, fill=(255, 255, 255, 245))
+    for i, l in enumerate(lines):
+        x0, y0, x1, _ = f.getbbox(l); d.text(((w - (x1 - x0)) / 2 - x0, ph + i * lh - y0), l, font=f, fill=(0, 0, 0, 255))
+    a = np.array(im).astype(np.float32); return a[..., :3][..., ::-1].copy(), a[..., 3:] / 255.0
+if HOOK: BADGES["_hook"] = hook_sprite(HOOK)
+def put_hook(img, alpha):
+    rgb, a = BADGES["_hook"]; a = a * alpha; h, w = rgb.shape[:2]; x0 = W - 40 - w; y0 = 150
+    roi = img[y0:y0 + h, x0:x0 + w].astype(np.float32); img[y0:y0 + h, x0:x0 + w] = (roi * (1 - a) + rgb * a).astype(np.uint8)
 
 def put_badge(img, name, cy, u_in, alpha=1.0):
     rgb, a = BADGES[name]; z = 0.82 + 0.18 * (1 - (1 - min(u_in, 1)) ** 3)
@@ -74,10 +102,11 @@ def crop(img, cx, cy, hh, oh):
 def fidx(n): return n  # output frame index
 def nrange(b0, b1): return int(math.ceil(b0 * BAR * FPS - 1e-6)), min(NF, int(math.ceil(b1 * BAR * FPS - 1e-6)))
 
+OUT = "out/video.mp4" if VAR == "A" else "out/videoB.mp4"
 os.makedirs("out", exist_ok=True); TEST = os.environ.get("TEST"); os.makedirs("test", exist_ok=True)
 enc = None if TEST else subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                         "-c:v", "libx264", "-preset", "medium", "-crf", "15", "-pix_fmt", "yuv420p",
-                        "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "out/video.mp4"], stdin=subprocess.PIPE)
+                        "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", OUT], stdin=subprocess.PIPE)
 # face frames for the split section (continuous take)
 nface = nrange(0, DROP)[1]
 raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{FACE_T0:.3f}", "-i", FACE, "-frames:v", str(nface), "-vf", f"crop=1080:{FH}:0:{FY0}",
@@ -101,11 +130,16 @@ for si, (b0, b1, vn, split, src, label) in enumerate(SHOTS):
         img = np.frombuffer(b, np.uint8).reshape(SH, SW, 3)
         for n in want.get(k, []):
             u = (n - n0) / max(1, n1 - n0 - 1); z = 1.0 + 0.05 * (u * u * (3 - 2 * u))
+            if v.get("nopush"): z = 1.0
             if b0 == DROP or b0 == 17:          # drop / return from the break: zoom punch
                 dt = (n - n0) / FPS; z *= 1 + 0.12 * math.exp(-dt / 0.12)
             hh = v["h"] / z; ww = hh * W / oh
-            cx = v["ph"] + (0.5 - v["track"]) * ww if "ph" in v else v["cx"]
-            outs[n] = crop(img, cx, v["cy"], hh, oh)
+            cx = v["ph"] + (0.5 - v["track"]) * ww if "ph" in v else v["cx"]; cy = v["cy"]
+            if "wide" in v:   # hold the wide YouTube page, then ease into the sample
+                tt = (n - n0) / FPS; a = min(max((tt - 1.2) / 2.3, 0), 1); a = a * a * (3 - 2 * a)
+                wx, wy, wh = v["wide"]; cx = wx + (v["cx"] - wx) * a; cy = wy + (v["cy"] - wy) * a
+                hh = wh * (v["h"] / wh) ** a * (1 + 0.03 * tt / 5)
+            outs[n] = crop(img, cx, cy, hh, oh)
         k += 1
     pr.kill()
     for n in (sorted(ts) if TEST else range(n0, n1)):
@@ -118,6 +152,7 @@ for si, (b0, b1, vn, split, src, label) in enumerate(SHOTS):
             f = cv2.warpAffine(f, M, (W, FH), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
             fr = np.vstack([f, o]); fr[FH - 3:FH + 3] = 10
             put_badge(fr, label, FH, (n - n0) / 7)
+            if HOOK and n < nrange(0, 2)[1]: put_hook(fr, min(1.0, (nrange(0, 2)[1] - n) / 8))
         else:
             fr = o.copy()
             if label: put_badge(fr, label, 380, (n - n0) / 7, alpha=min(1.0, max(0.0, (n0 + 148 - n) / 8)))
@@ -128,4 +163,4 @@ for si, (b0, b1, vn, split, src, label) in enumerate(SHOTS):
     report.append((si, vn, n0, n1, round(ts[n0], 3), round(ts[n1 - 1], 3)))
     print("shot", si, vn, n0, n1, "src", round(ts[n0], 2), "->", round(ts[n1 - 1], 2), flush=True)
 if enc: enc.stdin.close(); enc.wait()
-json.dump(dict(shots=report, nf=NF, bar=BAR), open("plan.json", "w"))
+json.dump(dict(shots=report, nf=NF, bar=BAR), open(f"plan{VAR}.json", "w"))

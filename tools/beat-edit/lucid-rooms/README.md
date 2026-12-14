@@ -25,3 +25,11 @@ python3 render.py       # out/video.mp4 (streams frames to ffmpeg); TEST=1 rende
 ffmpeg -i out/video.mp4 -i out/mix.wav -filter:a volume=-0.8dB -c:v copy -c:a aac -b:a 320k -shortest out/lucid.mp4
 ```
 Clock OCR and the run fits reuse `../iris/` ocr_all.py, cook_clock_ocr.py and fitmatch.py, with RATE = 97/60*4.
+
+## Round 2 (2026-12-14)
+- Badges now have a white background with black text.
+- **A:** the Sample stage opens wide on the YouTube page (logo plus the "70s Psych Soul/Jazz … Vintage Sample Pack" title), then zooms into the artwork.
+- **B** (`VAR=B`, 29.7 s), Jack's alternate concept:
+  - Hook text, wording unchanged: "Making a Detroit beat but it's with a 70s psych soul sample", top right over the guitars, for 2 bars.
+  - Stages: Sample (raw YouTube audio, 1 bar) → Chops (mp3 bars 11–12) → Bass (808 alone) → Drums (bouncy hat roll + drums-only audio) → Full beat.
+  - Full beat is song bars 17–20, then bar 21 (the sample alone) over the YouTube artwork, so it loops back to the raw sample.
