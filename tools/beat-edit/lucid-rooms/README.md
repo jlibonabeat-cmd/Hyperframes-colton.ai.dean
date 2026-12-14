@@ -33,3 +33,8 @@ Clock OCR and the run fits reuse `../iris/` ocr_all.py, cook_clock_ocr.py and fi
   - Hook text, wording unchanged: "Making a Detroit beat but it's with a 70s psych soul sample", top right over the guitars, for 2 bars.
   - Stages: Sample (raw YouTube audio, 1 bar) → Chops (mp3 bars 11–12) → Bass (808 alone) → Drums (bouncy hat roll + drums-only audio) → Full beat.
   - Full beat is song bars 17–20, then bar 21 (the sample alone) over the YouTube artwork, so it loops back to the raw sample.
+- **B round 3** (66.8 s):
+  - No on-screen text.
+  - Stages in the split: Sample 1 bar, Chops 2, Bass 2, Drums 2 (the drum pattern).
+  - Then the whole beat from bar 1 to bar 20 in one take from the FINAL BEAT recording: bars 1–12 tighter on the sample track with a slow push, then reframed wider on the drop at bar 13.
+  - The renderer now streams frames (no whole-shot buffering) and only loads face frames for the split shots (memory).

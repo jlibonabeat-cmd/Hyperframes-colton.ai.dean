@@ -2,7 +2,7 @@
 import json, subprocess, numpy as np
 import os
 VAR = os.environ.get("VAR", "A")
-SR = 44100; BAR = 240 / 97; NB = 24 if VAR == "A" else 12
+SR = 44100; BAR = 240 / 97; NB = 24 if VAR == "A" else 27
 RUNS = json.load(open("runs.json")); LAG = 0.09   # OBS audio trails the clock by ~0.09 s
 def pic_t(rec, step):
     r = sorted(RUNS[f"rec/{rec}.mp4"], key=lambda r: r["t0"])[0]; return (step - r["b"]) / r["rate"]
@@ -27,10 +27,10 @@ if VAR == "A":
              prep(load("beat.wav", 10 * BAR, 18 * BAR + 0.05), N(24) - 3 * N(2), fin=False)]
 else:
     parts = [prep(load("rec/01_sample.mp4", 40.0, BAR + 0.05), N(1), -15.0),
-             prep(load("beat.wav", 10 * BAR, 2 * BAR + 0.05), N(2)),                         # chops: song bars 11-12 (intro, risers in)
+             prep(load("beat.wav", 10 * BAR, 2 * BAR + 0.05), N(2)),                         # chops: song bars 11-12
              prep(load("rec/02_808.mp4", pic_t("02_808", S(1)) + LAG, 2 * BAR + 0.05), N(2), -13.0),
              prep(load("rec/07_drumsolo.mp4", pic_t("07_drumsolo", S(18)) + LAG, 2 * BAR + 0.05), N(2), -16.5),
-             prep(load("beat.wav", 16 * BAR, 5 * BAR + 0.05), N(12) - N(7), fin=False)]       # full beat 17-20 + bar 21 (sample alone)
+             prep(load("beat.wav", 0.0, 20 * BAR + 0.05), N(27) - N(7), fin=False)]       # the whole beat from bar 1 to bar 20
 mix = np.vstack(parts).astype(np.float32); e = int(0.12 * SR); mix[-e:] *= np.linspace(1, 0, e)[:, None]
 OUT = "out/mix.wav" if VAR == "A" else "out/mixB.wav"
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", OUT], input=mix.tobytes())

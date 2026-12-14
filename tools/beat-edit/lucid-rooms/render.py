@@ -8,13 +8,17 @@ from PIL import Image, ImageDraw, ImageFont
 W, H, FPS = 1080, 1920, 30
 BPM = 97.0; BAR = 240 / BPM; STEP = BAR / 16
 VAR = os.environ.get("VAR", "A")
-NB = 24 if VAR == "A" else 12; NF = int(round(NB * BAR * FPS))
+NB = 24 if VAR == "A" else 27; NF = int(round(NB * BAR * FPS))
 SW, SH = 1920, 1200
 FH = 800; PH = H - FH          # face panel / DAW panel heights in the split
 RUNS = json.load(open("runs.json"))
 FACE = "extra/face_new.mp4"; FACE_T0 = 1.0; FY0 = 330   # continuous face take, source rows FY0..FY0+800
 KB = 586                        # piano-roll playhead = left edge of the grid (follow mode)
 
+PHP = json.load(open("ph_playlist.json"))
+for _k, _xs in PHP.items():   # fill gaps with the nearest detected playhead
+    _idx = [i for i, x in enumerate(_xs) if x is not None]
+    PHP[_k] = [float(np.interp(i, _idx, [_xs[j] for j in _idx])) for i in range(len(_xs))]
 def pic_t(rec, step, run=0):
     r = sorted(RUNS[f"rec/{rec}.mp4"], key=lambda r: r["t0"])[run]
     return (step - r["b"]) / r["rate"]
@@ -48,20 +52,18 @@ SHOTS = [
     (22, 24, "FINAL", False, ("step", S(19)), None),         # 27-28 = 19-20, loops
 ]
 HOOK = None
-if VAR == "B":   # Jack's alternate concept: hook text, Sample -> Chops -> Bass -> Drums -> Full beat, loops back to the raw sample
-    V["SAMPLEW"] = dict(rec="01_sample", cx=453, cy=680, h=930, nopush=True)                     # YouTube page: logo + "70s Psych Soul ... Sample Pack"
-    V["HATSS"] = dict(rec="06_hats", ph=KB, track=0.22, cy=620, h=560)              # bouncy, off-grid hats in the split
+if VAR == "B":   # Detroit-hook concept, round 3: no text; stages in the split, then the whole beat from bar 1 in one take (FINAL BEAT recording)
+    V["SAMPLEW"] = dict(rec="01_sample", cx=453, cy=680, h=930, nopush=True)       # YouTube page: logo + "70s Psych Soul ... Sample Pack"
+    V["INTRO"] = dict(rec="04_final", ph=1358, phpath=True, xmin=836, track=0.4, cy=455, h=560, push=0.12)   # sample clip (track 2) + tracks filling in
     SHOTS = [
-        (0, 1, "SAMPLEW", True, ("t", 40.0), "Sample"),
-        (1, 3, "CHOPSS", True, ("step", S(11)), "Chops"),
-        (3, 5, "R808S", True, ("step", S(1)), "Bass"),
-        (5, 7, "DRUMSS", True, ("step", S(18)), "Drums"),     # the drum pattern (drums-only playlist)
-        (7, 9, "FINAL", False, ("step", S(17)), "Full Beat"),   # song 17-18
-        (9, 11, "HATS", False, ("step", S(19)), None),          # 19-20
-        (11, 12, "SAMPLEF", False, ("t", 13.0), None),          # 21: the sample alone -> loops back to the raw sample
+        (0, 1, "SAMPLEW", True, ("t", 40.0), None),
+        (1, 3, "CHOPSS", True, ("step", S(11)), None),
+        (3, 5, "R808S", True, ("step", S(1)), None),
+        (5, 7, "DRUMSS", True, ("step", S(18)), None),       # the drum pattern (drums-only playlist)
+        (7, 19, "INTRO", False, ("step", S(1)), None),        # full beat from bar 1: song 1-12
+        (19, 27, "FINAL", False, ("step", S(13)), None),      # the drop, song 13-20, one take
     ]
-    HOOK = "Making a Detroit beat\nbut it's with a\n70s psych soul\nsample"
-DROP = 8 if VAR == "A" else 7
+DROP = 8 if VAR == "A" else 19
 
 FONT = "/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf"
 def badge(text, size=62):
@@ -108,7 +110,7 @@ enc = None if TEST else subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "
                         "-c:v", "libx264", "-preset", "medium", "-crf", "15", "-pix_fmt", "yuv420p",
                         "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", OUT], stdin=subprocess.PIPE)
 # face frames for the split section (continuous take)
-nface = nrange(0, DROP)[1]
+nface = nrange(0, max(s[1] for s in SHOTS if s[3]))[1]   # face only needed for the split shots
 raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{FACE_T0:.3f}", "-i", FACE, "-frames:v", str(nface), "-vf", f"crop=1080:{FH}:0:{FY0}",
                       "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], capture_output=True).stdout
 FACES = np.frombuffer(raw, np.uint8).reshape(-1, FH, W, 3)
@@ -123,6 +125,24 @@ for si, (b0, b1, vn, split, src, label) in enumerate(SHOTS):
                            "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], stdout=subprocess.PIPE)
     want = {}
     for n, t in ts.items(): want.setdefault(int(round((t - tmin) * 60)), []).append(n)
+    def finish(n, o):
+            if split:
+                fu = n / max(1, nface - 1); fz = 1.0 + 0.06 * fu
+                f = FACES[min(n, len(FACES) - 1)]
+                M = np.float32([[fz, 0, 540 - 540 * fz], [0, fz, 380 - 380 * fz]])
+                f = cv2.warpAffine(f, M, (W, FH), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
+                fr = np.vstack([f, o]); fr[FH - 3:FH + 3] = 10
+                if label: put_badge(fr, label, FH, (n - n0) / 7)
+                if HOOK and n < nrange(0, 2)[1]: put_hook(fr, min(1.0, (nrange(0, 2)[1] - n) / 8))
+            else:
+                fr = o.copy()
+                if label: put_badge(fr, label, 380, (n - n0) / 7, alpha=min(1.0, max(0.0, (n0 + 148 - n) / 8)))
+                if b0 == DROP and n - n0 < 4:   # soft flash on the drop
+                    a = [0.35, 0.2, 0.1, 0.04][n - n0]; fr = cv2.addWeighted(fr, 1 - a, np.full_like(fr, 255), a, 0)
+            if TEST: cv2.imwrite(f"test/{si:02d}_{n:04d}.jpg", cv2.resize(fr, (360, 640)))
+            else: enc.stdin.write(fr.tobytes())
+    order = sorted(ts); nxt = [order[0]]; last = [None]
+    next_n = lambda m: order[order.index(m) + 1] if order.index(m) + 1 < len(order) else None
     outs = {}; k = 0; kmax = max(want)
     while k <= kmax:
         b = pr.stdout.read(SW * SH * 3)
@@ -131,35 +151,27 @@ for si, (b0, b1, vn, split, src, label) in enumerate(SHOTS):
         for n in want.get(k, []):
             u = (n - n0) / max(1, n1 - n0 - 1); z = 1.0 + 0.05 * (u * u * (3 - 2 * u))
             if v.get("nopush"): z = 1.0
+            if "push" in v: z = 1.0 + v["push"] * (u * u * (3 - 2 * u))
             if b0 == DROP or b0 == 17:          # drop / return from the break: zoom punch
                 dt = (n - n0) / FPS; z *= 1 + 0.12 * math.exp(-dt / 0.12)
             hh = v["h"] / z; ww = hh * W / oh
-            cx = v["ph"] + (0.5 - v["track"]) * ww if "ph" in v else v["cx"]; cy = v["cy"]
+            ph = v.get("ph", 0)
+            if v.get("phpath"):
+                xs = PHP[v["rec"]]; i = min(max(int(round(ts[n] * 30)), 0), len(xs) - 1)
+                ph = xs[i] if xs[i] is not None else ph
+            cx = ph + (0.5 - v["track"]) * ww if "ph" in v else v["cx"]; cy = v["cy"]
+            if "xmin" in v: cx = max(cx, v["xmin"] + ww / 2)
             if "wide" in v:   # hold the wide YouTube page, then ease into the sample
                 tt = (n - n0) / FPS; a = min(max((tt - 1.2) / 2.3, 0), 1); a = a * a * (3 - 2 * a)
                 wx, wy, wh = v["wide"]; cx = wx + (v["cx"] - wx) * a; cy = wy + (v["cy"] - wy) * a
                 hh = wh * (v["h"] / wh) ** a * (1 + 0.03 * tt / 5)
             outs[n] = crop(img, cx, cy, hh, oh)
+            while nxt[0] in outs:
+                last[0] = outs.pop(nxt[0]); finish(nxt[0], last[0]); nxt[0] = next_n(nxt[0])
         k += 1
     pr.kill()
-    for n in (sorted(ts) if TEST else range(n0, n1)):
-        o = outs.get(n)
-        if o is None: o = outs[max(m for m in outs if m < n)]
-        if split:
-            fu = n / max(1, nface - 1); fz = 1.0 + 0.06 * fu
-            f = FACES[min(n, len(FACES) - 1)]
-            M = np.float32([[fz, 0, 540 - 540 * fz], [0, fz, 380 - 380 * fz]])
-            f = cv2.warpAffine(f, M, (W, FH), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
-            fr = np.vstack([f, o]); fr[FH - 3:FH + 3] = 10
-            put_badge(fr, label, FH, (n - n0) / 7)
-            if HOOK and n < nrange(0, 2)[1]: put_hook(fr, min(1.0, (nrange(0, 2)[1] - n) / 8))
-        else:
-            fr = o.copy()
-            if label: put_badge(fr, label, 380, (n - n0) / 7, alpha=min(1.0, max(0.0, (n0 + 148 - n) / 8)))
-            if b0 == DROP and n - n0 < 4:   # soft flash on the drop
-                a = [0.35, 0.2, 0.1, 0.04][n - n0]; fr = cv2.addWeighted(fr, 1 - a, np.full_like(fr, 255), a, 0)
-        if TEST: cv2.imwrite(f"test/{si:02d}_{n:04d}.jpg", cv2.resize(fr, (360, 640)))
-        else: enc.stdin.write(fr.tobytes())
+    while nxt[0] is not None:   # source ran short: hold the last frame
+        finish(nxt[0], outs.pop(nxt[0], last[0])); nxt[0] = next_n(nxt[0])
     report.append((si, vn, n0, n1, round(ts[n0], 3), round(ts[n1 - 1], 3)))
     print("shot", si, vn, n0, n1, "src", round(ts[n0], 2), "->", round(ts[n1 - 1], 2), flush=True)
 if enc: enc.stdin.close(); enc.wait()
