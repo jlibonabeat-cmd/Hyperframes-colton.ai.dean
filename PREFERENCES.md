@@ -40,6 +40,8 @@ The full breakdowns and prompts are in `_reference/edit-styles/producer-reel-for
 - **Story v2 (2026-12-15):** producer browsing YouTube finds the sample (face on top, hook centred) → 808 (face on top) → **drums full screen, no face** → about 4 bars of Slicer chops → the whole beat **from bar 1** on the playlist. **No text other than the hook**, and no stage badges.
 - **Face size:** in splits he must not look too big. Scale the take down (about 75%) instead of cropping it full-width, and don't push in on his face.
 - **Don't commit to an edit until all the footage for the story is in.** List what's missing first.
+- **No blurred-fill panels for the DAW** (2026-12-15: the wide macro over a blur "looks weird"). Fill the frame with a real crop. The playhead must be visible from the first frame of every playlist shot: track it, don't pin it.
+- **Name the sample on screen** ("Sample: Reflections") when the story opens on a found sample.
 - **Hats/rim rolls fill the full-beat part** when they show notes. A rim roll with one sparse note row reads empty, so use playlist/808/hats instead.
 
 ---

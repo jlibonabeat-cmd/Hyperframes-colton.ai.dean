@@ -63,3 +63,9 @@ Clock OCR and the run fits reuse `../iris/` ocr_all.py, cook_clock_ocr.py and fi
   - Song bars 1.1–29, playhead pinned at x 1188.
   - Bars 1–8 open tight on the sample and ease out.
   - The drop is shown as the full playlist width over a blurred fill.
+
+## Round 6 (v5): three hook variants of the 1:14 cut
+- Base is rendered once with `NOHOOK=1 VAR=D` and no hook. `hooks.py` then overlays each hook card (0–3 s, fading out) and muxes the audio.
+- The drop is a plain full-height crop of the macro; the blurred wide panel was dropped ("looks weird").
+- Every macro shot follows the detected playhead (it sweeps 838→1188 at bar 1), with xmin 826 to keep the track headers out.
+- A "Sample: Reflections" caption sits on the artwork from 3.6 s.

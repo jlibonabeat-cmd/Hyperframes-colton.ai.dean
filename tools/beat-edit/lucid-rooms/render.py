@@ -83,7 +83,7 @@ if VAR == "C":   # Jack's story (2026-12-15): YouTube -> 808 (face on top) -> dr
     ]
     HOOK = "Making a Detroit beat\nbut it's with a 70s\npsych soul sample"   # Jack's wording, centred
 if VAR == "D":   # round 5: engaged face take, captions per stage, Slicer window popped into the chops; macro TBC
-    V["SAMPLEC"] = dict(rec="01_sample", cx=730, cy=680, h=700, wide=(453, 680, 930), hold=3.0)
+    V["SAMPLEC"] = dict(rec="01_sample", cx=730, cy=680, h=700, wide=(453, 680, 930), hold=2.4, zdur=1.6)
     V["DRUMSF"] = dict(rec="07_drumsolo", ph=1293, track=0.4, cy=690, h=820)
     V["CHOPS"] = dict(rec="08_slicerchops", ph=1036, track=0.4, cy=525, h=720)
     V["INTROW"] = dict(rec="04_final", ph=1358, phpath=True, xmin=836, track=0.4, cy=560, h=760)
@@ -100,15 +100,16 @@ if VAR == "D":   # round 5: engaged face take, captions per stage, Slicer window
     if os.environ.get("BEAT9"):
         NB = 22; NF = int(round(NB * BAR * FPS))
         SHOTS = SHOTS[:4] + [(10, 14, "MACRO", False, ("step", S(9)), "Final beat"), (14, 22, "MACROW", False, ("step", S(13)), "Final beat")]
-    V["MACRO"] = dict(rec="10_macro", ph=1188, track=0.4, cy=600, h=960)
-    V["MACROW"] = dict(rec="10_macro", ph=1188, track=0.4, cy=600, h=960, widepanel=(830, 140, 1910, 1110))
-    V["MACROIN"] = dict(rec="10_macro", ph=1188, track=0.4, cy=600, h=960, zoomfrom=(330, 470))
+    V["MACRO"] = dict(rec="10_macro", ph=1188, phpath=True, xmin=826, track=0.4, cy=600, h=960)
+    V["MACROW"] = dict(rec="10_macro", ph=1188, phpath=True, xmin=826, track=0.42, cy=622, h=1000)   # full-height crop, no blur panel
+    V["MACROIN"] = dict(rec="10_macro", ph=1188, phpath=True, xmin=826, track=0.4, cy=600, h=960, zoomfrom=(430, 470))
     HOOK = "Making a Detroit beat\nbut it's with a 70s\npsych soul sample"
     FACE_T0 = 22.0          # nodding along, engaged
     PIP = dict(shot="CHOPS", from_bar=8, rec="09_slicerapp", box=(570, 205, 540, 560), out=(173, 1080, 734, 762))
 DROP = {"A": 8, "B": 19, "C": 22, "D": 14 if os.environ.get("BEAT9") else 22}[VAR]
 
 PIP = globals().get("PIP")
+EXTRA = [("Sample: Reflections", int(3.6 * FPS), int(2 * BAR * FPS), 1790)] if VAR == "D" else []
 FIRST = {}
 for _s in SHOTS:
     if _s[5] and _s[5] not in FIRST: FIRST[_s[5]] = int(math.ceil(_s[0] * BAR * FPS - 1e-6))
@@ -121,6 +122,7 @@ def badge(text, size=62):
     d.text((pw - x0, ph - y0), text, font=f, fill=(0, 0, 0, 255))
     a = np.array(im).astype(np.float32); return a[..., :3][..., ::-1].copy(), a[..., 3:] / 255.0
 BADGES = {s[5]: badge(s[5]) for s in SHOTS if s[5]}
+for _x in EXTRA: BADGES[_x[0]] = badge(_x[0])
 def hook_sprite(text, size=60):
     f = ImageFont.truetype(FONT, size); lines = text.split("\n"); lh = int(size * 1.22)
     ws = [f.getbbox(l)[2] - f.getbbox(l)[0] for l in lines]; pw, ph = 34, 26
@@ -133,6 +135,7 @@ def hook_sprite(text, size=60):
 if HOOK: BADGES["_hook"] = hook_sprite(HOOK)
 HOOK_END = int(2.6 * FPS) if VAR == "C" else int(3.0 * FPS) if VAR == "D" else nrange(0, 2)[1]
 def put_hook(img, alpha):
+    if os.environ.get("NOHOOK"): return
     rgb, a = BADGES["_hook"]; a = a * alpha; h, w = rgb.shape[:2]; x0 = (W - w) // 2; y0 = H // 2 - h // 2
     roi = img[y0:y0 + h, x0:x0 + w].astype(np.float32); img[y0:y0 + h, x0:x0 + w] = (roi * (1 - a) + rgb * a).astype(np.uint8)
 
@@ -210,6 +213,8 @@ for si, (b0, b1, vn, split, src, label) in enumerate(SHOTS):
                 M = np.float32([[fz, 0, 540 - 540 * fz], [0, fz, 380 - 380 * fz]])
                 f = cv2.warpAffine(f, M, (W, FH), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
                 fr = np.vstack([f, o]); fr[FH - 3:FH + 3] = 10
+                for (xl, xa, xb, xy) in EXTRA:
+                    if xa <= n < xb: put_badge(fr, xl, xy, (n - xa) / 7)
                 if label and (not HOOK or n >= HOOK_END): put_badge(fr, label, FH, (n - max(n0, HOOK_END if HOOK and n0 == 0 else n0)) / 7)
                 if HOOK and n < HOOK_END: put_hook(fr, min(1.0, (HOOK_END - n) / 8))
             else:
@@ -245,7 +250,7 @@ for si, (b0, b1, vn, split, src, label) in enumerate(SHOTS):
             cx = ph + (0.5 - v["track"]) * ww if "ph" in v else v["cx"]; cy = zcy if "zoomfrom" in v else v["cy"]
             if "xmin" in v: cx = max(cx, v["xmin"] + ww / 2)
             if "wide" in v:   # hold the wide YouTube page, then ease into the sample
-                tt = (n - n0) / FPS; a = min(max((tt - v.get("hold", 1.2)) / 2.3, 0), 1); a = a * a * (3 - 2 * a)
+                tt = (n - n0) / FPS; a = min(max((tt - v.get("hold", 1.2)) / v.get("zdur", 2.3), 0), 1); a = a * a * (3 - 2 * a)
                 wx, wy, wh = v["wide"]; cx = wx + (v["cx"] - wx) * a; cy = wy + (v["cy"] - wy) * a
                 hh = wh * (v["h"] / wh) ** a * (1 + 0.03 * tt / 5)
             if v.get("widepanel"):   # whole playlist width, centred over a soft blurred fill (zoomed-out macro)
