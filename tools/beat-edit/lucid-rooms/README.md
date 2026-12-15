@@ -38,3 +38,18 @@ Clock OCR and the run fits reuse `../iris/` ocr_all.py, cook_clock_ocr.py and fi
   - Stages in the split: Sample 1 bar, Chops 2, Bass 2, Drums 2 (the drum pattern).
   - Then the whole beat from bar 1 to bar 20 in one take from the FINAL BEAT recording: bars 1–12 tighter on the sample track with a slow push, then reframed wider on the drop at bar 13.
   - The renderer now streams frames (no whole-shot buffering) and only loads face frames for the split shots (memory).
+
+## Round 4: Jack's story (`VAR=C`, 74.2 s)
+1. YouTube "Reflections – 70s Psych Soul/Jazz" page with the centred hook, then a zoom into the artwork. 2 bars of the raw sample, face on top.
+2. The 808 pattern, alone, face on top. 2 bars.
+3. Drums full screen, no face: the drums-only playlist and audio. 2 bars.
+4. Slicer chops piano roll (rec 08), song bars 9–12 (the intro chops).
+5. The whole beat from bar 1 on the FINAL BEAT playlist:
+   - Bars 9–10 cut to the Fruity Slicer window (rec 09).
+   - It loops at bar 20.
+
+- No text except the hook.
+- The face panel is scaled to about 75% over a soft blurred copy of the same frame, so Jack sits further back. No push; colour untouched.
+- New recordings:
+  - 08_slicerchops: Slicer piano roll, song bars 9.2–21. From bar 13 its audio has everything but the 808.
+  - 09_slicerapp: Slicer window, bars 9–15.6. An OBS popup appears at about 16.3 s.

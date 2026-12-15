@@ -37,6 +37,9 @@ The full breakdowns and prompts are in `_reference/edit-styles/producer-reel-for
 - **Sample stage:** 3–8 s of him listening to the source (2 bars, about 5 s).
 - **Each stage plays that element alone.** The OBS audio is usable as the solo audio only when the take really is solo (pattern-mode 808, or a drums-only take). Song-mode playlist takes carry the full mix, so ask for a solo take/export before building. The full beat is dubbed to his mp3.
 - **The Drums stage shows the whole drum pattern** (the drums playlist: snare, rim, open hats, perc, hats), not just the hi-hat roll. Jack, 2026-12-14: "you're only showing the hi-hat, not the drum pattern". The hat roll can go in the full-beat part.
+- **Story v2 (2026-12-15):** producer browsing YouTube finds the sample (face on top, hook centred) → 808 (face on top) → **drums full screen, no face** → about 4 bars of Slicer chops → the whole beat **from bar 1** on the playlist. **No text other than the hook**, and no stage badges.
+- **Face size:** in splits he must not look too big. Scale the take down (about 75%) instead of cropping it full-width, and don't push in on his face.
+- **Don't commit to an edit until all the footage for the story is in.** List what's missing first.
 - **Hats/rim rolls fill the full-beat part** when they show notes. A rim roll with one sparse note row reads empty, so use playlist/808/hats instead.
 
 ---
