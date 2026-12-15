@@ -85,3 +85,12 @@ Clock OCR and the run fits reuse `../iris/` ocr_all.py, cook_clock_ocr.py and fi
   - Then two-pass loudnorm to −14 LUFS, true peak ≤ −1.5 dBTP, 48 kHz.
   - Result: every section −14.0 ± 0.2 LUFS.
 - Encode: CRF 13, AAC 256k/48k. The hook is overlaid with out/hook1.png (hooks.py).
+
+## v8 (VAR=G) — 47 s re-cut, hook 1, seamless loop
+Build: `python3 audio.py` (VAR=G) → `python3 master_g.py` → `NOHOOK=1 VAR=G python3 render.py` → `sh mux_g.sh`.
+- Opens on the YouTube page at 39.0 s (controls hidden after ~37.5 s); the last half bar is 37.76–39.0 s of the same take, so picture and sample run straight into frame 0.
+- "Sample: Reflections" badge from 4.0 s for 2.17 s (y=1380, clear of the Reels UI).
+- One-beat near-silent gap (−49 dBFS) before the drop at 17.3 s; 8% face punch + nod on the first full-beat hit (face take at 31.63 s, the strongest nod).
+- Second peak: song bar 21 (sample alone, face + artwork) at 29.7 s, 0.28 s gap, drums back on the bar-13 downbeat with a punch.
+- Cut-on-hit check (kick 40–130 Hz / snare 1.5–6 kHz onset flux, ±35 ms): song bars 15 and 23 have no kick on beat 1, so those cuts moved to the beat-2 snare (9.25) and the beat-4 kick (14.75). The only drums-free cut is 18.5, the drop-out back to the raw sample.
+- AAC overshoot: the unlimited master (−2.9 dBTP) decoded at −0.1 dBTP on the drum-solo transients; mux_g.sh adds a 4x-oversampled limiter (0.55) → −14.1 LUFS, −2.7 dBTP after encode.
