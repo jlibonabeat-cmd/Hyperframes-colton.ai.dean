@@ -8,7 +8,7 @@ from PIL import Image, ImageDraw, ImageFont
 W, H, FPS = 1080, 1920, 30
 BPM = 97.0; BAR = 240 / BPM; STEP = BAR / 16
 VAR = os.environ.get("VAR", "A")
-NB = {"A": 24, "B": 27, "C": 30}[VAR]; NF = int(round(NB * BAR * FPS))
+NB = {"A": 24, "B": 27, "C": 30, "D": 30}[VAR]; NF = int(round(NB * BAR * FPS))
 SW, SH = 1920, 1200
 FH = 800; PH = H - FH          # face panel / DAW panel heights in the split
 RUNS = json.load(open("runs.json"))
@@ -82,8 +82,36 @@ if VAR == "C":   # Jack's story (2026-12-15): YouTube -> 808 (face on top) -> dr
         (22, 30, "FINAL", False, ("step", S(13)), None),      # the drop, 13-20; loops back to the sample
     ]
     HOOK = "Making a Detroit beat\nbut it's with a 70s\npsych soul sample"   # Jack's wording, centred
-DROP = {"A": 8, "B": 19, "C": 22}[VAR]
+if VAR == "D":   # round 5: engaged face take, captions per stage, Slicer window popped into the chops; macro TBC
+    V["SAMPLEC"] = dict(rec="01_sample", cx=730, cy=680, h=700, wide=(453, 680, 930), hold=3.0)
+    V["DRUMSF"] = dict(rec="07_drumsolo", ph=1293, track=0.4, cy=690, h=820)
+    V["CHOPS"] = dict(rec="08_slicerchops", ph=1036, track=0.4, cy=525, h=720)
+    V["INTROW"] = dict(rec="04_final", ph=1358, phpath=True, xmin=836, track=0.4, cy=560, h=760)
+    V["INTRO"] = dict(rec="04_final", ph=1358, phpath=True, xmin=836, track=0.4, cy=455, h=560, push=0.12)
+    SHOTS = [
+        (0, 2, "SAMPLEC", True, ("t", 38.6), "Looking for sample"),
+        (2, 4, "R808S", True, ("step", S(1)), "808 pattern"),
+        (4, 6, "DRUMSF", False, ("step", S(18)), "Drum pattern"),
+        (6, 10, "CHOPS", False, ("step", S(9)), "Sample chops"),
+        (10, 18, "MACROIN", False, ("step", S(1)), "Final beat"),  # new macro: tight on the sample, zooming out to the whole playlist
+        (18, 22, "MACRO", False, ("step", S(9)), "Final beat"),
+        (22, 30, "MACROW", False, ("step", S(13)), "Final beat"),   # the drop: whole playlist width
+    ]
+    if os.environ.get("BEAT9"):
+        NB = 22; NF = int(round(NB * BAR * FPS))
+        SHOTS = SHOTS[:4] + [(10, 14, "MACRO", False, ("step", S(9)), "Final beat"), (14, 22, "MACROW", False, ("step", S(13)), "Final beat")]
+    V["MACRO"] = dict(rec="10_macro", ph=1188, track=0.4, cy=600, h=960)
+    V["MACROW"] = dict(rec="10_macro", ph=1188, track=0.4, cy=600, h=960, widepanel=(830, 140, 1910, 1110))
+    V["MACROIN"] = dict(rec="10_macro", ph=1188, track=0.4, cy=600, h=960, zoomfrom=(330, 470))
+    HOOK = "Making a Detroit beat\nbut it's with a 70s\npsych soul sample"
+    FACE_T0 = 22.0          # nodding along, engaged
+    PIP = dict(shot="CHOPS", from_bar=8, rec="09_slicerapp", box=(570, 205, 540, 560), out=(173, 1080, 734, 762))
+DROP = {"A": 8, "B": 19, "C": 22, "D": 14 if os.environ.get("BEAT9") else 22}[VAR]
 
+PIP = globals().get("PIP")
+FIRST = {}
+for _s in SHOTS:
+    if _s[5] and _s[5] not in FIRST: FIRST[_s[5]] = int(math.ceil(_s[0] * BAR * FPS - 1e-6))
 FONT = "/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf"
 def badge(text, size=62):
     f = ImageFont.truetype(FONT, size); x0, y0, x1, y1 = f.getbbox(text)
@@ -103,7 +131,7 @@ def hook_sprite(text, size=60):
         x0, y0, x1, _ = f.getbbox(l); d.text(((w - (x1 - x0)) / 2 - x0, ph + i * lh - y0), l, font=f, fill=(0, 0, 0, 255))
     a = np.array(im).astype(np.float32); return a[..., :3][..., ::-1].copy(), a[..., 3:] / 255.0
 if HOOK: BADGES["_hook"] = hook_sprite(HOOK)
-HOOK_END = int(2.6 * FPS) if VAR == "C" else nrange(0, 2)[1]
+HOOK_END = int(2.6 * FPS) if VAR == "C" else int(3.0 * FPS) if VAR == "D" else nrange(0, 2)[1]
 def put_hook(img, alpha):
     rgb, a = BADGES["_hook"]; a = a * alpha; h, w = rgb.shape[:2]; x0 = (W - w) // 2; y0 = H // 2 - h // 2
     roi = img[y0:y0 + h, x0:x0 + w].astype(np.float32); img[y0:y0 + h, x0:x0 + w] = (roi * (1 - a) + rgb * a).astype(np.uint8)
@@ -124,7 +152,33 @@ def crop(img, cx, cy, hh, oh):
 def fidx(n): return n  # output frame index
 def nrange(b0, b1): return int(math.ceil(b0 * BAR * FPS - 1e-6)), min(NF, int(math.ceil(b1 * BAR * FPS - 1e-6)))
 
-OUT = {"A": "out/video.mp4", "B": "out/videoB.mp4", "C": "out/videoC.mp4"}[VAR]
+OUT = {"A": "out/video.mp4", "B": "out/videoB.mp4", "C": "out/videoC.mp4", "D": "out/videoD9.mp4" if os.environ.get("BEAT9") else "out/videoD.mp4"}[VAR]
+PIPF = {}
+if PIP:
+    pn0 = int(math.ceil(PIP["from_bar"] * BAR * FPS - 1e-6))
+    _sh = [x for x in SHOTS if x[2] == PIP["shot"]][0]; pn1 = int(math.ceil(_sh[1] * BAR * FPS - 1e-6))
+    _ts = {n: pic_t(PIP["rec"], _sh[4][1] + (n / FPS - _sh[0] * BAR) / STEP) for n in range(pn0, pn1)}
+    _t0 = min(_ts.values()) - 0.05; x, y, w, h = PIP["box"]; ox, oy, ow, oh2 = PIP["out"]
+    _raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{_t0:.3f}", "-t", f"{max(_ts.values()) - _t0 + 0.1:.3f}", "-i", f"rec/{PIP['rec']}.mp4",
+                           "-vf", f"crop={w}:{h}:{x}:{y},scale={ow}:{oh2}:flags=lanczos", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], capture_output=True).stdout
+    _fr = np.frombuffer(_raw, np.uint8).reshape(-1, oh2, ow, 3)
+    for n, t in _ts.items(): PIPF[n] = _fr[min(int(round((t - _t0) * 60)), len(_fr) - 1)]
+    _m = np.zeros((oh2, ow), np.uint8); cv2.rectangle(_m, (14, 14), (ow - 15, oh2 - 15), 255, -1)
+    _m = cv2.GaussianBlur(cv2.dilate(_m, np.ones((15, 15), np.uint8)), (0, 0), 1.2); PIPM = (_m.astype(np.float32) / 255)[..., None]
+    _sh2 = cv2.GaussianBlur(cv2.copyMakeBorder(_m, 30, 30, 30, 30, cv2.BORDER_CONSTANT), (0, 0), 14).astype(np.float32) / 255 * 0.6
+def put_pip(fr, n):
+    if n not in PIPF: return
+    ox, oy, ow, oh2 = PIP["out"]; u = min(1.0, (n - min(PIPF)) / 8); u = 1 - (1 - u) ** 3; z = 0.86 + 0.14 * u
+    img = PIPF[n]; m = PIPM; sh = _sh2
+    if z < 1:
+        img = cv2.resize(img, None, fx=z, fy=z, interpolation=cv2.INTER_AREA); m = cv2.resize(m, (img.shape[1], img.shape[0]))[..., None]
+        sh = cv2.resize(sh, (img.shape[1] + 60, img.shape[0] + 60))
+    h, w = img.shape[:2]; x0 = ox + (ow - w) // 2; y0 = oy + (oh2 - h) // 2
+    reg = fr[y0 - 30 + 18:y0 + h + 30 + 18, x0 - 30:x0 + w + 30].astype(np.float32)   # drop shadow
+    a = sh[:reg.shape[0], :reg.shape[1], None] * u
+    fr[y0 - 30 + 18:y0 + h + 30 + 18, x0 - 30:x0 + w + 30] = (reg * (1 - a)).astype(np.uint8)
+    roi = fr[y0:y0 + h, x0:x0 + w].astype(np.float32); a = m * u
+    fr[y0:y0 + h, x0:x0 + w] = (roi * (1 - a) + img.astype(np.float32) * a).astype(np.uint8)
 os.makedirs("out", exist_ok=True); TEST = os.environ.get("TEST"); os.makedirs("test", exist_ok=True)
 enc = None if TEST else subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                         "-c:v", "libx264", "-preset", "medium", "-crf", "15", "-pix_fmt", "yuv420p",
@@ -132,7 +186,7 @@ enc = None if TEST else subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "
 # face frames for the split section (continuous take)
 nface = nrange(0, max(s[1] for s in SHOTS if s[3]))[1]   # face only needed for the split shots
 FVF = f"crop=1080:{FH}:0:{FY0}"
-if VAR == "C":
+if VAR in ("C", "D"):
     FVF = ("split[a][b];[a]crop=1080:1060:0:230,scale=1080:800,boxblur=18:2,eq=brightness=-0.04[bg];"
            "[b]crop=1080:1060:0:230,scale=815:800:flags=lanczos[fg];[bg][fg]overlay=(W-w)/2:0")
 raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{FACE_T0:.3f}", "-i", FACE, "-frames:v", str(nface), "-vf", FVF,
@@ -151,16 +205,18 @@ for si, (b0, b1, vn, split, src, label) in enumerate(SHOTS):
     for n, t in ts.items(): want.setdefault(int(round((t - tmin) * 60)), []).append(n)
     def finish(n, o):
             if split:
-                fu = n / max(1, nface - 1); fz = 1.0 + (0.0 if VAR == "C" else 0.06) * fu
+                fu = n / max(1, nface - 1); fz = 1.0 + (0.0 if VAR in ("C", "D") else 0.06) * fu
                 f = FACES[min(n, len(FACES) - 1)]
                 M = np.float32([[fz, 0, 540 - 540 * fz], [0, fz, 380 - 380 * fz]])
                 f = cv2.warpAffine(f, M, (W, FH), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
                 fr = np.vstack([f, o]); fr[FH - 3:FH + 3] = 10
-                if label: put_badge(fr, label, FH, (n - n0) / 7)
+                if label and (not HOOK or n >= HOOK_END): put_badge(fr, label, FH, (n - max(n0, HOOK_END if HOOK and n0 == 0 else n0)) / 7)
                 if HOOK and n < HOOK_END: put_hook(fr, min(1.0, (HOOK_END - n) / 8))
             else:
                 fr = o.copy()
-                if label: put_badge(fr, label, 380, (n - n0) / 7, alpha=min(1.0, max(0.0, (n0 + 148 - n) / 8)))
+                if PIP and vn == PIP["shot"] and n >= nrange(PIP["from_bar"], 99)[0]: put_pip(fr, n)
+                if label: put_badge(fr, label, 300 if VAR == "D" else 380, (n - FIRST.get(label, n0)) / 7,
+                                    alpha=1.0 if VAR == "D" else min(1.0, max(0.0, (n0 + 148 - n) / 8)))
                 if b0 == DROP and n - n0 < 4:   # soft flash on the drop
                     a = [0.35, 0.2, 0.1, 0.04][n - n0]; fr = cv2.addWeighted(fr, 1 - a, np.full_like(fr, 255), a, 0)
             if TEST: cv2.imwrite(f"test/{si:02d}_{n:04d}.jpg", cv2.resize(fr, (360, 640)))
@@ -176,6 +232,9 @@ for si, (b0, b1, vn, split, src, label) in enumerate(SHOTS):
             u = (n - n0) / max(1, n1 - n0 - 1); z = 1.0 + 0.05 * (u * u * (3 - 2 * u))
             if v.get("nopush"): z = 1.0
             if "push" in v: z = 1.0 + v["push"] * (u * u * (3 - 2 * u))
+            if "zoomfrom" in v:   # start tight (cy0, h0), ease out to the full view by the end of the shot
+                cy0, h0 = v["zoomfrom"]; e = u * u * (3 - 2 * u)
+                zcy = cy0 + (v["cy"] - cy0) * e; zh = h0 * (v["h"] / h0) ** e; z = v["h"] / zh
             if b0 == DROP or b0 == 17:          # drop / return from the break: zoom punch
                 dt = (n - n0) / FPS; z *= 1 + 0.12 * math.exp(-dt / 0.12)
             hh = v["h"] / z; ww = hh * W / oh
@@ -183,13 +242,26 @@ for si, (b0, b1, vn, split, src, label) in enumerate(SHOTS):
             if v.get("phpath"):
                 xs = PHP[v["rec"]]; i = min(max(int(round(ts[n] * 30)), 0), len(xs) - 1)
                 ph = xs[i] if xs[i] is not None else ph
-            cx = ph + (0.5 - v["track"]) * ww if "ph" in v else v["cx"]; cy = v["cy"]
+            cx = ph + (0.5 - v["track"]) * ww if "ph" in v else v["cx"]; cy = zcy if "zoomfrom" in v else v["cy"]
             if "xmin" in v: cx = max(cx, v["xmin"] + ww / 2)
             if "wide" in v:   # hold the wide YouTube page, then ease into the sample
                 tt = (n - n0) / FPS; a = min(max((tt - v.get("hold", 1.2)) / 2.3, 0), 1); a = a * a * (3 - 2 * a)
                 wx, wy, wh = v["wide"]; cx = wx + (v["cx"] - wx) * a; cy = wy + (v["cy"] - wy) * a
                 hh = wh * (v["h"] / wh) ** a * (1 + 0.03 * tt / 5)
-            outs[n] = crop(img, cx, cy, hh, oh)
+            if v.get("widepanel"):   # whole playlist width, centred over a soft blurred fill (zoomed-out macro)
+                x0p, y0p, x1p, y1p = v["widepanel"]; pw = W; ph_ = int(round((y1p - y0p) * W / (x1p - x0p)))
+                pz = z if b0 == DROP else 1.0
+                bg = cv2.resize(img[y0p:y1p, x0p + 200:x1p - 200], (W // 4, H // 4), interpolation=cv2.INTER_AREA)
+                bg = cv2.GaussianBlur(bg, (0, 0), 6); bg = cv2.resize(bg, (W, H), interpolation=cv2.INTER_LINEAR)
+                bg = cv2.convertScaleAbs(bg, alpha=0.55)
+                pan = cv2.resize(img[y0p:y1p, x0p:x1p], (int(pw * pz), int(ph_ * pz)), interpolation=cv2.INTER_AREA)
+                ox = (W - pan.shape[1]) // 2; oy = (H - ph_) // 2 + 40 - (pan.shape[0] - ph_) // 2
+                sx0, sy0 = max(0, -ox), max(0, -oy); dx0, dy0 = max(0, ox), max(0, oy)
+                hcp = min(pan.shape[0] - sy0, H - dy0); wcp = min(pan.shape[1] - sx0, W - dx0)
+                bg[dy0:dy0 + hcp, dx0:dx0 + wcp] = pan[sy0:sy0 + hcp, sx0:sx0 + wcp]
+                outs[n] = bg
+            else:
+                outs[n] = crop(img, cx, cy, hh, oh)
             while nxt[0] in outs:
                 last[0] = outs.pop(nxt[0]); finish(nxt[0], last[0]); nxt[0] = next_n(nxt[0])
         k += 1

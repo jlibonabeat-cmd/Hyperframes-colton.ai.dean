@@ -53,3 +53,13 @@ Clock OCR and the run fits reuse `../iris/` ocr_all.py, cook_clock_ocr.py and fi
 - New recordings:
   - 08_slicerchops: Slicer piano roll, song bars 9.2–21. From bar 13 its audio has everything but the 808.
   - 09_slicerapp: Slicer window, bars 9–15.6. An OBS popup appears at about 16.3 s.
+
+## Round 5 (`VAR=D`, plus `BEAT9=1` for the 54 s cut)
+- Face take moved to 22 s, where he's nodding along.
+- Hook centred for 3 s.
+- Captions: Looking for sample / 808 pattern / Drum pattern / Sample chops / Final beat.
+- Sample chops: the Slicer window (rec 09) pops in over the chops roll for the last 2 bars.
+- Final beat: new zoomed-out macro, rec 10_macro.
+  - Song bars 1.1–29, playhead pinned at x 1188.
+  - Bars 1–8 open tight on the sample and ease out.
+  - The drop is shown as the full playlist width over a blurred fill.
