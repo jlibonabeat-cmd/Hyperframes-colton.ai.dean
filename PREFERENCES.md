@@ -41,6 +41,7 @@ The full breakdowns and prompts are in `_reference/edit-styles/producer-reel-for
 - **Face size:** in splits he must not look too big. Scale the take down (about 75%) instead of cropping it full-width, and don't push in on his face.
 - **Don't commit to an edit until all the footage for the story is in.** List what's missing first.
 - **No blurred-fill panels for the DAW** (2026-12-15: the wide macro over a blur "looks weird"). Fill the frame with a real crop. The playhead must be visible from the first frame of every playlist shot: track it, don't pin it.
+- **Reels safe zone:** captions stay out of the bottom ~25% (Reels caption/UI). The "Final beat" caption goes in the centre of the frame. Always render at least 1080x1920.
 - **Name the sample on screen** ("Sample: Reflections") when the story opens on a found sample.
 - **Hats/rim rolls fill the full-beat part** when they show notes. A rim roll with one sparse note row reads empty, so use playlist/808/hats instead.
 

@@ -109,7 +109,7 @@ if VAR == "D":   # round 5: engaged face take, captions per stage, Slicer window
 DROP = {"A": 8, "B": 19, "C": 22, "D": 14 if os.environ.get("BEAT9") else 22}[VAR]
 
 PIP = globals().get("PIP")
-EXTRA = [("Sample: Reflections", int(3.6 * FPS), int(2 * BAR * FPS), 1790)] if VAR == "D" else []
+EXTRA = [("Sample: Reflections", int(3.6 * FPS), int(2 * BAR * FPS), 1380)]   # clear of the Reels caption/UI zone if VAR == "D" else []
 FIRST = {}
 for _s in SHOTS:
     if _s[5] and _s[5] not in FIRST: FIRST[_s[5]] = int(math.ceil(_s[0] * BAR * FPS - 1e-6))
@@ -220,7 +220,7 @@ for si, (b0, b1, vn, split, src, label) in enumerate(SHOTS):
             else:
                 fr = o.copy()
                 if PIP and vn == PIP["shot"] and n >= nrange(PIP["from_bar"], 99)[0]: put_pip(fr, n)
-                if label: put_badge(fr, label, 300 if VAR == "D" else 380, (n - FIRST.get(label, n0)) / 7,
+                if label: put_badge(fr, label, (H // 2 if label == "Final beat" else 300) if VAR == "D" else 380, (n - FIRST.get(label, n0)) / 7,
                                     alpha=1.0 if VAR == "D" else min(1.0, max(0.0, (n0 + 148 - n) / 8)))
                 if b0 == DROP and n - n0 < 4:   # soft flash on the drop
                     a = [0.35, 0.2, 0.1, 0.04][n - n0]; fr = cv2.addWeighted(fr, 1 - a, np.full_like(fr, 255), a, 0)
