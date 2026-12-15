@@ -18,6 +18,7 @@ Jack runs several reel formats. When new footage or a new beat arrives, **ask wh
 - **Yung Melo**: face + screen cook-up with stage badges.
 - **Prod Joa**: AI-reaction layer build.
 - **Wonderlust**: sample-flip banner.
+- **Lasik loop montage** (added 2026-12-15): a 3–4 s looping lifestyle + studio montage in a square frame on black, no on-screen text, with "keep or scrap?" as the caption. Use the `lasik-loop-montage` skill.
 - **Loop reel**: the `loopvault-loop-reel` skill.
 
 The full breakdowns and prompts are in `_reference/edit-styles/producer-reel-formats-2026-12-11.md`.

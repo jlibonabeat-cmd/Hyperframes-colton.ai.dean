@@ -146,6 +146,15 @@ Needs the AI reaction clip
 Sunday
 Wonderlust
 Sunday is your busiest day for followers
+Style 5: Lasik ("keep or scrap?" loop montage), added 2026-12-15
+A 3–4 s lifestyle + studio montage that loops, with no on-screen text and the caption "keep or scrap?". Jack picked it from @lasikbeats (analysis: _reference/creator-library/lasikbeats/videos/keep-or-scrap/analysis.md).
+Frame: a near-square window (about 1080 x 1110) centred on a black 9:16 canvas, sometimes with a smaller clip laid over another one (picture-in-picture collage). The black bars are part of this style; it's the one exception to "no letterboxing".
+Pacing: 13–15 changes per loop, shots of 0.33–0.5 s on the beat's 8th notes, with 1–5 frame stutter flashes on hi-hat rolls. The last frame cuts back into the first on a bar line.
+Shots: about a third lifestyle (walking feet, a car window, the motorway, outdoors at dusk), a third Jack (a portrait, him at the window, nodding), and a third making music (hands on keys, the DAW and plugins filmed on a phone at an angle).
+Audio: 2 bars of the beat's strongest part (usually the drop), from the FL export, looping.
+Caption: "keep or scrap?". Pin a comment with the beat link or code if the offer is live.
+Footage to ask for: 15–30 short phone clips of everyday life and the studio, plus phone shots of the screen. Jack's colour stays exactly as he shot or graded it.
+
 Shared rules
 • These four are text-led. Your J Sewell skill bans on-screen text, so run them with the loop-reel skill and keep J Sewell for full beat reels.
 • Audio comes only from your FL Studio exports, because you have no speakers.
@@ -157,4 +166,4 @@ Risks to check first
 • Famous-artist samples can be muted or claimed (Style 4).
 • An AI character must be invented and labelled as AI, never a real artist's likeness (Style 3).
 • Automated comment replies may need a Business account. Reply by hand for now.
-Sources: @bestofwavs, @theyungmelo, @prod.joa1, @wonderlustbeats. Scene analysis by vidIQ, 11 Dec 2026.
+Sources: @bestofwavs, @theyungmelo, @prod.joa1, @wonderlustbeats, @lasikbeats (Style 5). Scene analysis by vidIQ, 11 Dec 2026.
