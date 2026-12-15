@@ -69,3 +69,19 @@ Clock OCR and the run fits reuse `../iris/` ocr_all.py, cook_clock_ocr.py and fi
 - The drop is a plain full-height crop of the macro; the blurred wide panel was dropped ("looks weird").
 - Every macro shot follows the detected playhead (it sweeps 838→1188 at bar 1), with xmin 826 to keep the track headers out.
 - A "Sample: Reflections" caption sits on the artwork from 3.6 s.
+
+## v7 re-cut (`VAR=F`, Jack's brief 2026-12-15): 47.0 s
+- Shots, in order:
+  - Hook / Looking for sample (2 bars)
+  - 808 (1 bar)
+  - Drum pattern (2 bars)
+  - Sample chops: song 11–12, with Slicer popping in on bar 12
+  - The drop at 17.3 s: face split on the first downbeat
+  - Then one shot per bar: Slicer, chops, playhead push-in, drums, hats, macro, drums, the sample break with the face, 808, macro
+  - The last 0.75 bar returns to the bare YouTube page, so it loops into the hook
+- Per-shot face in-points via the 7th SHOTS field (`dict(face=…)`).
+- `master_f.py`:
+  - Level-matches each section to the final beat (LUFS per section).
+  - Then two-pass loudnorm to −14 LUFS, true peak ≤ −1.5 dBTP, 48 kHz.
+  - Result: every section −14.0 ± 0.2 LUFS.
+- Encode: CRF 13, AAC 256k/48k. The hook is overlaid with out/hook1.png (hooks.py).
