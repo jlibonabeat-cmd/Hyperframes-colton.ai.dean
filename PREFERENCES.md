@@ -45,6 +45,7 @@ The full breakdowns and prompts are in `_reference/edit-styles/producer-reel-for
 - **Reels safe zone:** captions stay out of the bottom ~25% (Reels caption/UI). The "Final beat" caption goes in the centre of the frame. Always render at least 1080x1920.
 - **Name the sample on screen** ("Sample: Reflections") when the story opens on a found sample.
 - **Hats/rim rolls fill the full-beat part** when they show notes. A rim roll with one sparse note row reads empty, so use playlist/808/hats instead.
+- **Audio joins must be inaudible** (v8, 2026-12-15: "pops and cracks when there's changes"). Splice every source change (short fade-in on the bar line, outgoing part rings under it), never step a level gain at a join, and enter a break from the beat's own lead-in bar rather than a hard splice. No near-silent gaps: a pre-drop "gap" is a short dip (half a beat, about -9 dB), not silence.
 
 ---
 

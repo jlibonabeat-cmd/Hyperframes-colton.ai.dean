@@ -146,7 +146,7 @@ if VAR == "G":   # v8 (Jack's brief 2026-12-15): longer sample badge, pre-drop g
         (7, 8, "DROPS", True, ("step", S(13)), "Final beat", dict(face=31.63 - 2 / 30, punch=0.08)),  # nod bottom 2 frames after the hit
         (8, 9.25, "SLICERF", False, ("step", S(14)), "Final beat"),       # song 15 has no kick on 1 -> cut on the beat-2 snare (Slicer take ends at 15.6)
         (9.25, 11, "CHOPS", False, ("step", S(15) + 4), "Final beat", dict(punch_at=10)),   # small punch on the bar-16 kick
-        (11, 12, "DRUMS", False, ("step", S(17)), "Final beat"),
+        (11, 12, "DRUMS", False, ("step", S(20)), "Final beat"),
         (12, 13, "SAMPLEZ", True, ("t", 41.0), "Final beat", dict(face=35.0)),   # song 21: sample alone (second peak)
         (13, 14.75, "MACROW", False, ("step", S(22)), "Final beat", dict(punch_at=14.25)),   # drums back (punch); song 23 has no kick on 1
         (14.75, 16, "MACROZ", False, ("step", S(23) + 12), "Final beat"),
