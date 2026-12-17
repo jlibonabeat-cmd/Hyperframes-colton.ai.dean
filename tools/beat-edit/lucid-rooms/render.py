@@ -8,7 +8,7 @@ from PIL import Image, ImageDraw, ImageFont
 W, H, FPS = 1080, 1920, 30
 BPM = 97.0; BAR = 240 / BPM; STEP = BAR / 16
 VAR = os.environ.get("VAR", "A")
-NB = {"A": 24, "B": 27, "C": 30, "D": 30, "F": 19, "G": 19, "H": 7}[VAR]; NF = int(round(NB * BAR * FPS))
+NB = {"A": 24, "B": 27, "C": 30, "D": 30, "F": 19, "G": 19, "H": 18.75}[VAR]; NF = int(round(NB * BAR * FPS))
 SW, SH = 1920, 1200
 FH = 800; PH = H - FH          # face panel / DAW panel heights in the split
 RUNS = json.load(open("runs.json"))
@@ -155,20 +155,29 @@ if VAR in ("G", "H"):   # v8 (Jack's brief 2026-12-15): longer sample badge, pre
         (18.5, 19, "SAMPLEW", True, ("t", YT0 - 0.5 * BAR), None, dict(face=22.0 - 0.5 * BAR)),   # flows into frame 0
     ]
     PIP = dict(shot="CHOPS", from_bar=6, rec="09_slicerapp", box=(570, 205, 540, 560), out=(173, 1080, 734, 762))
-if VAR == "H":   # v9 trial-reel cut (2026-12-17): payoff first, then the story in 3 bars, drop at 9.9 s, 17.3 s seamless loop
-    V["SAMPLEH"] = dict(rec="01_sample", cx=730, cy=680, h=700, wide=(453, 680, 930), hold=0.5, zdur=1.2)
+if VAR == "H":   # v9.1 trial reel (Jack 2026-12-17): drop flash-forward, sample to ~0:07, 808 2 bars, drums 4, chops 2, final beat 8 (song 13-20) -> loops to the drop
+    V["SAMPLEH"] = dict(rec="01_sample", cx=730, cy=680, h=700, wide=(453, 680, 930), hold=0.9, zdur=1.2)
+    V["R808H"] = dict(V["R808"], track=0.02); V["HATSH"] = dict(V["HATS"], track=0.02); V["DRUMSH"] = dict(V["DRUMSF"], cy=650, h=800)   # keyboard out of the crop
     SHOTS = [
-        (0, 1, "DROPS", True, ("step", S(16)), None, dict(face=21.83 - 2 / 30, punch=0.08)),   # song 16 full beat + nod; the loop lands here from song 15
-        (1, 2, "SAMPLEH", True, ("t", YT0), "Sample: Reflections", dict(face=21.77 + BAR)),
-        (2, 2.5, "R808S", True, ("step", S(1)), "808 pattern", dict(face=21.77 + 2 * BAR)),
-        (2.5, 3, "DRUMSF", False, ("step", S(18)), "Drum pattern"),
-        (3, 4, "CHOPS", False, ("step", S(12)), "Sample chops"),
-        (4, 5, "DROPS", True, ("step", S(13)), "Final beat", dict(face=31.63 - 2 / 30, punch=0.08)),
-        (5, 6.25, "SLICERF", False, ("step", S(14)), "Final beat"),       # song 15 has no kick on 1 -> cut on the beat-2 snare
-        (6.25, 7, "CHOPS", False, ("step", S(15) + 4), "Final beat"),
+        (0, 1, "DROPS", True, ("step", S(13)), None, dict(face=21.83 - 2 / 30, punch=0.08)),          # flash-forward: the drop + nod; song 20 loops into it
+        (1, 2.75, "SAMPLEH", True, ("t", YT0), "Sample: Reflections", dict(face=21.77 + BAR)),
+        (2.75, 3.75, "R808S", True, ("step", S(1)), "808 pattern", dict(face=21.77 + 2.75 * BAR)),
+        (3.75, 4.75, "R808H", False, ("step", S(2)), "808 pattern"),
+        (4.75, 6.75, "DRUMSH", False, ("step", S(17)), "Drum pattern"),
+        (6.75, 7.75, "DRUMS", True, ("step", S(19)), "Drum pattern", dict(face=26.2)),
+        (7.75, 8.75, "DRUMSH", False, ("step", S(20)), "Drum pattern"),
+        (8.75, 9.75, "CHOPS", False, ("step", S(11)), "Sample chops"),
+        (9.75, 10.75, "SLICERF", False, ("step", S(12)), "Sample chops"),
+        (10.75, 11.75, "DROPS", True, ("step", S(13)), "Final beat", dict(face=31.63 - 2 / 30, punch=0.08)),
+        (11.75, 13, "SLICERF", False, ("step", S(14)), "Final beat"),          # song 15 has no kick on 1 -> cut on the beat-2 snare
+        (13, 14.75, "CHOPS", False, ("step", S(15) + 4), "Final beat"),
+        (14.75, 15.75, "MACROW", False, ("step", S(17)), "Final beat"),
+        (15.75, 16.75, "HATSH", False, ("step", S(18)), "Final beat"),
+        (16.75, 17.75, "MACROZ", False, ("step", S(19)), "Final beat"),
+        (17.75, 18.75, "DRUMS", False, ("step", S(20)), "Final beat"),
     ]
     PIP = None
-DROP = {"A": 8, "B": 19, "C": 22, "D": 14 if os.environ.get("BEAT9") else 22, "F": 7, "G": 7, "H": 4}[VAR]
+DROP = {"A": 8, "B": 19, "C": 22, "D": 14 if os.environ.get("BEAT9") else 22, "F": 7, "G": 7, "H": 10.75}[VAR]
 
 PIP = globals().get("PIP")
 EXTRA = [("Sample: Reflections", int(3.6 * FPS), int(2 * BAR * FPS), 1380)] if VAR in ("D", "F") else [("Sample: Reflections", int(4.0 * FPS), int(2.5 * BAR * FPS), 1380)] if VAR == "G" else []   # clear of the Reels caption/UI zone
