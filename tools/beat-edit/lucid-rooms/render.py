@@ -8,7 +8,7 @@ from PIL import Image, ImageDraw, ImageFont
 W, H, FPS = 1080, 1920, 30
 BPM = 97.0; BAR = 240 / BPM; STEP = BAR / 16
 VAR = os.environ.get("VAR", "A")
-NB = {"A": 24, "B": 27, "C": 30, "D": 30, "F": 19, "G": 19}[VAR]; NF = int(round(NB * BAR * FPS))
+NB = {"A": 24, "B": 27, "C": 30, "D": 30, "F": 19, "G": 19, "H": 7}[VAR]; NF = int(round(NB * BAR * FPS))
 SW, SH = 1920, 1200
 FH = 800; PH = H - FH          # face panel / DAW panel heights in the split
 RUNS = json.load(open("runs.json"))
@@ -82,7 +82,7 @@ if VAR == "C":   # Jack's story (2026-12-15): YouTube -> 808 (face on top) -> dr
         (22, 30, "FINAL", False, ("step", S(13)), None),      # the drop, 13-20; loops back to the sample
     ]
     HOOK = "Making a Detroit beat\nbut it's with a 70s\npsych soul sample"   # Jack's wording, centred
-if VAR in ("D", "F", "G"):   # round 5: engaged face take, captions per stage, Slicer window popped into the chops; macro TBC
+if VAR in ("D", "F", "G", "H"):   # round 5: engaged face take, captions per stage, Slicer window popped into the chops; macro TBC
     V["SAMPLEC"] = dict(rec="01_sample", cx=730, cy=680, h=700, wide=(453, 680, 930), hold=2.4, zdur=1.6)
     V["DRUMSF"] = dict(rec="07_drumsolo", ph=1293, track=0.4, cy=690, h=820)
     V["CHOPS"] = dict(rec="08_slicerchops", ph=1036, track=0.4, cy=525, h=720)
@@ -131,7 +131,7 @@ if VAR == "F":   # v7 re-cut (Jack's brief 2026-12-15): ~47 s, full beat at 17 s
         (18.25, 19, "SAMPLEW", True, ("t", 41.0), None, dict(face=22.0 - 0.75 * BAR)),   # matches the opening frame -> loops into the hook
     ]
     PIP = dict(shot="CHOPS", from_bar=6, rec="09_slicerapp", box=(570, 205, 540, 560), out=(173, 1080, 734, 762))
-if VAR == "G":   # v8 (Jack's brief 2026-12-15): longer sample badge, pre-drop gap, nod on the drop, break at ~30 s, seamless loop
+if VAR in ("G", "H"):   # v8 (Jack's brief 2026-12-15): longer sample badge, pre-drop gap, nod on the drop, break at ~30 s, seamless loop
     V["DROPS"] = dict(rec="10_macro", ph=1188, phpath=True, xmin=826, track=0.4, cy=620, h=760)
     V["MACROZ"] = dict(rec="10_macro", ph=1188, phpath=True, xmin=826, track=0.5, cy=622, h=1000, zoomto=(560, 430))
     V["SLICERF"] = dict(rec="09_slicerapp", cx=836, cy=560, h=980)
@@ -155,7 +155,20 @@ if VAR == "G":   # v8 (Jack's brief 2026-12-15): longer sample badge, pre-drop g
         (18.5, 19, "SAMPLEW", True, ("t", YT0 - 0.5 * BAR), None, dict(face=22.0 - 0.5 * BAR)),   # flows into frame 0
     ]
     PIP = dict(shot="CHOPS", from_bar=6, rec="09_slicerapp", box=(570, 205, 540, 560), out=(173, 1080, 734, 762))
-DROP = {"A": 8, "B": 19, "C": 22, "D": 14 if os.environ.get("BEAT9") else 22, "F": 7, "G": 7}[VAR]
+if VAR == "H":   # v9 trial-reel cut (2026-12-17): payoff first, then the story in 3 bars, drop at 9.9 s, 17.3 s seamless loop
+    V["SAMPLEH"] = dict(rec="01_sample", cx=730, cy=680, h=700, wide=(453, 680, 930), hold=0.5, zdur=1.2)
+    SHOTS = [
+        (0, 1, "DROPS", True, ("step", S(16)), None, dict(face=21.83 - 2 / 30, punch=0.08)),   # song 16 full beat + nod; the loop lands here from song 15
+        (1, 2, "SAMPLEH", True, ("t", YT0), "Sample: Reflections", dict(face=21.77 + BAR)),
+        (2, 2.5, "R808S", True, ("step", S(1)), "808 pattern", dict(face=21.77 + 2 * BAR)),
+        (2.5, 3, "DRUMSF", False, ("step", S(18)), "Drum pattern"),
+        (3, 4, "CHOPS", False, ("step", S(12)), "Sample chops"),
+        (4, 5, "DROPS", True, ("step", S(13)), "Final beat", dict(face=31.63 - 2 / 30, punch=0.08)),
+        (5, 6.25, "SLICERF", False, ("step", S(14)), "Final beat"),       # song 15 has no kick on 1 -> cut on the beat-2 snare
+        (6.25, 7, "CHOPS", False, ("step", S(15) + 4), "Final beat"),
+    ]
+    PIP = None
+DROP = {"A": 8, "B": 19, "C": 22, "D": 14 if os.environ.get("BEAT9") else 22, "F": 7, "G": 7, "H": 4}[VAR]
 
 PIP = globals().get("PIP")
 EXTRA = [("Sample: Reflections", int(3.6 * FPS), int(2 * BAR * FPS), 1380)] if VAR in ("D", "F") else [("Sample: Reflections", int(4.0 * FPS), int(2.5 * BAR * FPS), 1380)] if VAR == "G" else []   # clear of the Reels caption/UI zone
@@ -182,7 +195,7 @@ def hook_sprite(text, size=60):
         x0, y0, x1, _ = f.getbbox(l); d.text(((w - (x1 - x0)) / 2 - x0, ph + i * lh - y0), l, font=f, fill=(0, 0, 0, 255))
     a = np.array(im).astype(np.float32); return a[..., :3][..., ::-1].copy(), a[..., 3:] / 255.0
 if HOOK: BADGES["_hook"] = hook_sprite(HOOK)
-HOOK_END = int(2.6 * FPS) if VAR == "C" else int(3.0 * FPS) if VAR in ("D", "F", "G") else nrange(0, 2)[1]
+HOOK_END = int(2.6 * FPS) if VAR == "C" else int(3.0 * FPS) if VAR in ("D", "F", "G", "H") else nrange(0, 2)[1]
 def put_hook(img, alpha):
     if os.environ.get("NOHOOK"): return
     rgb, a = BADGES["_hook"]; a = a * alpha; h, w = rgb.shape[:2]; x0 = (W - w) // 2; y0 = H // 2 - h // 2
@@ -204,7 +217,7 @@ def crop(img, cx, cy, hh, oh):
 def fidx(n): return n  # output frame index
 def nrange(b0, b1): return int(math.ceil(b0 * BAR * FPS - 1e-6)), min(NF, int(math.ceil(b1 * BAR * FPS - 1e-6)))
 
-OUT = {"A": "out/video.mp4", "B": "out/videoB.mp4", "C": "out/videoC.mp4", "D": "out/videoD9.mp4" if os.environ.get("BEAT9") else "out/videoD.mp4", "F": "out/videoF.mp4", "G": "out/videoG.mp4"}[VAR]
+OUT = {"A": "out/video.mp4", "B": "out/videoB.mp4", "C": "out/videoC.mp4", "D": "out/videoD9.mp4" if os.environ.get("BEAT9") else "out/videoD.mp4", "F": "out/videoF.mp4", "G": "out/videoG.mp4", "H": "out/videoH.mp4"}[VAR]
 PIPF = {}
 if PIP:
     pn0 = int(math.ceil(PIP["from_bar"] * BAR * FPS - 1e-6))
@@ -236,9 +249,9 @@ enc = None if TEST else subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "
                         "-c:v", "libx264", "-preset", "medium", "-crf", "15", "-pix_fmt", "yuv420p",
                         "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", OUT], stdin=subprocess.PIPE)
 # face frames for the split section (continuous take)
-nface = nrange(0, 3)[1] if VAR in ("F", "G") else nrange(0, max(s[1] for s in SHOTS if s[3]))[1]   # face only needed for the split shots
+nface = nrange(0, 3)[1] if VAR in ("F", "G", "H") else nrange(0, max(s[1] for s in SHOTS if s[3]))[1]   # face only needed for the split shots
 FVF = f"crop=1080:{FH}:0:{FY0}"
-if VAR in ("C", "D", "F", "G"):
+if VAR in ("C", "D", "F", "G", "H"):
     FVF = ("split[a][b];[a]crop=1080:1060:0:230,scale=1080:800,boxblur=18:2,eq=brightness=-0.04[bg];"
            "[b]crop=1080:1060:0:230,scale=815:800:flags=lanczos[fg];[bg][fg]overlay=(W-w)/2:0")
 raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{FACE_T0:.3f}", "-i", FACE, "-frames:v", str(nface), "-vf", FVF,
@@ -263,7 +276,7 @@ for si, _sh in enumerate(SHOTS):
     for n, t in ts.items(): want.setdefault(int(round((t - tmin) * 60)), []).append(n)
     def finish(n, o):
             if split:
-                fu = n / max(1, nface - 1); fz = 1.0 + (0.0 if VAR in ("C", "D", "F", "G") else 0.06) * fu
+                fu = n / max(1, nface - 1); fz = 1.0 + (0.0 if VAR in ("C", "D", "F", "G", "H") else 0.06) * fu
                 if opt.get("punch"): fz *= 1 + opt["punch"] * math.exp(-((n - n0) / FPS) / 0.18)
                 f = SHOTFACE[min(n - n0, len(SHOTFACE) - 1)] if SHOTFACE is not None else FACES[min(n, len(FACES) - 1)]
                 M = np.float32([[fz, 0, 540 - 540 * fz], [0, fz, 380 - 380 * fz]])
@@ -276,8 +289,8 @@ for si, _sh in enumerate(SHOTS):
             else:
                 fr = o.copy()
                 if PIP and vn == PIP["shot"] and n >= nrange(PIP["from_bar"], 99)[0]: put_pip(fr, n)
-                if label: put_badge(fr, label, (H // 2 if label == "Final beat" else 300) if VAR in ("D", "F", "G") else 380, (n - FIRST.get(label, n0)) / 7,
-                                    alpha=1.0 if VAR in ("D", "F", "G") else min(1.0, max(0.0, (n0 + 148 - n) / 8)))
+                if label: put_badge(fr, label, (H // 2 if label == "Final beat" else 300) if VAR in ("D", "F", "G", "H") else 380, (n - FIRST.get(label, n0)) / 7,
+                                    alpha=1.0 if VAR in ("D", "F", "G", "H") else min(1.0, max(0.0, (n0 + 148 - n) / 8)))
                 if b0 == DROP and n - n0 < 4:   # soft flash on the drop
                     a = [0.35, 0.2, 0.1, 0.04][n - n0]; fr = cv2.addWeighted(fr, 1 - a, np.full_like(fr, 255), a, 0)
             if TEST: cv2.imwrite(f"test/{si:02d}_{n:04d}.jpg", cv2.resize(fr, (360, 640)))
