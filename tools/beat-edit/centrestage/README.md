@@ -1,0 +1,38 @@
+# CENTRE STAGE (A minor, 146 BPM) — J Sewell edits, Dec 21 2026
+
+Jack's brief: three edits (one from the start, two later), **calmer cuts**, no text, 9:16 for IG. Face = the LUCID ROOMS
+take (copy_72D85E1C…mov, SDR, colour untouched) slowed to **0.75x** with frame blending so his ~97 BPM nods land on the
+73 BPM half-time of 146; face in-points snap to a nod (`look/nods.npy`). Face only in splits.
+
+- A = bars 1–8 (13.2 s): face+chords · bass · chords · face+bass (cuts on the chord/bass changes at 2.75 / 5 / 6.75).
+- B = bars 17–24 (13.2 s): face+Serum lead one-shot (playlist) · bass · one-shot playlist · face+bass.
+- C = bars 33–48 (26.3 s): macro (texture dive enters) · face+bass · macro tight (opposite tilt) · bass (punch) ·
+  face+chords (Pattern 1 back at 41) · vocal chop playlist · ShaperBox Pan · face+bass.
+
+## Arrangement (from the full-loop macro, 10_macrofull)
+1–8 Pattern 1 (chords+bass+808) · 9–16 Pattern 6 (chords) + vocal chop · 17–24 Pattern 5 (bass+808) + Serum lead
+one-shots · 25–32 Pattern 6 + drum loop + glitch arp (no 808) · 33–40 Pattern 5 + texture dive · 41–48 Pattern 1 + vocal chop.
+Chords only reused where Pattern 1/6 play; bass where Pattern 1/5 play (sub band r 0.93–0.99 bar for bar vs bars 1–8).
+
+## Sync
+- Clock OCR (crop 150x46 at x 915 on this layout). Tesseract drops the first digit of 2x/4x bars ("27"→"17"): `mkruns.py`
+  repairs readings by continuity, then whole runs by their neighbours.
+- Every take's own audio matches the beat at its clock position (log-band spectrogram, sim 0.92–0.97, `locate3.py`).
+- FL draws the playhead ~50–60 ms behind the audio: `PIC=0.05` s added to source times (checked on the bass G#4 at bar 4.5).
+
+## Takes
+| take | used | notes |
+|---|---|---|
+| 01 LEAD (Serum 2 #2) | no | zoomed so far in that the notes are tiny and the playhead is pinned off-screen (auto-scroll) |
+| 02 Chords | no | playhead visible only bars 1–3.7 / 4–4.8, then pinned behind the keyboard; 03 is the same channel, cleaner |
+| 03 Chords 2 | yes | static sweep to bar 2.5, then follow mode with the playhead parked at x 690 |
+| 04 bass (Pigments) | yes | whole 8-bar page, 212 px/bar, playhead sweeps (run 2, t 11.8–25.4) |
+| 05 bass pattern | no | zoom/scroll changes and notes selected (pink) mid-take |
+| 06 vocal process | C | vocal chop playlist bars 9–13 → reused at 41–45 |
+| 07 ShaperBox | C | Pan tab src 8.9–11.1 / 13.2–15.5, Filter 11.25–13.1 / 15.6+; C uses Pan at src 13.5–15.25 (half-bar shift keeps the 1/2-note LFO phase) |
+| 08 synth one-shots | B | playlist bars 17–25, playhead parked x 810 |
+| 09 macro | C | bars 25–41, playhead parked x 1254 |
+| 10 macro full loop | map only | zoomed out to ~40 bars on screen: used to map the arrangement |
+
+## Run
+`bash run.sh A|B|C` → out/CS_<V>.mp4 (build → assemble → fin_impact), then `python3 qa_cs.py`.
