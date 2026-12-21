@@ -15,7 +15,7 @@ import json, os, subprocess, math, numpy as np, cv2
 W, H, FPS = 1080, 1920, 30
 BPM = 146.0; BAR = 4 * 60 / BPM; BEAT = BAR / 4; STEP = BAR / 16
 VAR = os.environ.get("VAR", "A")
-BAR0 = {"A": 1, "B": 17, "C": 33}[VAR]; NBARS = 16 if VAR == "C" else 8
+BAR0 = {"A": 1, "B": 17, "C": 33}[VAR]; NBARS = 16
 T0 = (BAR0 - 1) * BAR
 NF = int(round(NBARS * BAR * FPS))
 SW, SH = 1920, 1200
@@ -53,47 +53,67 @@ YMID = {}
 R = {f.split("/")[-1][:2]: f.split("/")[-1][:-4] for f in RUNS}
 SB = {"A": 0, "B": -16, "C": -32}[VAR]
 
-V = dict(
-    CH=dict(clip=R["03"], path="03", track=0.3, xmin=88, top=225, h=640, shift_bars=SB),                  # chords roll (Serum 2)
-    CHF=dict(clip=R["03"], path="03", track=0.3, xmin=88, top=270, h=520, split=True, shift_bars=SB, smin=1.075 if VAR == "A" else None),     # face + chords
-    BS=dict(clip=R["04"], path="04", track=0.35, xmin=95, top=250, h=620, shift_bars=SB),                 # Pigments bass roll (static page)
-    BSF=dict(clip=R["04"], path="04", track=0.35, xmin=88, top=470, h=420, split=True, shift_bars=SB),
-    OS=dict(clip=R["08"], path="08", track=0.35, top=250, h=860),                                          # Serum lead one-shots on the playlist
+def view(base, **kw):
+    d = dict(BASE[base]); d.update(kw); return d
+
+
+BASE = dict(
+    CH=dict(clip=R["03"], path="03", track=0.3, xmin=88, top=225, h=640),                  # chords roll (Serum 2)
+    CHF=dict(clip=R["03"], path="03", track=0.3, xmin=88, top=270, h=520, split=True),     # face + chords
+    BS=dict(clip=R["04"], path="04", track=0.35, xmin=95, top=250, h=620),                 # Pigments bass roll (static page)
+    BSF=dict(clip=R["04"], path="04", track=0.35, xmin=88, top=470, h=420, split=True),
+    OS=dict(clip=R["08"], path="08", track=0.35, top=250, h=860),                          # Serum lead one-shots on the playlist
     OSF=dict(clip=R["08"], path="08", track=0.35, top=225, h=640, split=True),
-    MAC=dict(clip=R["09"], path="09", track=0.3, top=200, h=820),                                          # arrangement (texture dive enters at 33)
-    MACT=dict(clip=R["09"], path="09", track=0.35, top=380, h=600),                                         # arrangement, framed on Pattern 5 + texture dive
-    VOX=dict(clip=R["06"], path="06", track=0.4, top=323, h=460, shift_bars=-32),                         # vocal chop on the playlist (9-13 = 41-45)
-    BSF8=dict(clip=R["04"], path="04", track=0.35, xmin=88, top=470, h=420, split=True, shift_bars=-40),   # bars 41-48 = 1-8
-    CHF8=dict(clip=R["03"], path="03", track=0.3, xmin=95, top=270, h=520, split=True, shift_bars=-40),
-    SBX=dict(clip=R["07"], cx=900, top=300, h=760, shift_bars=-31.5),   # Pan tab = src 13.2-15.5; half-bar shift keeps the 1/2-note LFO phase                                        # ShaperBox Pan on the vocal chop
+    MAC=dict(clip=R["09"], path="09", track=0.3, top=200, h=820),                          # arrangement 25-41
+    MACT=dict(clip=R["09"], path="09", track=0.35, top=380, h=600),                        # arrangement, tracks 3-7
+    VOX=dict(clip=R["06"], path="06", track=0.4, top=323, h=460),                          # vocal chop on the playlist (src 9.1-13.05)
+    SBX=dict(clip=R["07"], cx=900, top=300, h=760),                                        # ShaperBox (Pan tab: src 8.9-11.1, 13.2-15.5)
+    SBXF=dict(clip=R["07"], cx=900, top=330, h=600, split=True),
+)
+V = dict(
+    BS0=view("BS", smin=1.1), CH0=view("CH", smin=1.075), BSF0=view("BSF"),
+    VOX0=view("VOX", smin=9.12), VOXm4=view("VOX", shift_bars=-4, smin=9.12), SBXFp=view("SBXF", shift_bars=2.5, smax=15.42), CHFm8=view("CHF", shift_bars=-8),
+    OSF=view("OSF"), OS=view("OS"), BSm16=view("BS", shift_bars=-16), BSFm16=view("BSF", shift_bars=-16),
+    MACb=view("MAC", smin=25.1), CHm24=view("CH", shift_bars=-24), MACT2=view("MACT", top=380, h=480), CHFm24=view("CHF", shift_bars=-24),
+    BSm32=view("BS", shift_bars=-32), MAC=view("MAC"), BSFm32=view("BSF", shift_bars=-32), MACT=view("MACT"),
+    CHFm40=view("CHF", shift_bars=-40), VOXm32=view("VOX", shift_bars=-32), SBXm=view("SBX", shift_bars=-31.5), BSFm40=view("BSF", shift_bars=-40),
 )
 FZ = (1.04, 1.0)
-if VAR == "A":   # bars 1-8 (Pattern 1): chord/bass changes at 1, 2.75, 5, 6.75; bass runs at 2.5, 4.5, 6.0, 8.5
+END = lambda b: [(b - 2.25, 0.35), (b - 0.8, 0.35), (b, 0.72)]     # last bars of a static-page roll: let the playhead travel right
+if VAR == "A":   # bars 1-16: Pattern 1 (chord/bass changes 1, 2.75, 5, 6.75) -> Pattern 6 chords + vocal chop from 9
     SHOTS = [
-        (0, 7, "CHF", dict(push=(1.0, 1.05), face=nod(2.0), facez=FZ)),         # 1: face + chords
-        (7, 16, "BS", dict(dyn=(1.0, 1.18, 4), tilt=(-4, -1.5))),              # 2.75: bass F3, run at 4.5 ahead
-        (16, 23, "CH", dict(push=(1.0, 1.06), tilt=(4, 1.5))),                 # 5: new chord
-        (23, 32, "BSF", dict(push=(1.0, 1.05), face=nod(12.0), facez=FZ, trk=[(6.75, 0.35), (8.2, 0.35), (9.0, 0.72)])),      # 6.75-9: face + bass, loops to bar 1
+        (0, 7, "BS0", dict(dyn=(1.0, 1.18, 4))),                            # 1: bass, run at 2.5 on screen
+        (7, 16, "CH0", dict(dyn=(1.0, 1.15, 4), tilt=(4, 1.5))),                      # 2.75: chord change
+        (16, 23, "BSF0", dict(push=(1.0, 1.05), face=nod(28.3), facez=FZ)),           # 5: face + bass (run at 6.0)
+        (23, 32, "CH0", dict(push=(1.0, 1.06), tilt=(-4, -1.5))),                     # 6.75: chord change
+        (32, 39, "VOX0", dict(push=(1.0, 1.06), tilt=(4, 1.5))),                      # 9: the vocal chop comes in
+        (39, 48, "SBXFp", dict(pan=(700, 1150), push=(1.0, 1.05), face=nod(45.2), facez=FZ)),  # 10.75: face + ShaperBox pan on the vocal
+        (48, 55, "VOXm4", dict(push=(1.0, 1.06), tilt=(-4, -1.5))),                   # 13: vocal chop (4-bar loop)
+        (55, 64, "CHFm8", dict(push=(1.0, 1.05), face=nod(49.0), facez=FZ)),          # 14.75-17: face + chords, loops to bar 1
     ]
-    TR = {1: "cut", 2: "cut", 3: "cut"}
-elif VAR == "B":   # bars 17-24 (Pattern 5 + Serum lead one-shots)
+    TR = {1: "cut", 2: "cut", 3: "cut", 4: "whipH", 5: "cut", 6: "cut", 7: "cut"}
+elif VAR == "B":   # bars 17-32: Pattern 5 + Serum lead one-shots -> Pattern 6 + drum loop + glitch arp at 25
     SHOTS = [
-        (0, 7, "OSF", dict(push=(1.0, 1.05), face=nod(17.0), facez=FZ)),        # 17: face + the lead one-shot entering
-        (7, 16, "BS", dict(dyn=(1.0, 1.18, 4), tilt=(4, 1.5))),                # 18.75: bass F3, run at 20.5
-        (16, 24, "OS", dict(push=(1.0, 1.06), tilt=(-4, -1.5))),               # 21: next one-shot
-        (24, 32, "BSF", dict(push=(1.0, 1.05), face=nod(27.0), facez=FZ, trk=[(23, 0.35), (24.2, 0.35), (25.0, 0.72)])),      # 23-25: face + bass, loops
+        (0, 7, "OSF", dict(push=(1.0, 1.05), face=nod(18.3), facez=FZ)),             # 17: face + the lead one-shot entering
+        (7, 16, "BSm16", dict(dyn=(1.0, 1.18, 4), tilt=(4, 1.5))),                    # 18.75: bass F3, run at 20.5
+        (16, 24, "OS", dict(push=(1.0, 1.06), tilt=(-4, -1.5))),                      # 21: next one-shot
+        (24, 32, "BSFm16", dict(push=(1.0, 1.05), face=nod(28.3), facez=FZ, trk=END(25))),   # 23-25: face + bass
+        (32, 39, "MACb", dict(push=(1.0, 1.06), tilt=(5, 2))),                        # 25: drum loop + glitch arp enter (arrangement)
+        (39, 48, "CHm24", dict(dyn=(1.0, 1.15, 4), tilt=(-4, -1.5))),                 # 26.75: chord change
+        (48, 55, "MACT2", dict(push=(1.0, 1.05), tilt=(-5, -2))),                     # 29: drum loop + arp, tighter, opposite tilt
+        (55, 64, "CHFm24", dict(push=(1.0, 1.05), face=nod(45.2), facez=FZ)),         # 30.75-33: face + chords, loops to 17
     ]
-    TR = {1: "cut", 2: "cut", 3: "cut"}
+    TR = {1: "cut", 2: "cut", 3: "cut", 4: "whipH", 5: "cut", 6: "cut", 7: "cut"}
 else:   # bars 33-48: Pattern 5 + texture dive, then Pattern 1 + vocal chop at 41
     SHOTS = [
-        (0, 7, "MAC", dict(push=(1.0, 1.06), tilt=(5, 2))),                    # 33: texture dive enters (wide)
-        (7, 16, "BSF", dict(push=(1.0, 1.05), face=nod(42.5), facez=FZ)),       # 34.75: face + bass
-        (16, 23, "MACT", dict(push=(1.0, 1.05), tilt=(-5, -2))),             # 37: texture dive + Pattern 5 (tighter)
-        (23, 32, "BS", dict(dyn=(1.0, 1.18, 4), tilt=(4, 1.5), punch=23)),     # 38.75: bass F3, run at 40.5
-        (32, 39, "CHF8", dict(push=(1.0, 1.05), face=nod(46.0), facez=FZ)),      # 41: Pattern 1 back: face + chords
-        (39, 48, "VOX", dict(push=(1.0, 1.06), tilt=(-4, -1.5))),              # 42.75: the vocal chop
-        (48, 55, "SBX", dict(pan=(640, 1180), push=(1.0, 1.05), tilt=(4, 1.5))),  # 45: ShaperBox pan steps on the vocal
-        (55, 64, "BSF8", dict(push=(1.0, 1.05), face=nod(52.0), facez=FZ, trk=[(46.75, 0.35), (48.2, 0.35), (49.0, 0.72)])),      # 46.75-49: face + bass, loops to 33
+        (0, 7, "BSm32", dict(dyn=(1.0, 1.18, 4))),                          # 33: bass, run at 34.5 on screen
+        (7, 16, "MAC", dict(push=(1.0, 1.06), tilt=(5, 2))),                          # 34.75: arrangement, texture dive running
+        (16, 23, "BSFm32", dict(push=(1.0, 1.05), face=nod(29.0), facez=FZ)),         # 37: face + bass
+        (23, 32, "MACT", dict(push=(1.0, 1.05), tilt=(-5, -2))),                      # 38.75: tighter, opposite tilt, into 41
+        (32, 39, "CHFm40", dict(push=(1.0, 1.05), face=nod(45.5), facez=FZ)),         # 41: Pattern 1 back: face + chords
+        (39, 48, "VOXm32", dict(push=(1.0, 1.06), tilt=(-4, -1.5))),                  # 42.75: the vocal chop
+        (48, 55, "SBXm", dict(pan=(640, 1180), push=(1.0, 1.05), tilt=(4, 1.5))),    # 45: ShaperBox pan steps on the vocal
+        (55, 64, "BSFm40", dict(push=(1.0, 1.05), face=nod(49.3), facez=FZ, trk=END(49))),   # 46.75-49: face + bass, loops to 33
     ]
     TR = {1: "cut", 2: "cut", 3: "cut", 4: "cut", 5: "cut", 6: "zoom", 7: "cut"}
 VARIANT = "CS" + VAR

@@ -36,3 +36,13 @@ Chords only reused where Pattern 1/6 play; bass where Pattern 1/5 play (sub band
 
 ## Run
 `bash run.sh A|B|C` → out/CS_<V>.mp4 (build → assemble → fin_impact), then `python3 qa_cs.py`.
+
+## v2 (Jack, Dec 21): A and B to 16 bars, new openers, livelier face
+- "A and B too short, the melody can't develop" → A = bars 1–16, B = bars 17–32 (26.3 s each, like C).
+- "A's first shot (face + chords) isn't right" and "the first five seconds are disengaging" → A and C now open on the
+  bass roll full screen (moving notes + push-in on each bar; no tilt on page-start shots, or the rotated crop shows the piano keys).
+- Face: he wants moments where he "looks more interesting" → in-points from the most animated stretches of the slowed
+  clip (head motion per 3.7 s window): 18.3, 28.3–30, 45.2, 49.0 s; avoid 35–41 (leaning back, out of frame).
+- A: bass · chords · face+bass · chords · vocal chop (enters at 9) · face+ShaperBox Pan (src +2.5 bars, smax 15.42) ·
+  vocal chop (4-bar loop, -4 bars) · face+chords.  B adds 25–32: macro (drum loop + glitch arp enter) · chords (-24) ·
+  macro tight, opposite tilt · face+chords.
