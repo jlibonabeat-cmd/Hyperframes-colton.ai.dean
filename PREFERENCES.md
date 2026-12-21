@@ -123,6 +123,7 @@ The full breakdowns and prompts are in `_reference/edit-styles/producer-reel-for
 - 8-bar (13 s) edits were "a bit too short, the melody couldn't develop" on this melodic beat: make melodic-sample J Sewell edits 16 bars (~26 s at 146 BPM).
 - Don't open on a face + held-chord split: "the first five seconds are disengaging". Open on a roll with moving notes (bass/melody) and a push-in.
 - Face shots: pick the moments where he "looks more interesting" (nodding, head tilts, screw face), measured by head motion, not just quiet listening.
+- Never start a shot on a take's first frames before its playback runs (a held start frame reads as "jittery", A v2 at 0:13). Use a window that's already playing. C (bars 33-48: bass roll → arrangement → face+bass → arrangement → face+chords → vocal chop → ShaperBox → face+bass) was his favourite: "a bit more interesting".
 **Minimum 2 s per visual (2026-12-14, IRIS):** "a visual change once every 2 seconds at most, no more frequent than that".
 - No shot shorter than ~2.0 s. At 132 BPM that's about 1.1 bars, so cut on whole bars and hold the faster-run exception for nothing below 2 s.
 - Macro, mixer and plugin shots are used sparingly (at most 1-2 per edit). The piano rolls carry the edit.

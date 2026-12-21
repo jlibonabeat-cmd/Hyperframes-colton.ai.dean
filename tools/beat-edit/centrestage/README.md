@@ -46,3 +46,10 @@ Chords only reused where Pattern 1/6 play; bass where Pattern 1/5 play (sub band
 - A: bass · chords · face+bass · chords · vocal chop (enters at 9) · face+ShaperBox Pan (src +2.5 bars, smax 15.42) ·
   vocal chop (4-bar loop, -4 bars) · face+chords.  B adds 25–32: macro (drum loop + glitch arp enter) · chords (-24) ·
   macro tight, opposite tilt · face+chords.
+
+## v3 A (Jack, Dec 21): "at ~13 s the audio shot stops on its first frame, looks jittery"; C was his favourite
+- The vocal playlist take only starts playing at bar 9.10, so the bar-9 shot held its first frame for ~6 frames (smin clamp).
+  A's second half is now: face+ShaperBox Pan (src 9.0-10.75, already playing) · vocal chop (src 10.75-13) · chords (-8) ·
+  face+vocal chop (-4 bars, src 10.75-13). Every shot moves from its first frame (frame-diff > 1 on every first frame).
+- Rule: never start a shot before the take's playback begins; a clamped/held start reads as a stall. Pick a source window
+  that is already playing, or a different element.

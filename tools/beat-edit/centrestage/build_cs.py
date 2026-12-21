@@ -72,7 +72,7 @@ BASE = dict(
 )
 V = dict(
     BS0=view("BS", smin=1.1), CH0=view("CH", smin=1.075), BSF0=view("BSF"),
-    VOX0=view("VOX", smin=9.12), VOXm4=view("VOX", shift_bars=-4, smin=9.12), SBXFp=view("SBXF", shift_bars=2.5, smax=15.42), CHFm8=view("CHF", shift_bars=-8),
+    VOX0=view("VOX", smin=9.12), VOX=view("VOX"), VOXFm4=view("VOX", shift_bars=-4, split=True, top=388, h=330), SBXF0=view("SBXF"), CHm8=view("CH", shift_bars=-8), VOXm4=view("VOX", shift_bars=-4, smin=9.12), SBXFp=view("SBXF", shift_bars=2.5, smax=15.42), CHFm8=view("CHF", shift_bars=-8),
     OSF=view("OSF"), OS=view("OS"), BSm16=view("BS", shift_bars=-16), BSFm16=view("BSF", shift_bars=-16),
     MACb=view("MAC", smin=25.1), CHm24=view("CH", shift_bars=-24), MACT2=view("MACT", top=380, h=480), CHFm24=view("CHF", shift_bars=-24),
     BSm32=view("BS", shift_bars=-32), MAC=view("MAC"), BSFm32=view("BSF", shift_bars=-32), MACT=view("MACT"),
@@ -86,10 +86,10 @@ if VAR == "A":   # bars 1-16: Pattern 1 (chord/bass changes 1, 2.75, 5, 6.75) ->
         (7, 16, "CH0", dict(dyn=(1.0, 1.15, 4), tilt=(4, 1.5))),                      # 2.75: chord change
         (16, 23, "BSF0", dict(push=(1.0, 1.05), face=nod(28.3), facez=FZ)),           # 5: face + bass (run at 6.0)
         (23, 32, "CH0", dict(push=(1.0, 1.06), tilt=(-4, -1.5))),                     # 6.75: chord change
-        (32, 39, "VOX0", dict(push=(1.0, 1.06), tilt=(4, 1.5))),                      # 9: the vocal chop comes in
-        (39, 48, "SBXFp", dict(pan=(700, 1150), push=(1.0, 1.05), face=nod(45.2), facez=FZ)),  # 10.75: face + ShaperBox pan on the vocal
-        (48, 55, "VOXm4", dict(push=(1.0, 1.06), tilt=(-4, -1.5))),                   # 13: vocal chop (4-bar loop)
-        (55, 64, "CHFm8", dict(push=(1.0, 1.05), face=nod(49.0), facez=FZ)),          # 14.75-17: face + chords, loops to bar 1
+        (32, 39, "SBXF0", dict(pan=(700, 1150), push=(1.0, 1.05), face=nod(45.2), facez=FZ)),   # 9: vocal chop in: face + ShaperBox pan on it (src 9.0-10.75, Pan tab)
+        (39, 48, "VOX", dict(push=(1.0, 1.06), tilt=(4, 1.5))),                       # 10.75: the vocal chop on the playlist (src 10.75-13, already playing)
+        (48, 55, "CHm8", dict(push=(1.0, 1.06), tilt=(-4, -1.5))),                    # 13: chords (Pattern 6 = bars 5-6.75)
+        (55, 64, "VOXFm4", dict(push=(1.0, 1.05), face=nod(49.0), facez=FZ)),         # 14.75-17: face + vocal chop (4-bar loop, src 10.75-13), loops to bar 1
     ]
     TR = {1: "cut", 2: "cut", 3: "cut", 4: "whipH", 5: "cut", 6: "cut", 7: "cut"}
 elif VAR == "B":   # bars 17-32: Pattern 5 + Serum lead one-shots -> Pattern 6 + drum loop + glitch arp at 25
