@@ -119,7 +119,7 @@ The full breakdowns and prompts are in `_reference/edit-styles/producer-reel-for
 - The face only ever appears in a split with a DAW panel that's playing (roll or plugin).
 - No full-screen face shots, including breakdowns. This supersedes the 2026-12-09 breakdown exception.
 - He also preferred the cap clip over the no-cap one for RICO.
-**Young Kio style (2026-12-22, NOTHING TO SAY):** face fixed on top with FL below, face never cutting inside a section. Jack wants the face panel bigger than Kio's ~31% (use ~820 px of 1920). Motion transitions (whip / zoom) play the DAW full screen until the move settles, then the face split comes back. Don't use the LUCID-take moments where he squints/side-looks (0.8x clip ~31.8–33 s, 43–48 s; original ~25.5–26.5 s, 34.5–38.5 s).
+**Young Kio style (2026-12-22, NOTHING TO SAY):** face fixed on top with FL below, face never cutting inside a section. Jack wants the face panel bigger than Kio's ~31% (use ~820 px of 1920). Motion transitions (whip / zoom) play the DAW full screen until the move settles, then the face split comes back. Jack approved NTS v2 A and B ("i like these edits"). The whip/zoom transitions read a tad fast but are acceptable; for future edits lengthen them slightly (e.g. ~8–10 frames instead of ~6) unless he asks otherwise. Don't use the LUCID-take moments where he squints/side-looks (0.8x clip ~31.8–33 s, 43–48 s; original ~25.5–26.5 s, 34.5–38.5 s).
 
 **CENTRE STAGE feedback (2026-12-21):**
 - 8-bar (13 s) edits were "a bit too short, the melody couldn't develop" on this melodic beat: make melodic-sample J Sewell edits 16 bars (~26 s at 146 BPM).
