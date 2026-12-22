@@ -15,3 +15,9 @@ Brief: start ~0:24, 16–20 s; the 808 take carries it; Young Kio style but does
   in + zoom-out settle + tilt, then the split (face) comes back ("remove me until the motion is over"). Split shots drift
   (push in/out ±8–12 %, tilt ±1.5°).
 - Face sections moved off the squint/side-look (0.8x clip ~31.8–33 s and 43–48 s): bars 17–25 = 0.8x 19.0–31.4, bars 25–29 = 0.2–6.4.
+
+## SHORT (retention cut, VAR=S, `SLOW=1 bash run.sh S`)
+- Bars 21–28, 12.4 s, loops 29 → 21 (both 4-bar phrase starts with the sub hit).
+- Opens on the sub hit at bar 21 (808 tight + punch), changes at 1.6 / 2.3 / 3.1 s, the pattern-4 808 lands at 6.2 s.
+- Motion transitions at beats 4, 12, 16, 24 (full screen, face off until settled).
+- `SLOW=1` in assemble.py adds one lighter blurred frame before and after each whip/zoom and starts the settle shake a frame later (Jack: v2 transitions "a tad fast").

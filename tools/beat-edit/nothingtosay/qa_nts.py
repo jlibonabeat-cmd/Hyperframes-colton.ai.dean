@@ -1,5 +1,6 @@
 import cv2,numpy as np,json,subprocess,sys
-for V in "AB":
+import sys
+for V in (sys.argv[1] if len(sys.argv) > 1 else "AB"):
     p=json.load(open(f"out/plan_{V}.json")); starts=[(s[1],s[2]) for s in p["shots"]]
     pr=subprocess.Popen(["ffmpeg","-v","error","-i",f"out/NTS_{V}.mp4","-vf","scale=270:480","-f","rawvideo","-pix_fmt","bgr24","-"],stdout=subprocess.PIPE)
     prev=None;run=0;frozen=[];n=0;dark=[]

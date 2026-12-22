@@ -7,7 +7,8 @@ import json, os, subprocess, math, numpy as np, cv2
 W, H, FPS = 1080, 1920, 30
 BPM = 155.0; BAR = 4 * 60 / BPM; BEAT = BAR / 4; STEP = BAR / 16
 VAR = os.environ.get("VAR", "A")
-BAR0 = 17; NBARS = 12
+BAR0, NBARS = (21, 8) if VAR == "S" else (17, 12)   # S: short retention cut, bars 21-28 (12.4 s)
+OFF = (BAR0 - 17) * 4   # SEG beats are counted from bar 17
 T0 = (BAR0 - 1) * BAR
 NF = int(round(NBARS * BAR * FPS))
 SW, SH = 1920, 1200
@@ -25,6 +26,7 @@ SEG = [(0, nod(19.0)), (32, nod(0.2))]   # Jack: avoid the squint/side-look (0.8
 
 
 def fc(b0):   # continuous face: in-point for a shot starting at beat b0
+    b0 = b0 + OFF
     sb, st = max([s for s in SEG if s[0] <= b0], key=lambda s: s[0]); return st + (b0 - sb) * BEAT
 
 
@@ -97,6 +99,15 @@ if VAR == "A":   # long holds: the 808 carries it
         (24, 32, "R8", dict(dyn=(1.0, 1.15, 4))),                       # 23-25: 808 tight, push each bar
         (32, 48, "P4W", dict(push=(1.0, 1.12), tilt=(1.5, -1.5))),      # 25-29: pattern-4 808, loops to 17
     ], motion_at={16, 24, 32})
+elif VAR == "S":   # short retention cut: 808 sub hit at 21 opens, 3 changes in the first 4 s, the pattern-4 808 lands at 6.2 s, loops 29 -> 21
+    SHOTS, TR = build([
+        (0, 4, "R8", dict(dyn=(1.0, 1.12, 4))),                          # 21: sub hit, 808 tight + punch
+        (4, 8, "SN", dict(push=(1.06, 1.0), tilt=(1.5, -1))),            # 22: snares (whip in)
+        (8, 12, "R8K", dict(push=(1.0, 1.08), tilt=(-1.5, 1.0))),        # 23: 808 + keys
+        (12, 16, "SNW", dict(push=(1.08, 1.0), tilt=(1.5, -1.0))),       # 24: snares wide (zoom in)
+        (16, 24, "P4W", dict(push=(1.0, 1.10), tilt=(-1.5, 1.5))),       # 25-26: pattern-4 808 drops (whipV)
+        (24, 32, "P4", dict(dyn=(1.0, 1.12, 4))),                        # 27-28: tight, punch per bar, loops to 21
+    ], motion_at={4, 12, 16, 24})
 else:   # Young Kio pacing: a new view every bar; motion transitions every 2 bars
     seq = ["R8W", "R8", "SN", "R8K", "SNW", "R8", "SN", "R8W", "P4", "P4W", "P4", "P4W"]
     plan = []
