@@ -53,3 +53,12 @@ Chords only reused where Pattern 1/6 play; bass where Pattern 1/5 play (sub band
   face+vocal chop (-4 bars, src 10.75-13). Every shot moves from its first frame (frame-diff > 1 on every first frame).
 - Rule: never start a shot before the take's playback begins; a clamped/held start reads as a stall. Pick a source window
   that is already playing, or a different element.
+
+## D — captions version (Dec 22): "Making a sample for Don Toliver", more captivating
+Build: `python3 audio_d.py` → `AUDIO=out/mix_D.wav bash run.sh D` → `python3 captions_d.py out/CS_D.mp4 out/CS_D_cap.mp4`.
+- 27.9 s. Flash-forward: 1 bar of the drop (song 17, face + lead one-shot, hook) → rewind to the sample (song 9–16:
+  chords, vocal chop, face + ShaperBox pan, chords) → the drop (song 17–24: bass, one-shots, face + bass, full-loop macro
+  showing what's next). Bar 24 loops back to the bar-17 flash-forward (same pattern restarting).
+- Audio: song 17 (1 bar) spliced onto song 9–24 (3 ms in, 30 ms ring-out, click ratio 0.37 at the join); master level untouched.
+- Captions (Inter ExtraBold, white pill, black text): hook centre 0–2.6 s; "Chords", "Vocal chop", "ShaperBox on the vocal",
+  "Now the drums + 808" on the split line (y 800); "Final beat" centre at the drop. Nothing in the bottom 25%.

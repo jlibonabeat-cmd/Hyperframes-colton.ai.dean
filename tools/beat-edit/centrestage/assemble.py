@@ -1,3 +1,4 @@
+import os
 """FINISH ME: assemble frames/ -> video with whip / zoom-blur transitions + damped settle shake; beat audio for the section in plan.json (0.12 s fade)."""
 import json, glob, subprocess, numpy as np, cv2, math
 W, H, FPS = 1080, 1920, 30
@@ -30,7 +31,7 @@ for si, t in TR.items():
         a = 14 * math.exp(-(k - 1) / 1.8) * (1 if k % 2 else -1); ang += rs.uniform(-0.9, 0.9)
         shx[n0 + k] = a * math.cos(ang); shy[n0 + k] = a * math.sin(ang) * 0.8
 enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-                        "-ss", f"{(BAR0 - 1) * BAR:.4f}", "-t", f"{NF / FPS:.4f}", "-i", "beat.mp3", "-af", f"afade=t=out:st={NF / FPS - 0.12:.3f}:d=0.12",
+                        *(["-i", os.environ["AUDIO"]] if os.environ.get("AUDIO") else ["-ss", f"{(BAR0 - 1) * BAR:.4f}", "-t", f"{NF / FPS:.4f}", "-i", "beat.mp3", "-af", f"afade=t=out:st={NF / FPS - 0.12:.3f}:d=0.12"]),
                         "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "slow", "-crf", "12", "-pix_fmt", "yuv420p",
                         "-c:a", "aac", "-b:a", "320k", "-movflags", "+faststart", "-shortest", "out/base.mp4"], stdin=subprocess.PIPE)
 for n in range(NF):

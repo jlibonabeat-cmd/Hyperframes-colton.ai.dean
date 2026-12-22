@@ -15,7 +15,7 @@ import json, os, subprocess, math, numpy as np, cv2
 W, H, FPS = 1080, 1920, 30
 BPM = 146.0; BAR = 4 * 60 / BPM; BEAT = BAR / 4; STEP = BAR / 16
 VAR = os.environ.get("VAR", "A")
-BAR0 = {"A": 1, "B": 17, "C": 33}[VAR]; NBARS = 16
+BAR0 = {"A": 1, "B": 17, "C": 33, "D": 8}[VAR]; NBARS = 17 if VAR == "D" else 16   # D: output bar 0 = song 17 (flash-forward), output bars 1-16 = song 9-24
 T0 = (BAR0 - 1) * BAR
 NF = int(round(NBARS * BAR * FPS))
 SW, SH = 1920, 1200
@@ -48,10 +48,10 @@ def _path(rec):
     return out
 
 
-PATH = {r: _path(r) for r in ("03", "04", "06", "08", "09")}
+PATH = {r: _path(r) for r in ("03", "04", "06", "08", "09", "10")}
 YMID = {}
 R = {f.split("/")[-1][:2]: f.split("/")[-1][:-4] for f in RUNS}
-SB = {"A": 0, "B": -16, "C": -32}[VAR]
+SB = {"A": 0, "B": -16, "C": -32, "D": 0}[VAR]
 
 def view(base, **kw):
     d = dict(BASE[base]); d.update(kw); return d
@@ -69,6 +69,7 @@ BASE = dict(
     VOX=dict(clip=R["06"], path="06", track=0.4, top=323, h=460),                          # vocal chop on the playlist (src 9.1-13.05)
     SBX=dict(clip=R["07"], cx=900, top=300, h=760),                                        # ShaperBox (Pan tab: src 8.9-11.1, 13.2-15.5)
     SBXF=dict(clip=R["07"], cx=900, top=330, h=600, split=True),
+    MF=dict(clip=R["10"], path="10", track=0.03, xmin=345, top=200, h=820),                           # full-loop macro (zoomed out)
 )
 V = dict(
     BS0=view("BS", smin=1.1), CH0=view("CH", smin=1.075), BSF0=view("BSF"),
@@ -76,6 +77,8 @@ V = dict(
     OSF=view("OSF"), OS=view("OS"), BSm16=view("BS", shift_bars=-16), BSFm16=view("BSF", shift_bars=-16),
     MACb=view("MAC", smin=25.1), CHm24=view("CH", shift_bars=-24), MACT2=view("MACT", top=380, h=480), CHFm24=view("CHF", shift_bars=-24),
     BSm32=view("BS", shift_bars=-32), MAC=view("MAC"), BSFm32=view("BSF", shift_bars=-32), MACT=view("MACT"),
+    OSFd=view("OSF", shift_bars=9), CHd=view("CH", shift_bars=-8, xmin=94), VOXd=view("VOX"), SBXFd=view("SBXF", shift_bars=0.5), BSd=view("BS", shift_bars=-16),
+    OSd=view("OS"), BSFd=view("BSF", shift_bars=-16), MFd=view("MF"),
     CHFm40=view("CHF", shift_bars=-40), VOXm32=view("VOX", shift_bars=-32), SBXm=view("SBX", shift_bars=-31.5), BSFm40=view("BSF", shift_bars=-40),
 )
 FZ = (1.04, 1.0)
@@ -104,6 +107,19 @@ elif VAR == "B":   # bars 17-32: Pattern 5 + Serum lead one-shots -> Pattern 6 +
         (55, 64, "CHFm24", dict(push=(1.0, 1.05), face=nod(45.2), facez=FZ)),         # 30.75-33: face + chords, loops to 17
     ]
     TR = {1: "cut", 2: "cut", 3: "cut", 4: "whipH", 5: "cut", 6: "cut", 7: "cut"}
+elif VAR == "D":   # captions version: flash-forward of the drop (song 17), rewind to the sample (song 9-16: chords + vocal chop), drop at 17
+    SHOTS = [
+        (0, 4, "OSFd", dict(push=(1.0, 1.06), face=nod(28.3), facez=FZ, punch=0)),           # song 17 flash-forward: face + lead one-shot (hook on top)
+        (4, 11, "CHd", dict(push=(1.0, 1.07))),                                             # song 9: the sample: chords
+        (11, 20, "VOXd", dict(push=(1.0, 1.06), tilt=(4, 1.5))),                              # 10.75: vocal chop (already playing)
+        (20, 27, "SBXFd", dict(pan=(700, 1150), push=(1.0, 1.05), face=nod(45.2), facez=FZ)),  # 13: face + ShaperBox pan on the vocal (src 13.5, Pan tab)
+        (27, 36, "CHd", dict(dyn=(1.0, 1.15, 4), tilt=(-4, -1.5))),                           # 14.75: chords, building to the drop
+        (36, 43, "BSd", dict(dyn=(1.0, 1.18, 4), punch=36)),                                  # 17: drop: bass
+        (43, 52, "OSd", dict(push=(1.0, 1.06), tilt=(4, 1.5))),                               # 18.75: lead one-shots
+        (52, 59, "BSFd", dict(push=(1.0, 1.05), face=nod(49.0), facez=FZ)),                   # 21: face + bass
+        (59, 68, "MFd", dict(push=(1.0, 1.05), tilt=(-4, -1.5))),                             # 22.75-25: the whole arrangement, loops to the flash-forward
+    ]
+    TR = {1: "whipH", 2: "cut", 3: "cut", 4: "cut", 5: "zoom", 6: "cut", 7: "cut", 8: "cut"}
 else:   # bars 33-48: Pattern 5 + texture dive, then Pattern 1 + vocal chop at 41
     SHOTS = [
         (0, 7, "BSm32", dict(dyn=(1.0, 1.18, 4))),                          # 33: bass, run at 34.5 on screen
