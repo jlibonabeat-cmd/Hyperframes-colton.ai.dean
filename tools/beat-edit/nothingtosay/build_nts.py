@@ -21,7 +21,7 @@ def nod(t):
     k = NODS[NODS >= t]; return float(k[0]) - 0.03 if len(k) else t
 
 
-SEG = [(0, nod(20.0)), (32, nod(41.9))]          # (start beat, face in-point): bars 17-25 = orig 16-26 s, bars 25-29 = orig 33.5-38.5 s
+SEG = [(0, nod(19.0)), (32, nod(0.2))]   # Jack: avoid the squint/side-look (0.8x clip ~31.8-33 and 43-48)          # (start beat, face in-point): bars 17-25 = orig 16-26 s, bars 25-29 = orig 33.5-38.5 s
 
 
 def fc(b0):   # continuous face: in-point for a shot starting at beat b0
@@ -52,41 +52,59 @@ YMID = {}
 R = {f.split("/")[-1][:2]: f.split("/")[-1][:-4] for f in RUNS}
 SB = 0
 FZ = (1.0, 1.0)
-S = dict(split=True, fh=600)
+S = dict(split=True, fh=820)          # Jack: "need more of me" -> face panel 820 px (was 600)
 V = dict(
-    R8=dict(clip=R["01"], path="01", track=0.35, xmin=588, top=290, h=560, **S),          # 808 roll, tight on the notes
-    R8W=dict(clip=R["01"], path="01", track=0.3, xmin=505, top=360, h=800, **S),           # 808 roll + velocity stems + keys
-    R8K=dict(clip=R["01"], path="01", track=0.22, xmin=495, top=300, h=600, **S),          # 808 with the keyboard edge
-    SN=dict(clip=R["02"], path="02", track=0.3, xmin=588, top=260, h=640, **S),           # snare roll
-    SNW=dict(clip=R["02"], path="02", track=0.3, xmin=505, top=360, h=800, **S),
-    P4=dict(clip=R["03"], path="03", track=0.35, xmin=588, top=190, h=520, **S),           # 808 pattern 4 (bars 25-33)
-    P4W=dict(clip=R["03"], path="03", track=0.3, xmin=505, top=200, h=900, **S),
+    R8=dict(clip=R["01"], path="01", track=0.35, xmin=588, top=300, h=520, **S),          # 808 roll, tight on the notes
+    R8W=dict(clip=R["01"], path="01", track=0.3, xmin=505, top=360, h=760, **S),           # 808 roll + velocity stems + keys
+    R8K=dict(clip=R["01"], path="01", track=0.22, xmin=495, top=300, h=560, **S),          # 808 with the keyboard edge
+    SN=dict(clip=R["02"], path="02", track=0.3, xmin=588, top=270, h=600, **S),            # snare roll
+    SNW=dict(clip=R["02"], path="02", track=0.3, xmin=505, top=360, h=760, **S),
+    P4=dict(clip=R["03"], path="03", track=0.35, xmin=588, top=190, h=500, **S),           # 808 pattern 4 (bars 25-33)
+    P4W=dict(clip=R["03"], path="03", track=0.3, xmin=505, top=200, h=860, **S),
+    # full-screen versions for the motion transitions (no face until the move settles)
+    R8_F=dict(clip=R["01"], path="01", track=0.35, xmin=588, top=250, h=760),
+    R8W_F=dict(clip=R["01"], path="01", track=0.3, xmin=505, top=330, h=860),
+    SN_F=dict(clip=R["02"], path="02", track=0.3, xmin=588, top=230, h=760),
+    SNW_F=dict(clip=R["02"], path="02", track=0.3, xmin=505, top=330, h=860),
+    P4_F=dict(clip=R["03"], path="03", track=0.35, xmin=588, top=170, h=760),
+    P4W_F=dict(clip=R["03"], path="03", track=0.3, xmin=505, top=180, h=920),
+    R8K_F=dict(clip=R["01"], path="01", track=0.22, xmin=495, top=260, h=760),
 )
 F = lambda b0: dict(face=fc(b0), facez=FZ)
+MOVES = ["whipH", "zoom", "whipV", "zoom", "whipH", "whipV"]
+
+
+def build(plan, motion_at):
+    """plan: list of (b0, b1, view, opts). At each beat in motion_at the shot starts full screen for 2 beats with a whip/zoom
+    in and a zoom-out settle + tilt, then cuts back to the split (face returns) for the rest of the shot."""
+    shots, tr, k = [], {}, 0
+    for b0, b1, vn, mo in plan:
+        if b0 in motion_at:
+            tr[len(shots)] = MOVES[k % len(MOVES)]
+            tilt = (6, 0) if k % 2 == 0 else (-6, 0)
+            shots.append((b0, b0 + 2, vn + "_F", dict(push=(1.22, 1.0), tilt=tilt))); k += 1
+            tr[len(shots)] = "cut"; b0 = b0 + 2
+        elif shots: tr[len(shots)] = "cut"
+        shots.append((b0, b1, vn, dict(mo, **F(b0))))
+    tr.pop(0, None)
+    return shots, tr
+
+
 if VAR == "A":   # long holds: the 808 carries it
-    SHOTS = [
-        (0, 16, "R8W", dict(push=(1.0, 1.10), **F(0))),                 # 17-21: 808 + velocity, slow push
-        (16, 24, "SN", dict(push=(1.0, 1.06), **F(16))),                # 21-23: snares
-        (24, 32, "R8", dict(dyn=(1.0, 1.15, 4), **F(24))),             # 23-25: 808 tight, push on each bar
-        (32, 48, "P4W", dict(push=(1.0, 1.10), **F(32))),               # 25-29: pattern-4 808, loops to 17
-    ]
-    TR = {1: "cut", 2: "cut", 3: "cut"}
-else:   # Young Kio pacing: new view about every bar, face never cuts inside a section
-    SHOTS = [
-        (0, 4, "R8W", dict(push=(1.0, 1.05), **F(0))),
-        (4, 8, "R8", dict(push=(1.0, 1.08), **F(4))),
-        (8, 12, "SN", dict(push=(1.0, 1.06), **F(8))),
-        (12, 16, "R8K", dict(push=(1.0, 1.06), **F(12))),
-        (16, 20, "SNW", dict(push=(1.0, 1.05), **F(16))),
-        (20, 24, "R8", dict(dyn=(1.0, 1.12, 4), **F(20))),
-        (24, 28, "SN", dict(push=(1.0, 1.06), **F(24))),
-        (28, 32, "R8W", dict(push=(1.05, 1.0), **F(28))),
-        (32, 36, "P4", dict(push=(1.0, 1.08), **F(32))),
-        (36, 40, "P4W", dict(push=(1.0, 1.05), **F(36))),
-        (40, 44, "P4", dict(dyn=(1.0, 1.12, 4), **F(40))),
-        (44, 48, "P4W", dict(push=(1.05, 1.0), **F(44))),
-    ]
-    TR = {i: "cut" for i in range(1, 12)}
+    SHOTS, TR = build([
+        (0, 16, "R8W", dict(push=(1.0, 1.12), tilt=(-1.5, 1.5))),       # 17-21: 808 + velocity, slow push + drift
+        (16, 24, "SN", dict(push=(1.06, 1.0), tilt=(1.5, -1))),         # 21-23: snares
+        (24, 32, "R8", dict(dyn=(1.0, 1.15, 4))),                       # 23-25: 808 tight, push each bar
+        (32, 48, "P4W", dict(push=(1.0, 1.12), tilt=(1.5, -1.5))),      # 25-29: pattern-4 808, loops to 17
+    ], motion_at={16, 24, 32})
+else:   # Young Kio pacing: a new view every bar; motion transitions every 2 bars
+    seq = ["R8W", "R8", "SN", "R8K", "SNW", "R8", "SN", "R8W", "P4", "P4W", "P4", "P4W"]
+    plan = []
+    for i, vn in enumerate(seq):
+        mo = dict(push=(1.0, 1.08) if i % 2 == 0 else (1.08, 1.0), tilt=(-1.5, 1.0) if i % 2 == 0 else (1.5, -1.0))
+        plan.append((i * 4, i * 4 + 4, vn, mo))
+    SHOTS, TR = build(plan, motion_at={8, 16, 24, 32, 40})
+print("shots", [(a, b, v) for a, b, v, _ in SHOTS]); print("tr", TR)
 VARIANT = "NTS" + VAR
 
 
@@ -140,10 +158,10 @@ def camera(shot, tau, src_t):
     return cx, cy, hh, ang, ex
 
 
-PH_ = 1320; FH = 600   # split: DAW panel height, face panel height
-FY0, FREG = 380, 700   # face source region read per split shot (panel at z=1 is y 330..1130)
+PH_ = 1100; FH = 820   # split: DAW panel height, face panel height
+FY0, FREG = 300, 920   # face source region read per split shot (panel at z=1 is y 330..1130)
 FACE_TGT = (470, 630)   # zoom target in the face source: his head + shoulders
-FY0 = 380; FACE_TGT = (420, 730)   # LUCID take: head + guitars, wide like Kio's top panel
+FY0 = 300; FACE_TGT = (420, 730)   # LUCID take: head + guitars, wide like Kio's top panel
 
 
 

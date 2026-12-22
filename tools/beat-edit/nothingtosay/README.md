@@ -8,3 +8,10 @@ Brief: start ~0:24, 16–20 s; the 808 take carries it; Young Kio style but does
 - Light FL theme: `phlight.py` tracks the pink playhead (sweeps, then parks at x≈1020).
 - A: 4 long holds (808 + velocity · snare · 808 tight · pattern-4 808 wide). B: a new view every bar (12 shots).
 - Master clips (+2.6 dBTP decoded): output = −3 dB + 4x-oversampled limiter (−1.2 dBTP).
+
+## v2 (Jack): bigger face, motion transitions, no squint footage
+- Face panel 600 → 820 px ("need more of me"), source rows 300–1220 of the 1080x1920 face.
+- Motion transitions (A at bars 21/23/25; B every 2 bars): the incoming view plays FULL SCREEN for 2 beats with a whip/zoom
+  in + zoom-out settle + tilt, then the split (face) comes back ("remove me until the motion is over"). Split shots drift
+  (push in/out ±8–12 %, tilt ±1.5°).
+- Face sections moved off the squint/side-look (0.8x clip ~31.8–33 s and 43–48 s): bars 17–25 = 0.8x 19.0–31.4, bars 25–29 = 0.2–6.4.
