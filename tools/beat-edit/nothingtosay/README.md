@@ -21,3 +21,12 @@ Brief: start ~0:24, 16–20 s; the 808 take carries it; Young Kio style but does
 - Opens on the sub hit at bar 21 (808 tight + punch), changes at 1.6 / 2.3 / 3.1 s, the pattern-4 808 lands at 6.2 s.
 - Motion transitions at beats 4, 12, 16, 24 (full screen, face off until settled).
 - `SLOW=1` in assemble.py adds one lighter blurred frame before and after each whip/zoom and starts the settle shake a frame later (Jack: v2 transitions "a tad fast").
+
+## SHORT v2 (Jack: v1 short "wasn't that good", swapping without showing anything, fewer transitions, show the basslines)
+- Sync re-checked from the picture: 808 note crossings vs master sub onsets, median +3 ms (01) / +8 ms (03) with no offset,
+  so PIC=0 for these (the old 0.05 made the picture ~1.5 frames early). Take audio sits 180 ms off the clock mapping (OBS) — ignore it.
+- The master has only two 808 patterns: bars 17–24 (pattern 6) and 9–16 / 25–40 (pattern 4); they differ mainly in bar 3 of each phrase.
+- J "bassline journey" (`PIC=0 SLOW=1 bash run.sh J`): bars 21–28, always on the 808 MIDI: R8W 21–22 → R8 23–24 (hard cut) → zoom move
+  into pattern 4 at 25 (full screen 2 beats) → P4 25–28 with a zoom-in each 2 bars. One transition.
+- D "drums" (`... run.sh D`): bars 17–24: R8 drop → SNV snares+velocity → zoom move to R8W → SNT snares tight. Snares only from bar 19
+  (before that the crop would show his mouse cursor). Full-screen views kept above y≈1150 (Windows taskbar).

@@ -7,7 +7,7 @@ import json, os, subprocess, math, numpy as np, cv2
 W, H, FPS = 1080, 1920, 30
 BPM = 155.0; BAR = 4 * 60 / BPM; BEAT = BAR / 4; STEP = BAR / 16
 VAR = os.environ.get("VAR", "A")
-BAR0, NBARS = (21, 8) if VAR == "S" else (17, 12)   # S: short retention cut, bars 21-28 (12.4 s)
+BAR0, NBARS = {"S": (21, 8), "J": (21, 8), "D": (17, 8)}.get(VAR, (17, 12))   # S: short retention cut, bars 21-28 (12.4 s)
 OFF = (BAR0 - 17) * 4   # SEG beats are counted from bar 17
 T0 = (BAR0 - 1) * BAR
 NF = int(round(NBARS * BAR * FPS))
@@ -63,6 +63,11 @@ V = dict(
     SNW=dict(clip=R["02"], path="02", track=0.3, xmin=505, top=360, h=760, **S),
     P4=dict(clip=R["03"], path="03", track=0.35, xmin=588, top=190, h=500, **S),           # 808 pattern 4 (bars 25-33)
     P4W=dict(clip=R["03"], path="03", track=0.3, xmin=505, top=200, h=860, **S),
+    # shorts: snare framed tighter, keyboard out (playhead stays in the crop)
+    SNT=dict(clip=R["02"], path="02", track=0.3, xmin=590, top=430, h=440, **S),           # snare row + ghost 808 notes, big ticks
+    SNV=dict(clip=R["02"], path="02", track=0.3, xmin=590, top=450, h=680, **S),           # snare row + velocity stems
+    R8W_FS=dict(clip=R["01"], path="01", track=0.3, xmin=590, top=330, h=800),            # full screen, clear of the taskbar
+    SNV_F=dict(clip=R["02"], path="02", track=0.3, xmin=590, top=410, h=740),
     # full-screen versions for the motion transitions (no face until the move settles)
     R8_F=dict(clip=R["01"], path="01", track=0.35, xmin=588, top=250, h=760),
     R8W_F=dict(clip=R["01"], path="01", track=0.3, xmin=505, top=330, h=860),
@@ -84,7 +89,7 @@ def build(plan, motion_at):
         if b0 in motion_at:
             tr[len(shots)] = MOVES[k % len(MOVES)]
             tilt = (6, 0) if k % 2 == 0 else (-6, 0)
-            shots.append((b0, b0 + 2, vn + "_F", dict(push=(1.22, 1.0), tilt=tilt))); k += 1
+            shots.append((b0, b0 + 2, (vn + "_FS") if VAR == "D" and vn == "R8W" else (vn + "_F"), dict(push=(1.22, 1.0), tilt=tilt))); k += 1
             tr[len(shots)] = "cut"; b0 = b0 + 2
         elif shots: tr[len(shots)] = "cut"
         shots.append((b0, b1, vn, dict(mo, **F(b0))))
@@ -92,6 +97,7 @@ def build(plan, motion_at):
     return shots, tr
 
 
+if VAR in ("J", "D"): MOVES[0] = "zoom"   # shorts: the one move is a zoom into the MIDI
 if VAR == "A":   # long holds: the 808 carries it
     SHOTS, TR = build([
         (0, 16, "R8W", dict(push=(1.0, 1.12), tilt=(-1.5, 1.5))),       # 17-21: 808 + velocity, slow push + drift
@@ -108,6 +114,19 @@ elif VAR == "S":   # short retention cut: 808 sub hit at 21 opens, 3 changes in 
         (16, 24, "P4W", dict(push=(1.0, 1.10), tilt=(-1.5, 1.5))),       # 25-26: pattern-4 808 drops (whipV)
         (24, 32, "P4", dict(dyn=(1.0, 1.12, 4))),                        # 27-28: tight, punch per bar, loops to 21
     ], motion_at={4, 12, 16, 24})
+elif VAR == "J":   # SHORT v2 "bassline journey": stays on the 808 MIDI, pattern 6 (21-24) -> pattern 4 (25-28); one zoom move at the switch
+    SHOTS, TR = build([
+        (0, 8, "R8W", dict(push=(1.0, 1.14))),                 # 21-22: sub hit, 808 + velocity, slow zoom in on the MIDI
+        (8, 16, "R8", dict(push=(1.04, 1.2))),                 # 23-24: tight on the 808 notes (hard cut), zoom in
+        (16, 32, "P4", dict(dyn=(1.0, 1.14, 8))),              # 25-28: pattern 4 lands (zoom move, full screen 2 beats), zoom-in again at 27
+    ], motion_at={16})
+elif VAR == "D":   # SHORT drums: pattern-6 808 + snares, bars 17-24 (from the drop), one zoom move
+    SHOTS, TR = build([                                         # snares only from bar 19: before that the crop would show his mouse cursor by the keys
+        (0, 8, "R8", dict(push=(1.0, 1.16))),                  # 17-18: the drop, long 808 note at the playhead
+        (8, 16, "SNV", dict(push=(1.0, 1.1))),                 # 19-20: snares + velocity stems (hard cut)
+        (16, 24, "R8W", dict(push=(1.0, 1.14))),               # 21-22: 808 + velocity (zoom move, full screen 2 beats)
+        (24, 32, "SNT", dict(push=(1.0, 1.16))),               # 23-24: snares tight, zoom in, loops to 17
+    ], motion_at={16})
 else:   # Young Kio pacing: a new view every bar; motion transitions every 2 bars
     seq = ["R8W", "R8", "SN", "R8K", "SNW", "R8", "SN", "R8W", "P4", "P4W", "P4", "P4W"]
     plan = []

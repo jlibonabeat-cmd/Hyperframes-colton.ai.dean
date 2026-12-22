@@ -121,6 +121,8 @@ The full breakdowns and prompts are in `_reference/edit-styles/producer-reel-for
 - He also preferred the cap clip over the no-cap one for RICO.
 **Young Kio style (2026-12-22, NOTHING TO SAY):** face fixed on top with FL below, face never cutting inside a section. Jack wants the face panel bigger than Kio's ~31% (use ~820 px of 1920). Motion transitions (whip / zoom) play the DAW full screen until the move settles, then the face split comes back. Jack approved NTS v2 A and B ("i like these edits"). The whip/zoom transitions read a tad fast but are acceptable; for future edits lengthen them slightly (e.g. ~8–10 frames instead of ~6) unless he asks otherwise. Don't use the LUCID-take moments where he squints/side-looks (0.8x clip ~31.8–33 s, 43–48 s; original ~25.5–26.5 s, 34.5–38.5 s).
 
+**Short reels (2026-12-22, NOTHING TO SAY):** a 12 s cut that swapped views every bar with several whip moves "wasn't that good": it swapped without showing anything happening and didn't feel in sync. For shorts: fewer transitions (1–2), the move is a zoom into the MIDI or a zoom to change shot, hold views where notes keep landing, and make the clip a journey through the beat's changes (e.g. every bassline) with the face on top. Sparse rolls (thin snare ticks) read as empty: frame them tight or keep them short.
+
 **CENTRE STAGE feedback (2026-12-21):**
 - 8-bar (13 s) edits were "a bit too short, the melody couldn't develop" on this melodic beat: make melodic-sample J Sewell edits 16 bars (~26 s at 146 BPM).
 - Don't open on a face + held-chord split: "the first five seconds are disengaging". Open on a roll with moving notes (bass/melody) and a push-in.
