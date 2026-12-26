@@ -3,12 +3,14 @@ import subprocess, sys
 from PIL import Image, ImageDraw, ImageFont
 FONT = "/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf"; W, H = 1080, 1920
 BAR = 240 / 113
-CAPS = [("90s R&B chords\nin C# minor", 0.05, 2 * BAR - 0.05, 62, 215),
-        ("E# isn't in C# minor", 2 * BAR + 0.05, 3 * BAR - 0.05, 58, 200),
-        ("that's the tension", 3 * BAR + 0.05, 4 * BAR - 0.05, 58, 200),
-        ("back in the key", 4 * BAR + 0.05, 6 * BAR - 0.05, 58, 200),
-        ("then the runs", 6 * BAR + 0.05, 7 * BAR - 0.05, 58, 200),
-        ("E# drops to E...\nthen it resolves", 7 * BAR + 0.05, 8 * BAR - 0.02, 58, 215)]
+CAPS = [("Your 90s R&B chords\nsound too perfect?", 0.05, 1 * BAR - 0.05, 62, 215),
+        ("You're stuck inside the scale", 1 * BAR + 0.05, 2 * BAR - 0.05, 56, 200),
+        ("Break out of it:\nC# minor \u2192 C# major", 2 * BAR + 0.05, 3 * BAR - 0.05, 58, 215),
+        ("That E# (FL calls it F)\nisn't in C# minor", 3 * BAR + 0.05, 4 * BAR - 0.05, 56, 215),
+        ("E# sits a half step\nbelow F#", 4 * BAR + 0.05, 5.5 * BAR - 0.05, 58, 215),
+        ("so your ear wants\nit to rise", 5.5 * BAR + 0.05, 7 * BAR - 0.05, 58, 215),
+        ("here's the E# again...", 7 * BAR + 0.05, 8 * BAR - 0.05, 58, 200),
+        ("...F#m7 lands.\nResolved.", 8 * BAR + 0.05, 9 * BAR - 0.02, 62, 215)]
 def pill(text, size, yc, path):
     f = ImageFont.truetype(FONT, size); lines = text.split("\n"); lh = int(size * 1.22)
     ws = [f.getbbox(l)[2] - f.getbbox(l)[0] for l in lines]; pw, ph = 36, 24

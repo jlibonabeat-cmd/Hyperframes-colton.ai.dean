@@ -15,11 +15,11 @@ SHOTS = [
     dict(n="A", t0=0.0,        t1=2 * BAR,    p0=5.103 + 0.0 / R,            top=220, h=600, xfix=(592 + 600 * 1080 / 1920,), push=(1.0, 1.05)),
     dict(n="B", t0=2 * BAR,    t1=4 * BAR,    p0=126.082 + 2 / 0.471,        top=185, h=650, xfix=(1015,), push=(1.0, 1.07)),
     dict(n="C", t0=4 * BAR,    t1=5.5 * BAR,  p0=330.97 + 4 / 0.4706,        top=185, h=650, track=0.4, push=(1.0, 1.06)),
-    dict(n="D", t0=5.5 * BAR,  t1=8 * BAR,    p0=269.18 + 5.5 / 0.4708,      top=185, h=650, track=0.45, push=(1.0, 1.07)),
+    dict(n="D", t0=5.5 * BAR,  t1=9 * BAR,    p0=269.18 + 5.5 / 0.4708,      top=185, h=650, track=0.45, push=(1.0, 1.07)),
 ]
-AUD = [(5.103 + 0.10, 2), (126.082 + 2 / 0.471 + 0.12, 2), (330.97 + 4 / 0.4706 + 0.10, 2), (269.18 + 6 / 0.4708 + 0.10, 2)]
+AUD = [(5.103 + 0.10, 2), (126.082 + 2 / 0.471 + 0.12, 2), (330.97 + 4 / 0.4706 + 0.10, 2), (269.18 + 6 / 0.4708 + 0.10, 3)]   # bars 7, 8 and the resolve into bar 1
 ZOOM_IN = {"B", "D"}   # zoom-blur move into these shots (the outside note, the runs)
-TOTAL = 8 * BAR; NF = int(round(TOTAL * FPS))
+TOTAL = 9 * BAR; NF = int(round(TOTAL * FPS))
 
 sc = json.load(open("scan.json")); ST = np.array([r[0] for r in sc]); SX = np.array([r[4] + 590 if r[4] >= 0 else np.nan for r in sc], float)
 def ph_x(t):   # playhead x by linear fit over the local continuous piece of scan samples
@@ -73,6 +73,19 @@ for si, s in enumerate(SHOTS):
         x0, y0 = cx - cw / 2, cy - chh / 2
         M = np.float32([[W / cw, 0, -x0 * W / cw], [0, H / chh, -y0 * H / chh]])
         img = cv2.warpAffine(fr, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+        hl = s["n"] == "B" or (s["n"] == "D" and 7 * BAR <= i / FPS < 8 * BAR)
+        if hl:
+            for y0b, y1b in ((524, 552), (788, 816)):
+                band = fr[y0b:y1b, 592:1905]
+                bb, gg, rr = [band[:, :, c].astype(np.int16) for c in range(3)]
+                mk = ((rr > 200) & (gg < 130) & (bb > 90)).astype(np.uint8)
+                nl, _, st, _ = cv2.connectedComponentsWithStats(mk)
+                for c in range(1, nl):
+                    x, y, ww, hh = st[c, :4]
+                    if ww < 12 or hh < 10: continue
+                    p1 = M @ np.array([x + 592 - 3, y + y0b - 3, 1.0]); p2 = M @ np.array([x + 592 + ww + 3, y + y0b + hh + 3, 1.0])
+                    cv2.rectangle(img, (int(p1[0]), int(p1[1])), (int(p2[0]), int(p2[1])), (20, 20, 20), 14, cv2.LINE_AA)
+                    cv2.rectangle(img, (int(p1[0]), int(p1[1])), (int(p2[0]), int(p2[1])), (0, 212, 255), 8, cv2.LINE_AA)
         k_in, k_out = i - n0, n1 - 1 - i
         if s["n"] in ZOOM_IN and k_in < 3: img = zblur(img, 1.0 + 0.12 * (3 - k_in) / 3, 1.0)
         if si + 1 < len(SHOTS) and SHOTS[si + 1]["n"] in ZOOM_IN and k_out < 2: img = zblur(img, 1.0, 1.0 + 0.10 * (2 - k_out) / 2)

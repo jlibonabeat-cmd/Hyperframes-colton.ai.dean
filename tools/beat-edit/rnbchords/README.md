@@ -15,3 +15,10 @@ bar 7 B; bar 8 C# with E# then E (E# drops to E) → loops into F#m7.
 
 Reel (17.0 s, 8 bars, loops 8 → 1): take bars 1–2 → bars 3–4 (zoom-in) → bars 5–6.5 → bars 6.5–8 runs (zoom-in).
 Recording audio lags its picture ~70–130 ms (measured per pass from note starts vs onsets) → PIC per shot.
+
+## v2 "break the scale" (problem → why → fix, Jack: "bridge marketing")
+- 9 bars (19.1 s): take bars 1–2 → bars 3–4 → 5–6.5 → 6.5–8 → bar 1 resolve (the 4:40 pass runs 7 → 8 → 1 continuously, so the resolve is on screen).
+- Captions: "Your 90s R&B chords sound too perfect?" → "You're stuck inside the scale" → "Break out of it: C# minor → C# major" →
+  "That E# (FL calls it F) isn't in C# minor" → "E# sits a half step below F#" → "so your ear wants it to rise" → "here's the E# again..." → "...F#m7 lands. Resolved."
+- Yellow outline on the F (E#) notes in bars 3–4 and bar 8 (rows 524–552 / 788–816 in the zoomed-out layout).
+- v1 (plain breakdown) kept as build_rnb_v1.py / captions_rnb_v1.py.
