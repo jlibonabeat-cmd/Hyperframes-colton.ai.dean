@@ -22,3 +22,11 @@ Recording audio lags its picture ~70–130 ms (measured per pass from note start
   "That E# (FL calls it F) isn't in C# minor" → "E# sits a half step below F#" → "so your ear wants it to rise" → "here's the E# again..." → "...F#m7 lands. Resolved."
 - Yellow outline on the F (E#) notes in bars 3–4 and bar 8 (rows 524–552 / 788–816 in the zoomed-out layout).
 - v1 (plain breakdown) kept as build_rnb_v1.py / captions_rnb_v1.py.
+
+## v3 captions (save/share copy, Jack: "F♭ is what I wanted displayed", "text blocked the notes at ~2 s")
+- Copy: "Your 90s R&B chords sound too perfect?" → "You're stuck in the scale" → "The fix: one note outside the key" → "This F♭ isn't in C♯ minor"
+  → "That clash = tension" → "your ear wants it to move..." → "here's the F♭ again..." → "...F♯m7 lands. Resolved. / Save this for your next session".
+  (Jack's call: the boxed note is labelled F♭ on screen; FL labels it F / E#. Interval claims removed so nothing else is wrong.)
+- Real ♯/♭ glyphs (DejaVu Sans Bold, stroked, Inter has none).
+- Auto placement: each caption goes to the first of y=150/300/1180/1290 with no note pixels under it during its time
+  (bar 2 of the take → y=1180, because the B5 note sits at the top).
